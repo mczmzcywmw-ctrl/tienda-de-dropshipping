@@ -19,3 +19,9 @@
 - Tema "BIF Bienestar v25 (diseño sobrio)" (158175461574): sin flechas, sin vidrio, sin animaciones al bajar, sin textos pequeños sobre títulos ni números decorativos, sin cinta de palabras gigantes ni sección "3 pasos".
 - Encabezado blanco de lado a lado; portada verde sólida con 4 productos reales; botones y campos rectos (8px); pie sin logos de PayPal (se paga con Mercado Pago).
 - Falta que el usuario lo publique.
+
+### 18-dic – Inicio nuevo (v26, sin publicar)
+- El usuario publicó v25. Se duplicó a v26 "BIF Bienestar v26 (inicio nuevo)" (158176673990).
+- Nueva sección `bif-portada`: texto + botones + 3 garantías a un lado, foto real de la sede al otro (fondo crema). Reemplaza a `bif-hero` en el inicio.
+- Aliados con logos (Heel, LHA, Jaquin de Francia, Nutrabiotics, HLG, Healthy Sports), en franja compacta justo debajo de la portada. Logos en `imagenes/aliados/` y en Archivos de Shopify (`aliado-*.png`).
+- Menos espacio entre secciones; la historia del inicio va sin foto (texto y fechas lado a lado).
