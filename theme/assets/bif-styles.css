@@ -1792,3 +1792,15 @@ button[name="checkout"]:hover, .cart__checkout-button:hover {
 .bif-footer h3 { letter-spacing: 0 !important; text-transform: none !important; font-size: 16px !important; }
 .bif-footer__canales a, .bif-newsletter__campo, .bif-newsletter__campo button { border-radius: 8px !important; }
 .bif-pagos .icon { display: none !important; }
+
+/* Formas rectas en botones, campos y etiquetas de todo el sitio (sin píldoras) */
+.bif-card__etiqueta, .bif-footer__legales a, .bif-cuenta__pildora, .bif-cuenta__boton, .bif-buscador__caja, .bif-buscador__boton,
+.bif-buscador__chips a, .bif-busqueda__form, .bif-busqueda__cerrar, .bif-busqueda__chips a, .bif-explorar__cat, .bif-explorar__quitar,
+.bif-contacto__enviar, .bif-filtro__menu summary, .bif-bienvenida__codigo button, .bif-bienvenida__boton, .bif-contacto__franja a,
+.bif-hito__anio, .bif-legal__contenido > p:first-child, .bif-historia__sello,
+main[data-template^="product"] .add-to-cart-button, main[data-template^="product"] .button, main[data-template^="product"] quantity-selector-component,
+main[data-template^="product"] .quantity-selector, .shopify-payment-button__button { border-radius: 8px !important; }
+
+/* Descripción del producto y marca: subtítulos normales, sin mayúsculas espaciadas */
+.bif-pd-desc p > strong:first-child { font-size: 16px !important; letter-spacing: 0 !important; text-transform: none !important; color: var(--bif-verde-profundo) !important; margin-top: 8px; }
+.bif-pd-marca { letter-spacing: 0 !important; text-transform: none !important; font-size: 14px !important; font-weight: 600 !important; }
