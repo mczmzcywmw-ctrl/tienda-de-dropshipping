@@ -25,3 +25,5 @@
 - Nueva sección `bif-portada`: texto + botones + 3 garantías a un lado, foto real de la sede al otro (fondo crema). Reemplaza a `bif-hero` en el inicio.
 - Aliados con logos (Heel, LHA, Jaquin de Francia, Nutrabiotics, HLG, Healthy Sports), en franja compacta justo debajo de la portada. Logos en `imagenes/aliados/` y en Archivos de Shopify (`aliado-*.png`).
 - Menos espacio entre secciones; la historia del inicio va sin foto (texto y fechas lado a lado).
+- Publicados: Calmessens $109.990, Neurexan $85.990, Traumeel S $98.990, Atopeel's Ultraprotect Sun $134.990.
+- Time Max y Fórmula COLO26 quedan en BORRADOR por decisión del usuario (sin precio todavía). No publicarlos hasta que lo pida.
