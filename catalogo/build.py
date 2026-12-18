@@ -187,7 +187,7 @@ def portada(paginas):
     return f"""<div class='portada'><div class='circ'></div><div class='eti'>TIENDA DE BIENESTAR</div><div class='bif'>BIF</div>
 <h1>Catálogo<span>de productos</span></h1>
 <div class='sub'>Homeopáticos, vitaminas y productos naturales<br>para cuidar tu salud de forma natural.</div>
-<div class='chips'><div class='chip'><b>Envío gratis</b><span>a todo el país</span></div><div class='chip'><b>Asesoría</b><span>con un profesional</span></div><div class='chip'><b>Pago seguro</b><span>en la tienda en línea</span></div></div>
+<div class='chips'><div class='chip'><b>Envíos</b><span>a toda Colombia</span></div><div class='chip'><b>Asesoría</b><span>con un profesional</span></div><div class='chip'><b>Pago seguro</b><span>en la tienda en línea</span></div></div>
 <div class='nuevo-aviso'><b>Nuevo:</b> llegaron 10 fórmulas FBH con citrato de magnesio. Búscalas con la etiqueta amarilla.</div>
 <div class='indice'><h3>¿Qué necesitas hoy?</h3>{idx}</div>
 <div class='pie-port'><div class='t'><b>Compra en {URL}</b><span>WhatsApp {WA} · Instagram {IG}</span></div>
