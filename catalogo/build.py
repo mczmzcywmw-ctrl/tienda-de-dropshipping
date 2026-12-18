@@ -154,7 +154,7 @@ def card(h):
     p = prods[h]
     sub, para, ojo = INFO[h]
     v = p['variants']['nodes'][0]
-    pr, cmp = float(v['price']), v['compareAtPrice']
+    pr, cmp = float(v['price']), None  # sin precio tachado (decisión del usuario)
     badge = ''
     tach = ''
     if cmp and float(cmp) > pr:
