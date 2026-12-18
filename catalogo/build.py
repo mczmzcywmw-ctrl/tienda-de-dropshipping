@@ -101,50 +101,50 @@ body{font-family:Poppins,sans-serif;color:#1d2a22;-webkit-print-color-adjust:exa
 .verde{--v:#1f3a2b}
 .portada{width:210mm;height:297mm;background:#1f3a2b;color:#fff;position:relative;overflow:hidden;padding:24mm 18mm 16mm}
 .portada .circ{position:absolute;right:-40mm;top:-40mm;width:110mm;height:110mm;border-radius:50%;background:#2a4a37}
-.portada .eti{font-size:8pt;letter-spacing:.12em;font-weight:500;position:relative}
+.portada .eti{font-size:10pt;letter-spacing:.12em;font-weight:500;position:relative}
 .portada .bif{font-size:44pt;font-weight:700;line-height:1;margin-top:3mm;position:relative}
-.portada h1{font-size:40pt;font-weight:700;line-height:1.05;margin-top:26mm}
+.portada h1{font-size:44pt;font-weight:700;line-height:1.05;margin-top:12mm}
 .portada h1 span{font-weight:400;display:block}
-.portada .sub{font-size:10.5pt;opacity:.85;margin-top:6mm;line-height:1.5}
-.chips{display:flex;gap:4mm;margin-top:12mm}
+.portada .sub{font-size:13pt;opacity:.85;margin-top:6mm;line-height:1.5}
+.chips{display:flex;gap:4mm;margin-top:8mm}
 .chip{flex:1;background:#2a4a37;border-radius:3mm;padding:4mm 4.5mm}
-.chip b{display:block;font-size:10pt;font-weight:600}
-.chip span{font-size:7.5pt;opacity:.75}
-.nuevo-aviso{margin-top:8mm;background:#e9b949;color:#1f3a2b;border-radius:3mm;padding:3.5mm 5mm;font-size:9pt;font-weight:500}
+.chip b{display:block;font-size:13pt;font-weight:600}
+.chip span{font-size:10pt;opacity:.75}
+.nuevo-aviso{margin-top:8mm;background:#e9b949;color:#1f3a2b;border-radius:3mm;padding:4mm 5mm;font-size:12pt;font-weight:500}
 .nuevo-aviso b{font-weight:700}
-.indice{margin-top:7mm;margin-right:36mm}
-.indice h3{font-size:10pt;font-weight:600;margin-bottom:2.5mm}
-.indice div{display:flex;justify-content:space-between;font-size:8.5pt;border-bottom:1px solid #3c5c48;padding:1.6mm 0;opacity:.95}
+.indice{margin-top:7mm;margin-right:46mm}
+.indice h3{font-size:14pt;font-weight:600;margin-bottom:2.5mm}
+.indice div{display:flex;justify-content:space-between;font-size:11.5pt;border-bottom:1px solid #3c5c48;padding:1.3mm 0;opacity:.95}
 .pie-port{position:absolute;left:18mm;right:18mm;bottom:14mm;display:flex;justify-content:space-between;align-items:flex-end}
-.pie-port .t b{font-size:10.5pt;font-weight:600;display:block}
-.pie-port .t span{font-size:8.5pt;opacity:.85;display:block;margin-top:1mm}
+.pie-port .t b{font-size:13pt;font-weight:600;display:block}
+.pie-port .t span{font-size:10.5pt;opacity:.85;display:block;margin-top:1mm}
 .qr{background:#fff;border-radius:2.5mm;padding:2mm;text-align:center;color:#1f3a2b}
-.qr img{width:27mm;height:27mm;display:block}
-.qr span{font-size:6.5pt;font-weight:600;display:block;margin-top:1mm}
+.qr img{width:32mm;height:32mm;display:block}
+.qr span{font-size:8.5pt;font-weight:600;display:block;margin-top:1mm}
 .sec{break-inside:auto}
 .sec h2,.sec .lema{break-after:avoid}
-.sec h2{font-size:14pt;font-weight:700;color:#1f3a2b;margin-top:4mm}
-.sec .lema{font-size:8pt;color:#6b7a70;margin-bottom:3.5mm}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3mm}
-.card{border:1px solid #e3e8e4;border-radius:3mm;padding:3mm;display:flex;flex-direction:column;break-inside:avoid;position:relative;background:#fff}
-.card .foto{height:22mm;display:flex;align-items:center;justify-content:center;margin-bottom:2.5mm}
-.card .foto img{max-height:22mm;max-width:100%;object-fit:contain}
-.badge{position:absolute;top:3mm;left:3mm;background:#1f3a2b;color:#fff;font-size:6.5pt;font-weight:600;border-radius:5mm;padding:.6mm 2.2mm}
-.badge.n{left:auto;right:3mm;background:#e9b949;color:#1f3a2b}
-.card h4{font-size:9pt;font-weight:600;line-height:1.25}
-.card .pres{font-size:6.8pt;color:#6b7a70;margin-bottom:1.6mm}
-.card .pq{font-size:6pt;font-weight:600;letter-spacing:.06em;color:#1f3a2b}
-.card p{font-size:7.3pt;line-height:1.4;color:#334139}
-.card .ojo{color:#b2492f;font-size:6.6pt;margin-top:1mm}
-.card .precio{margin-top:auto;padding-top:2.5mm;border-top:1px solid #eef1ee;display:flex;justify-content:space-between;align-items:baseline}
-.card .precio b{font-size:11pt;font-weight:700}
-.card .precio s{font-size:7pt;color:#9aa59e}
-.card .sp{flex:1;min-height:2.5mm}
-.cierre{margin-top:4mm;background:#1f3a2b;color:#fff;border-radius:3mm;padding:3.5mm 6mm;display:flex;justify-content:space-between;align-items:center;break-inside:avoid}
-.cierre h3{font-size:12pt;font-weight:700}
-.cierre p{font-size:8pt;opacity:.85;margin:.8mm 0 1.5mm}
-.cierre .l{font-size:8pt;line-height:1.55}
-.cierre .qr img{width:21mm;height:21mm}
+.sec h2{font-size:22pt;font-weight:700;color:#1f3a2b;margin-top:3mm}
+.sec .lema{font-size:11pt;color:#6b7a70;margin-bottom:4mm}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:5mm}
+.card{border:1px solid #e3e8e4;border-radius:4mm;padding:4mm 5mm;display:flex;flex-direction:column;break-inside:avoid;position:relative;background:#fff}
+.card .foto{height:50mm;display:flex;align-items:center;justify-content:center;margin-bottom:4mm}
+.card .foto img{max-height:50mm;max-width:100%;object-fit:contain}
+.badge{position:absolute;top:4mm;left:4mm;background:#1f3a2b;color:#fff;font-size:10pt;font-weight:600;border-radius:6mm;padding:1mm 3.5mm}
+.badge.n{left:auto;right:4mm;background:#e9b949;color:#1f3a2b}
+.card h4{font-size:15pt;font-weight:700;line-height:1.2}
+.card .pres{font-size:10pt;color:#6b7a70;margin-bottom:2.5mm}
+.card .pq{font-size:8.5pt;font-weight:600;letter-spacing:.06em;color:#1f3a2b}
+.card p{font-size:11pt;line-height:1.4;color:#334139}
+.card .ojo{color:#b2492f;font-size:9.5pt;margin-top:1.5mm}
+.card .precio{margin-top:auto;padding-top:3.5mm;border-top:1px solid #eef1ee;display:flex;justify-content:space-between;align-items:baseline}
+.card .precio b{font-size:19pt;font-weight:700}
+.card .precio s{font-size:10.5pt;color:#9aa59e}
+.card .sp{flex:1;min-height:3mm}
+.cierre{margin-top:6mm;background:#1f3a2b;color:#fff;border-radius:4mm;padding:7mm 8mm;display:flex;justify-content:space-between;align-items:center;break-inside:avoid}
+.cierre h3{font-size:17pt;font-weight:700}
+.cierre p{font-size:11pt;opacity:.85;margin:.8mm 0 1.5mm}
+.cierre .l{font-size:11pt;line-height:1.6}
+.cierre .qr img{width:32mm;height:32mm}
 .cierre .l b{font-weight:600}
 .aviso{font-size:6.3pt;color:#8a958e;margin-top:2.5mm;line-height:1.5}
 """
@@ -194,7 +194,7 @@ def portada(paginas):
 <div class='qr'><img src='{QR}'><span>Escanea y compra</span></div></div></div>"""
 
 
-FOOT = f"""<div style="font-family:sans-serif;font-size:5.8pt;color:#8a958e;width:100%;padding:0 14mm"><div style="margin-bottom:1mm">Estos productos no reemplazan el tratamiento médico. Consulta a tu médico si estás en embarazo, lactancia o tomas otros medicamentos. Precios en pesos colombianos (COP), vigentes a diciembre de 2026.</div><div style="display:flex;justify-content:space-between;font-size:6.5pt">
+FOOT = f"""<div style="font-family:sans-serif;font-size:7.5pt;color:#8a958e;width:100%;padding:0 14mm"><div style="margin-bottom:1mm">Estos productos no reemplazan el tratamiento médico. Consulta a tu médico si estás en embarazo, lactancia o tomas otros medicamentos. Precios en pesos colombianos (COP), vigentes a diciembre de 2026.</div><div style="display:flex;justify-content:space-between;font-size:8.5pt">
 <span>Tienda de Bienestar BIF · {URL} · WhatsApp {WA}</span><span class="pageNumber"></span></div></div>"""
 
 
@@ -203,7 +203,7 @@ def html(body):
 
 
 from pypdf import PdfReader, PdfWriter
-M = {'top': '12mm', 'bottom': '17mm', 'left': '14mm', 'right': '14mm'}
+M = {'top': '12mm', 'bottom': '20mm', 'left': '14mm', 'right': '14mm'}
 def topdf(body, out, margin, foot=None):
     open('tmp.html', 'w').write(html(body))
     args = ['node', 'pdf.js', 'tmp.html', out, margin]
