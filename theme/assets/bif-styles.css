@@ -1784,3 +1784,11 @@ button[name="checkout"]:hover, .cart__checkout-button:hover {
 .bif-card__cuerpo { display: flex; flex-direction: column; flex: 1; }
 .bif-card__cuerpo > form, .bif-card__cuerpo > .bif-btn { margin-top: auto; }
 .bif-card { display: flex; flex-direction: column; }
+
+/* Portada: sin tarjetas flotantes encima de los productos */
+.bif-hero .bif-hero__visual .bif-hero__tarjetas, .bif-hero .bif-flota { display: none !important; }
+
+/* Pie de página: títulos normales, botones y campo rectos, sin logos de pago que no se usan */
+.bif-footer h3 { letter-spacing: 0 !important; text-transform: none !important; font-size: 16px !important; }
+.bif-footer__canales a, .bif-newsletter__campo, .bif-newsletter__campo button { border-radius: 8px !important; }
+.bif-pagos .icon { display: none !important; }
