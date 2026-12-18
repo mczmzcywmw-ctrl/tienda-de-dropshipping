@@ -12,6 +12,20 @@
     {%- if block.settings.envio != blank -%}<li>{% render 'bif-icono', nombre: 'camion' %}<span>{{ block.settings.envio }}</span></li>{%- endif -%}
     {%- if block.settings.pago != blank -%}<li>{% render 'bif-icono', nombre: 'candado' %}<span>{{ block.settings.pago }}</span></li>{%- endif -%}
   </ul>
+  {%- if block.settings.seguro_titulo != blank -%}
+    <div class="bif-pd-seguro">
+      {% render 'bif-icono', nombre: 'escudo' %}
+      <div>
+        <b>{{ block.settings.seguro_titulo }}</b>
+        <ul>
+          {%- if block.settings.seguro_1 != blank -%}<li>{{ block.settings.seguro_1 }}</li>{%- endif -%}
+          {%- if block.settings.seguro_2 != blank -%}<li>{{ block.settings.seguro_2 }}</li>{%- endif -%}
+          {%- if block.settings.seguro_3 != blank -%}<li>{{ block.settings.seguro_3 }}</li>{%- endif -%}
+        </ul>
+        {%- if block.settings.seguro_link != blank -%}<a href="{{ block.settings.seguro_link }}">{{ block.settings.seguro_link_texto }}</a>{%- endif -%}
+      </div>
+    </div>
+  {%- endif -%}
   {%- if wa != blank -%}
     <a class="bif-pd-compra__wa" href="https://wa.me/{{ wa }}?text={{ mensaje | url_encode }}" target="_blank" rel="noopener">
       {% render 'bif-icono', nombre: 'whatsapp' %}
@@ -25,7 +39,15 @@
   "name": "BIF – Compra segura",
   "settings": [
     { "type": "text", "id": "envio", "label": "Texto de envío", "default": "Envío a toda Colombia" },
-    { "type": "text", "id": "pago", "label": "Texto de pago", "default": "Pago seguro en la plataforma de Shopify" },
+    { "type": "text", "id": "pago", "label": "Texto de pago", "default": "Pago seguro con Mercado Pago" },
+    { "type": "header", "content": "Pago seguro" },
+    { "type": "text", "id": "seguro_titulo", "label": "Título", "default": "Pago 100% seguro con Mercado Pago" },
+    { "type": "text", "id": "seguro_1", "label": "Punto 1", "default": "Pagas en la plataforma de Mercado Pago, con conexión cifrada" },
+    { "type": "text", "id": "seguro_2", "label": "Punto 2", "default": "Nunca vemos ni guardamos los datos de tu tarjeta" },
+    { "type": "text", "id": "seguro_3", "label": "Punto 3", "default": "Recibes la confirmación de tu pedido y de tu pago por correo" },
+    { "type": "text", "id": "seguro_link", "label": "Enlace (ej. /pages/compra-segura)", "default": "/pages/compra-segura" },
+    { "type": "text", "id": "seguro_link_texto", "label": "Texto del enlace", "default": "Conoce cómo protegemos tu compra →" },
+    { "type": "header", "content": "WhatsApp" },
     { "type": "text", "id": "wa_titulo", "label": "WhatsApp – título", "default": "¿Tienes dudas sobre este producto?" },
     { "type": "text", "id": "wa_texto", "label": "WhatsApp – texto", "default": "Escríbenos y te orientamos antes de comprar." },
     { "type": "text", "id": "whatsapp", "label": "WhatsApp", "default": "573173570881" }

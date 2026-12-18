@@ -1363,6 +1363,14 @@ main[data-template^="product"] .product-media img { border-radius: 20px; }
 .bif-pd-compra__wa span { display: grid; gap: 2px; font-size: 13.5px; color: var(--bif-gris); line-height: 1.45; }
 .bif-pd-compra__wa b { color: var(--bif-texto); font-size: 14.5px; font-weight: 600; }
 .bif-pd-compra__wa:focus-visible { outline: 2.5px solid var(--bif-verde); outline-offset: 3px; }
+.bif-pd-seguro { display: flex; gap: 14px; padding: 16px 18px; border-radius: 18px; border: 1px solid var(--bif-pd-borde, #DCE6D5); background: #fff; }
+.bif-pd-seguro > svg { width: 30px; height: 30px; color: var(--bif-verde); flex: none; margin-top: 2px; }
+.bif-pd-seguro b { display: block; color: var(--bif-texto); font-size: 14.5px; font-weight: 600; margin-bottom: 6px; }
+.bif-pd-seguro ul { list-style: none; margin: 0 0 8px; padding: 0; display: grid; gap: 4px; }
+.bif-pd-seguro li { position: relative; padding-left: 20px; font-size: 13.5px; color: var(--bif-gris); line-height: 1.45; }
+.bif-pd-seguro li::before { content: "✓"; position: absolute; left: 0; color: var(--bif-verde); font-weight: 700; }
+.bif-pd-seguro a { font-size: 13.5px; font-weight: 600; color: var(--bif-verde) !important; text-decoration: none !important; }
+.bif-pd-seguro a:hover { text-decoration: underline !important; }
 
 .bif-pd-desc { font-family: var(--bif-fuente); font-size: 15.5px; line-height: 1.7; color: var(--bif-texto); padding-top: 8px; border-top: 1px solid var(--bif-pd-borde, #DCE6D5); }
 .bif-pd-desc__titulo { margin: 18px 0 8px !important; font-family: var(--bif-fuente) !important; font-size: 20px !important; font-weight: 700 !important; letter-spacing: -.015em; color: var(--bif-texto); }
