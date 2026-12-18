@@ -5,7 +5,7 @@
 - No usar palabras con género para referirse al usuario.
 
 ## Reglas del negocio
-- **Precios:** terminan en 990 (redondear hacia abajo). El precio de comparación es el precio + 20.000. Nunca aplicar descuentos reales.
+- **Precios:** terminan en 990 (redondear hacia abajo). **No usar precio de comparación (tachado)**: el usuario lo considera engañoso. Nunca aplicar descuentos reales.
 - **Productos:** títulos cortos (ej. "Hepar Sulfur"); los detalles van en la descripción.
 - **Usos de productos:** investigarlos; si no hay información, decirlo con honestidad.
 - **Textos:** transmitir confianza, sin frases que suenen a IA. Nunca escribir "no se ha demostrado".
