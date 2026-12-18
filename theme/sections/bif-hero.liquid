@@ -67,7 +67,7 @@
       {%- endif -%}
       <div class="bif-hero__botones bif-reveal" style="--bif-delay:.65s">
         {%- if section.settings.boton1_texto != blank -%}
-          <a class="bif-btn bif-btn--blanco" href="{{ section.settings.boton1_enlace | default: routes.all_products_collection_url }}">{{ section.settings.boton1_texto }} {% render 'bif-icono', nombre: 'flecha' %}</a>
+          <a class="bif-btn bif-btn--blanco" href="{{ section.settings.boton1_enlace | default: routes.all_products_collection_url }}">{{ section.settings.boton1_texto }}</a>
         {%- endif -%}
         {%- if section.settings.boton2_texto != blank and section.settings.whatsapp != blank -%}
           <a class="bif-btn bif-btn--linea-blanca" href="https://wa.me/{{ section.settings.whatsapp | remove: '+' | remove: ' ' }}?text={{ 'Hola BIF, quiero asesoría para elegir un producto.' | url_encode }}" target="_blank" rel="noopener">{% render 'bif-icono', nombre: 'whatsapp' %} {{ section.settings.boton2_texto }}</a>
@@ -105,6 +105,21 @@
     </div>
 
     <div class="bif-hero__visual bif-reveal" style="--bif-delay:.25s">
+      {%- comment -%} Vitrina sencilla: cuatro productos reales de la tienda, sin animaciones. {%- endcomment -%}
+      {%- assign vitrina_col = section.settings.orbita_coleccion | default: collections.all -%}
+      <div class="bif-hero__vitrina">
+        {%- assign v = 0 -%}
+        {%- for p in vitrina_col.products -%}
+          {%- if p.featured_image and v < 4 -%}
+            <a class="bif-hero__vitrina-item" href="{{ p.url }}">
+              <img src="{{ p.featured_image | image_url: width: 400 }}" alt="{{ p.featured_image.alt | default: p.title | escape }}" width="200" height="200" loading="eager">
+              <span>{{ p.title }}</span>
+              <b>{{ p.price | money_without_trailing_zeros }}</b>
+            </a>
+            {%- assign v = v | plus: 1 -%}
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
       {%- liquid
         assign orbita_col = section.settings.orbita_coleccion | default: collections.all
         assign orbita_n = 0
@@ -194,7 +209,7 @@
               {{ destacado.price | money }}
             </span>
           </span>
-          <span class="bif-hero__producto-ir" aria-hidden="true">{% render 'bif-icono', nombre: 'flecha' %}</span>
+          <span class="bif-hero__producto-ir" aria-hidden="true"></span>
         </a>
       {%- endif -%}
       <div class="bif-hero__tarjetas">

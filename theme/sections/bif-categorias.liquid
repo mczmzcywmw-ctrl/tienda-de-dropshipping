@@ -41,7 +41,7 @@
             assign img = col.products.first.featured_image
           endif
         -%}
-        <a href="{{ enlace }}" data-bif-inclinar class="bif-categoria bif-reveal" style="--bif-delay: {{ forloop.index0 | times: 0.1 }}s; --c: {{ block.settings.color }};" {{ block.shopify_attributes }}>
+        <a href="{{ enlace }}" class="bif-categoria bif-reveal" style="--bif-delay: {{ forloop.index0 | times: 0.1 }}s; --c: {{ block.settings.color }};" {{ block.shopify_attributes }}>
           {%- if img != blank -%}
             <div class="bif-categoria__fondo"><img src="{{ img | image_url: width: 900 }}" alt="{{ img.alt | escape }}" loading="lazy" width="{{ img.width }}" height="{{ img.height }}"></div>
           {%- endif -%}
@@ -49,7 +49,7 @@
           <div class="bif-categoria__cuerpo">
             <h3>{{ block.settings.titulo }}</h3>
             {%- if block.settings.texto != blank -%}<p>{{ block.settings.texto }}</p>{%- endif -%}
-            <span class="bif-categoria__link">{{ block.settings.boton | default: 'Ver productos' }} {% render 'bif-icono', nombre: 'flecha' %}</span>
+            <span class="bif-categoria__link">{{ block.settings.boton | default: 'Ver productos' }}</span>
           </div>
         </a>
       {%- endfor -%}

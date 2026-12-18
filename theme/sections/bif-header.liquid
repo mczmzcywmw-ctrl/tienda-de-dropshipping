@@ -60,7 +60,7 @@
     </div>
     <nav class="bif-movil__links">
       {%- for link in section.settings.menu.links -%}
-        <a href="{{ link.url }}" style="--n: {{ forloop.index0 }}" {% if link.current %}aria-current="page"{% endif %}><span>{{ link.title }}</span>{% render 'bif-icono', nombre: 'flecha' %}</a>
+        <a href="{{ link.url }}" style="--n: {{ forloop.index0 }}" {% if link.current %}aria-current="page"{% endif %}><span>{{ link.title }}</span></a>
       {%- endfor -%}
     </nav>
     <button type="button" class="bif-movil__buscar" data-bif-abrir-busqueda>{% render 'bif-icono', nombre: 'buscar' %} Buscar productos</button>

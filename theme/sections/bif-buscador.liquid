@@ -55,7 +55,7 @@
               caja.innerHTML = productos.map(function (p) {
                 var img = p.image ? '<img src="' + p.image + (p.image.indexOf('?') > -1 ? '&' : '?') + 'width=120" alt="" loading="lazy">' : '';
                 return '<a class="bif-buscador__item" href="' + p.url + '"><span class="bif-buscador__img">' + img + '</span><span class="bif-buscador__info"><b>' + esc(p.title) + '</b><small>' + esc(p.price ? '$' + Number(p.price).toLocaleString('es-CO') : '') + '</small></span></a>';
-              }).join('') + '<button class="bif-buscador__todos" type="submit">Ver todos los resultados →</button>';
+              }).join('') + '<button class="bif-buscador__todos" type="submit">Ver todos los resultados</button>';
             }
             caja.hidden = false;
           })

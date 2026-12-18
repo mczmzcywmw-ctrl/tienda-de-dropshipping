@@ -1684,3 +1684,85 @@ button[name="checkout"]:hover, .cart__checkout-button:hover {
   .bif-contacto__preguntas { grid-template-columns: 1fr; }
   .bif-contacto__faq { margin-top: 52px; }
 }
+
+/* ==========================================================================
+   Diseño sobrio (dic-2026): menos efectos, más claridad.
+   Sin vidrio, sin brillos, sin animaciones al bajar, sin numeraciones
+   decorativas ni textos pequeños sobre cada título.
+   ========================================================================== */
+:root { --bif-radio: 10px; --bif-borde: #E3E8E0; }
+
+/* Nada aparece con animación al bajar: todo se ve de una vez */
+.bif-reveal, .bif-reveal.is-visible { opacity: 1 !important; transform: none !important; filter: none !important; transition: none !important; }
+.bif-arbol__img, .bif-trazo, .bif-section path, .bif-antetitulo::before { animation: none !important; }
+
+/* Sin textos pequeños encima de los títulos ni números decorativos */
+.bif-antetitulo, .bif-hero__pildora, .bif-razon__num, .bif-articulo__num { display: none !important; }
+
+/* Fondos limpios: sin manchas de color ni degradados de fondo */
+.page-wrapper .shopify-section { background-image: none !important; }
+
+/* Botones rectos y sobrios */
+.bif-btn { border-radius: 8px !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+.bif-btn:hover { transform: none !important; }
+
+/* ---------- Barra de atajos superior ---------- */
+.bif-atajos__pregunta i { display: none !important; }
+.bif-atajos__chip { background: none !important; border: 0 !important; border-radius: 0 !important; padding: 4px 10px !important; box-shadow: none !important; }
+.bif-atajos__chip svg { display: none !important; }
+.bif-atajos__chip:hover { text-decoration: underline; }
+
+/* ---------- Encabezado: barra blanca, plana ---------- */
+.bif-cap__barra { border-radius: var(--bif-radio) !important; background: #fff !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; box-shadow: 0 1px 3px rgba(20, 40, 15, .08) !important; border: 1px solid var(--bif-borde) !important; }
+.bif-cap__barra::before, .bif-cap__barra::after { display: none !important; }
+.bif-cap__nav { background: none !important; border: 0 !important; box-shadow: none !important; }
+.bif-nav__pastilla { display: none !important; }
+.bif-cap__nav a[aria-current="page"] { color: var(--bif-verde) !important; }
+.bif-cap__asesoria { background: var(--bif-verde) !important; color: #fff !important; border-radius: 8px !important; box-shadow: none !important; }
+.bif-cap__asesoria::before, .bif-cap__asesoria::after { display: none !important; }
+
+/* ---------- Portada ---------- */
+.bif-hero { background: var(--bif-verde-profundo) !important; }
+.bif-hero::before, .bif-hero::after, .bif-hero__blob, .bif-hero__particulas, .bif-hero__luz,
+.bif-hero__cifras, .bif-hero__tarjetas, .bif-hero__producto, .bif-orbita { display: none !important; }
+.bif-hero__vidrio { background: none !important; border: 0 !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; padding: 0 !important; }
+.bif-hero__vidrio::before, .bif-hero__vidrio::after { display: none !important; }
+.bif-hero__titulo { letter-spacing: -0.015em !important; }
+.bif-hero__visual { display: flex !important; align-items: center; justify-content: flex-end; }
+.bif-hero__vitrina { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: 100%; max-width: 500px; }
+.bif-hero__vitrina-item { display: flex; flex-direction: column; gap: 4px; padding: 14px; background: #fff; border-radius: var(--bif-radio); color: var(--bif-texto) !important; text-decoration: none !important; font-family: var(--bif-fuente); }
+.bif-hero__vitrina-item img { width: 100%; aspect-ratio: 1; object-fit: contain; margin-bottom: 6px; }
+.bif-hero__vitrina-item span { font-size: 14px; line-height: 1.3; font-weight: 500; }
+.bif-hero__vitrina-item b { font-size: 14px; font-weight: 700; color: var(--bif-verde-profundo); }
+.bif-hero__vitrina-item:hover span { text-decoration: underline; }
+@media (max-width: 990px) {
+  .bif-hero__visual { justify-content: center; margin-top: 28px; }
+  .bif-hero__vitrina { max-width: none; }
+}
+
+/* ---------- Tarjetas: blancas, con borde fino, sin vidrio ni sombras grandes ---------- */
+.bif-card, .bif-articulo, .bif-razon, .bif-paso, .bif-aliado, .bif-categoria {
+  background: #fff !important; background-image: none !important;
+  -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+  border: 1px solid var(--bif-borde) !important; border-radius: var(--bif-radio) !important;
+  box-shadow: none !important; transform: none !important;
+}
+.bif-card::before, .bif-card::after, .bif-articulo::before, .bif-articulo::after,
+.bif-razon::before, .bif-razon::after, .bif-categoria::before, .bif-categoria::after { display: none !important; }
+.bif-card:hover, .bif-articulo:hover, .bif-categoria:hover, .bif-aliado:hover { border-color: #C9D3C4 !important; box-shadow: 0 2px 8px rgba(20, 40, 15, .06) !important; transform: none !important; }
+.bif-card__media { border-radius: 6px !important; }
+
+/* Categorías: sin íconos ni botones en forma de píldora */
+.bif-categoria__icono { display: none !important; }
+.bif-categoria__link { background: none !important; border: 0 !important; border-radius: 0 !important; padding: 0 !important; color: var(--bif-verde) !important; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Cajas verdes: color sólido, sin brillos */
+.bif-confianza__caja, .bif-cta__caja { background: var(--bif-verde-profundo) !important; background-image: none !important; border-radius: 12px !important; box-shadow: none !important; }
+.bif-confianza__caja::before, .bif-confianza__caja::after, .bif-cta__caja::before, .bif-cta__caja::after { display: none !important; }
+
+/* Historia */
+.bif-historia__foto { border-radius: var(--bif-radio) !important; box-shadow: none !important; }
+.bif-historia__sello { border-radius: 6px !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+
+/* Secciones que se quitan de la portada: cinta de palabras gigantes y "3 pasos" */
+.shopify-section:has(.bif-cinta), .shopify-section:has(.bif-pasos) { display: none !important; }

@@ -42,7 +42,7 @@
 
       {%- if section.settings.boton_texto != blank -%}
         <a class="bif-btn bif-btn--verde" href="{{ section.settings.boton_enlace | default: '/pages/acerca-de-nosotros' }}">
-          {{ section.settings.boton_texto }} {% render 'bif-icono', nombre: 'flecha' %}
+          {{ section.settings.boton_texto }}
         </a>
       {%- endif -%}
     </div>

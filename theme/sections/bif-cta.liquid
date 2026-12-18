@@ -14,7 +14,7 @@
       </div>
       <div class="bif-cta__botones">
         <a class="bif-btn bif-btn--blanco" href="{{ section.settings.boton_enlace | default: routes.all_products_collection_url }}">
-          {{ section.settings.boton_texto }} {% render 'bif-icono', nombre: 'flecha' %}
+          {{ section.settings.boton_texto }}
         </a>
         {%- if wa != blank -%}
           <a class="bif-btn bif-btn--linea-blanca" href="https://wa.me/{{ wa }}?text={{ section.settings.wa_mensaje | url_encode }}" target="_blank" rel="noopener">

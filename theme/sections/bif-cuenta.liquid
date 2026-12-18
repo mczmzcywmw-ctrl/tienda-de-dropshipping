@@ -33,7 +33,7 @@
     </div>
 
     {%- if section.settings.boton != blank -%}
-      <a class="bif-cuenta__boton" href="{{ section.settings.enlace | default: routes.all_products_collection_url }}">{{ section.settings.boton }} <span aria-hidden="true">→</span></a>
+      <a class="bif-cuenta__boton" href="{{ section.settings.enlace | default: routes.all_products_collection_url }}">{{ section.settings.boton }}</a>
     {%- endif -%}
   </div>
   <p class="bif-cuenta__fin-msg" hidden>{{ section.settings.mensaje_fin }}</p>

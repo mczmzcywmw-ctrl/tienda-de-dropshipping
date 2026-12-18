@@ -37,7 +37,7 @@
           <nav class="bif-legal__otras" aria-label="Otras políticas">
             <span>{{ section.settings.menu_titulo }}</span>
             {%- for link in section.settings.menu.links -%}
-              <a href="{{ link.url }}" {% if link.current %}aria-current="page"{% endif %}>{{ link.title }} {% render 'bif-icono', nombre: 'flecha' %}</a>
+              <a href="{{ link.url }}" {% if link.current %}aria-current="page"{% endif %}>{{ link.title }}</a>
             {%- endfor -%}
           </nav>
         {%- endif -%}

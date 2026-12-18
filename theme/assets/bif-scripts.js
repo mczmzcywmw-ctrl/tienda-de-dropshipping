@@ -277,7 +277,7 @@
             caja.innerHTML = '<p class="bif-busqueda__sub">Productos</p><div class="bif-busqueda__lista">' + ps.map(function (p, i) {
               var img = p.image ? '<img src="' + p.image + (p.image.indexOf('?') > -1 ? '&' : '?') + 'width=160" alt="" loading="lazy">' : '';
               return '<a class="bif-busqueda__item" style="--n:' + i + '" href="' + p.url + '"><span class="bif-busqueda__img">' + img + '</span><span><b>' + esc(p.title) + '</b><small>' + (p.price ? '$' + Math.round(Number(p.price)).toLocaleString('es-CO') : '') + '</small></span></a>';
-            }).join('') + '</div><a class="bif-busqueda__todos" href="' + raizUrl + 'search?type=product&q=' + encodeURIComponent(q) + '">Ver todos los resultados →</a>';
+            }).join('') + '</div><a class="bif-busqueda__todos" href="' + raizUrl + 'search?type=product&q=' + encodeURIComponent(q) + '">Ver todos los resultados</a>';
           })
           .catch(function () {});
       }, 200);

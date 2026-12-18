@@ -136,7 +136,7 @@
           <h2>{{ section.settings.vision_titulo }}</h2>
           <div class="bif-rte">{{ section.settings.vision_texto }}</div>
           <div class="bif-hero__botones">
-            <a class="bif-btn bif-btn--blanco" href="{{ routes.all_products_collection_url }}">Ver productos {% render 'bif-icono', nombre: 'flecha' %}</a>
+            <a class="bif-btn bif-btn--blanco" href="{{ routes.all_products_collection_url }}">Ver productos</a>
             {%- if wa != blank -%}
               <a class="bif-btn bif-btn--linea-blanca" href="https://wa.me/{{ wa }}" target="_blank" rel="noopener">{% render 'bif-icono', nombre: 'whatsapp' %} Escríbenos</a>
             {%- endif -%}
