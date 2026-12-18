@@ -1,0 +1,64 @@
+{{ 'bif-styles.css' | asset_url | stylesheet_tag }}
+
+{%- comment -%}
+  Portada del inicio: texto a un lado y foto real de la sede al otro.
+  Debajo, tres garantías cortas. Sin animaciones ni adornos.
+{%- endcomment -%}
+{%- liquid
+  assign wa = section.settings.whatsapp | remove: '+' | remove: ' '
+  assign wa_texto = 'Hola BIF, quiero asesoría para elegir un producto.' | url_encode
+-%}
+<section class="bif-portada bif-section">
+  <div class="bif-container bif-portada__grid">
+    <div class="bif-portada__texto">
+      <h1>{{ section.settings.titulo }}</h1>
+      {%- if section.settings.texto != blank -%}<p>{{ section.settings.texto }}</p>{%- endif -%}
+      <div class="bif-portada__botones">
+        <a class="bif-btn bif-btn--verde" href="{{ section.settings.boton1_enlace | default: routes.all_products_collection_url }}">{{ section.settings.boton1_texto }}</a>
+        {%- if wa != blank -%}
+          <a class="bif-btn bif-btn--linea" href="https://wa.me/{{ wa }}?text={{ wa_texto }}" target="_blank" rel="noopener">{% render 'bif-icono', nombre: 'whatsapp' %} {{ section.settings.boton2_texto }}</a>
+        {%- endif -%}
+      </div>
+      <ul class="bif-portada__garantias">
+        {%- if section.settings.garantia1 != blank -%}<li>{% render 'bif-icono', nombre: 'camion' %}<span>{{ section.settings.garantia1 }}</span></li>{%- endif -%}
+        {%- if section.settings.garantia2 != blank -%}<li>{% render 'bif-icono', nombre: 'candado' %}<span>{{ section.settings.garantia2 }}</span></li>{%- endif -%}
+        {%- if section.settings.garantia3 != blank -%}<li>{% render 'bif-icono', nombre: 'whatsapp' %}<span>{{ section.settings.garantia3 }}</span></li>{%- endif -%}
+      </ul>
+    </div>
+    <div class="bif-portada__foto">
+      {%- if section.settings.imagen != blank -%}
+        <img
+          src="{{ section.settings.imagen | image_url: width: 1200 }}"
+          srcset="{{ section.settings.imagen | image_url: width: 700 }} 700w, {{ section.settings.imagen | image_url: width: 1200 }} 1200w"
+          sizes="(max-width: 990px) 100vw, 50vw"
+          alt="{{ section.settings.imagen.alt | default: 'Sede de BIF en Cali' | escape }}"
+          width="{{ section.settings.imagen.width }}" height="{{ section.settings.imagen.height }}"
+          fetchpriority="high">
+      {%- else -%}
+        {{ 'image' | placeholder_svg_tag }}
+      {%- endif -%}
+      {%- if section.settings.pie_foto != blank -%}<span class="bif-portada__pie">{{ section.settings.pie_foto }}</span>{%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "BIF – Portada",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "titulo", "label": "Título", "default": "Homeopatía, medicina natural y suplementos" },
+    { "type": "textarea", "id": "texto", "label": "Texto", "default": "Productos de laboratorios reconocidos, elegidos con cuidado y con asesoría por WhatsApp antes y después de tu compra." },
+    { "type": "text", "id": "boton1_texto", "label": "Botón principal – texto", "default": "Ver productos" },
+    { "type": "url", "id": "boton1_enlace", "label": "Botón principal – enlace" },
+    { "type": "text", "id": "boton2_texto", "label": "Botón WhatsApp – texto", "default": "Pedir asesoría" },
+    { "type": "text", "id": "whatsapp", "label": "Número de WhatsApp (con indicativo)", "default": "573173570881" },
+    { "type": "text", "id": "garantia1", "label": "Garantía 1", "default": "Envíos a toda Colombia" },
+    { "type": "text", "id": "garantia2", "label": "Garantía 2", "default": "Pago seguro con Mercado Pago" },
+    { "type": "text", "id": "garantia3", "label": "Garantía 3", "default": "Asesoría por WhatsApp" },
+    { "type": "image_picker", "id": "imagen", "label": "Foto" },
+    { "type": "text", "id": "pie_foto", "label": "Texto sobre la foto (opcional)" }
+  ],
+  "presets": [{ "name": "BIF – Portada" }]
+}
+{% endschema %}

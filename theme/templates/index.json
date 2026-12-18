@@ -1,115 +1,19 @@
 {
   "sections": {
-    "hero": {
-      "type": "bif-hero",
+    "portada": {
+      "type": "bif-portada",
       "settings": {
-        "antetitulo": "BIF · Tienda de Bienestar",
-        "titulo": "Homeopatía, medicina natural y suplementos para tu bienestar integral.",
-        "texto": "Productos de laboratorios reconocidos, elegidos con cuidado y con asesoría personalizada por WhatsApp antes y después de tu compra.",
-        "mostrar_producto": false,
-        "imagen_fondo": "shopify://shop_images/bif-fondo-naturaleza.png",
-        "titulo_acento": "",
-        "palabras_rotan": "",
-        "orbita_productos": false,
-        "orbita_sello": "BIENESTAR NATURAL • DESDE 2017"
-      },
-      "blocks": {
-        "cifra_1": {
-          "type": "cifra",
-          "settings": {
-            "prefijo": "+",
-            "numero": 1000,
-            "contar": true,
-            "texto": "Pacientes atendidos"
-          }
-        },
-        "cifra_2": {
-          "type": "cifra",
-          "settings": {
-            "prefijo": "+",
-            "numero": 5,
-            "contar": true,
-            "texto": "Años de desarrollo y estudio"
-          }
-        },
-        "cifra_3": {
-          "type": "cifra",
-          "settings": {
-            "prefijo": "",
-            "numero": 2017,
-            "contar": false,
-            "texto": "Acompañándote desde"
-          }
-        }
-      },
-      "block_order": [
-        "cifra_1",
-        "cifra_2",
-        "cifra_3"
-      ]
-    },
-    "beneficios": {
-      "type": "bif-beneficios",
-      "blocks": {
-        "beneficio_1": {
-          "type": "beneficio",
-          "settings": {
-            "icono": "camion",
-            "titulo": "Envíos a todo el país",
-            "texto": "Llevamos tu pedido a cualquier ciudad de Colombia."
-          }
-        },
-        "beneficio_2": {
-          "type": "beneficio",
-          "settings": {
-            "icono": "candado",
-            "titulo": "Pagos seguros",
-            "texto": "Paga con tarjeta y otros medios de forma protegida."
-          }
-        },
-        "beneficio_3": {
-          "type": "beneficio",
-          "settings": {
-            "icono": "atencion",
-            "titulo": "Atención personalizada",
-            "texto": "Te asesoramos para que elijas lo mejor para ti."
-          }
-        },
-        "beneficio_4": {
-          "type": "beneficio",
-          "settings": {
-            "icono": "escudo",
-            "titulo": "Protocolos de bioseguridad",
-            "texto": "Cuidamos cada producto desde el empaque hasta tu puerta."
-          }
-        },
-        "beneficio_5": {
-          "type": "beneficio",
-          "settings": {
-            "icono": "hoja",
-            "titulo": "Enfoque natural",
-            "texto": "Alternativas suaves que respetan tu cuerpo."
-          }
-        },
-        "beneficio_6": {
-          "type": "beneficio",
-          "settings": {
-            "icono": "estrella",
-            "titulo": "Productos de calidad",
-            "texto": "Elegimos marcas y laboratorios confiables para ti."
-          }
-        }
-      },
-      "block_order": [
-        "beneficio_1",
-        "beneficio_2",
-        "beneficio_3",
-        "beneficio_4",
-        "beneficio_5",
-        "beneficio_6"
-      ],
-      "settings": {},
-      "disabled": true
+        "titulo": "Homeopatía, medicina natural y suplementos",
+        "texto": "Productos de laboratorios reconocidos, elegidos con cuidado y con asesoría por WhatsApp antes y después de tu compra.",
+        "boton1_texto": "Ver productos",
+        "boton2_texto": "Pedir asesoría",
+        "whatsapp": "573173570881",
+        "garantia1": "Envíos a toda Colombia",
+        "garantia2": "Pago seguro con Mercado Pago",
+        "garantia3": "Asesoría por WhatsApp",
+        "imagen": "shopify://shop_images/bif-sede-cali.webp",
+        "pie_foto": "Nuestra sede en Cali"
+      }
     },
     "categorias": {
       "type": "bif-categorias",
@@ -153,7 +57,10 @@
         "categoria_2",
         "categoria_3"
       ],
-      "settings": {}
+      "settings": {
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
     },
     "productos": {
       "type": "bif-productos",
@@ -162,8 +69,8 @@
         "antetitulo": "Nuestra tienda",
         "titulo": "Productos para tu bienestar",
         "cantidad": 8,
-        "padding_top": 64,
-        "padding_bottom": 88
+        "padding_top": 56,
+        "padding_bottom": 64
       }
     },
     "confianza": {
@@ -197,55 +104,17 @@
         "razon_3"
       ],
       "settings": {
-        "texto": "En BIF no solo vendemos productos: te acompañamos. Resolvemos tus dudas antes y después de tu compra para que tomes la mejor decisión para tu salud."
+        "texto": "En BIF no solo vendemos productos: te acompañamos. Resolvemos tus dudas antes y después de tu compra para que tomes la mejor decisión para tu salud.",
+        "padding_top": 64,
+        "padding_bottom": 64
       }
     },
     "blog": {
       "type": "bif-blog",
-      "settings": {}
-    },
-    "cinta": {
-      "type": "bif-cinta",
       "settings": {
-        "palabras": "Homeopáticos, Vitaminas, Suplementos, Creatina, Esencias florales, Plantas medicinales, Bienestar"
+        "padding_top": 64,
+        "padding_bottom": 64
       }
-    },
-    "pasos": {
-      "type": "bif-pasos",
-      "settings": {
-        "texto": "Sin filas, sin complicaciones: pide desde tu casa y recíbelo en la puerta."
-      },
-      "blocks": {
-        "paso_1": {
-          "type": "paso",
-          "settings": {
-            "icono": "bolsa",
-            "titulo": "Elige tus productos",
-            "texto": "Explora el catálogo o escríbenos y te ayudamos a elegir lo mejor para ti."
-          }
-        },
-        "paso_2": {
-          "type": "paso",
-          "settings": {
-            "icono": "candado",
-            "titulo": "Paga de forma segura",
-            "texto": "Pagos protegidos con tarjeta y otros medios. Tus datos siempre están seguros."
-          }
-        },
-        "paso_3": {
-          "type": "paso",
-          "settings": {
-            "icono": "camion",
-            "titulo": "Recíbelo en casa",
-            "texto": "Enviamos a todo el país con protocolos de bioseguridad en cada pedido."
-          }
-        }
-      },
-      "block_order": [
-        "paso_1",
-        "paso_2",
-        "paso_3"
-      ]
     },
     "historia": {
       "type": "bif-historia",
@@ -287,55 +156,51 @@
     },
     "aliados": {
       "type": "bif-aliados",
-      "settings": {},
+      "settings": {
+        "titulo": "Nuestros aliados",
+        "texto": "Trabajamos con laboratorios reconocidos en homeopatía, productos naturales y nutrición deportiva."
+      },
       "blocks": {
         "a1": {
           "type": "aliado",
           "settings": {
             "nombre": "Heel",
-            "detalle": "Homeopatía"
+            "logo": "shopify://shop_images/aliado-heel.png"
           }
         },
         "a2": {
           "type": "aliado",
           "settings": {
             "nombre": "Laboratorio Homeopático Alemán",
-            "detalle": "Homeopatía"
+            "logo": "shopify://shop_images/aliado-lha.png"
           }
         },
         "a3": {
           "type": "aliado",
           "settings": {
             "nombre": "Jaquin de Francia",
-            "detalle": "Esencias y naturales"
+            "logo": "shopify://shop_images/aliado-jaquin.png"
           }
         },
         "a4": {
           "type": "aliado",
           "settings": {
-            "nombre": "Bio-Forschung",
-            "detalle": "Homeopatía spagírica"
+            "nombre": "Nutrabiotics",
+            "logo": "shopify://shop_images/aliado-nutrabiotics.png"
           }
         },
         "a5": {
           "type": "aliado",
           "settings": {
             "nombre": "Holistic Life Group",
-            "detalle": "Esencias florales"
+            "logo": "shopify://shop_images/aliado-hlg.png"
           }
         },
         "a6": {
           "type": "aliado",
           "settings": {
             "nombre": "Healthy Sports",
-            "detalle": "Nutrición deportiva"
-          }
-        },
-        "a7": {
-          "type": "aliado",
-          "settings": {
-            "nombre": "Nutra",
-            "detalle": "Suplementos"
+            "logo": "shopify://shop_images/aliado-healthy-sports.png"
           }
         }
       },
@@ -345,20 +210,16 @@
         "a3",
         "a4",
         "a5",
-        "a6",
-        "a7"
+        "a6"
       ]
     }
   },
   "order": [
-    "hero",
-    "cinta",
+    "portada",
+    "aliados",
     "categorias",
     "productos",
-    "aliados",
-    "beneficios",
     "confianza",
-    "pasos",
     "historia",
     "blog",
     "cta"

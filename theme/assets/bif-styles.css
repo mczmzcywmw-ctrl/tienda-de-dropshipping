@@ -1804,3 +1804,65 @@ main[data-template^="product"] .quantity-selector, .shopify-payment-button__butt
 /* Descripción del producto y marca: subtítulos normales, sin mayúsculas espaciadas */
 .bif-pd-desc p > strong:first-child { font-size: 16px !important; letter-spacing: 0 !important; text-transform: none !important; color: var(--bif-verde-profundo) !important; margin-top: 8px; }
 .bif-pd-marca { letter-spacing: 0 !important; text-transform: none !important; font-size: 14px !important; font-weight: 600 !important; }
+
+/* =====================================================================
+   Inicio reorganizado (dic-2026): portada con foto real, logos de aliados
+   y menos espacios vacíos.
+   ===================================================================== */
+.bif-portada.bif-section { padding: 48px 0 56px !important; background: var(--bif-crema); border-bottom: 1px solid var(--bif-borde); }
+.bif-portada__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+.bif-portada h1 { font-size: 46px; line-height: 1.12; letter-spacing: -0.015em; color: var(--bif-verde-profundo); }
+.bif-portada__texto > p { margin-top: 18px !important; max-width: 520px; font-size: 17px; color: var(--bif-gris); }
+.bif-portada__botones { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.bif-portada__botones .bif-btn { min-height: 50px; padding: 0 26px; }
+.bif-portada__botones .bif-btn svg { width: 18px; height: 18px; }
+.bif-portada__garantias { list-style: none; display: flex; flex-wrap: wrap; gap: 10px 26px; margin-top: 32px !important; padding-top: 24px !important; border-top: 1px solid var(--bif-borde); }
+.bif-portada__garantias li { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--bif-texto); font-weight: 500; }
+.bif-portada__garantias svg { width: 18px; height: 18px; color: var(--bif-verde); flex-shrink: 0; }
+.bif-portada__foto { position: relative; border-radius: var(--bif-radio); overflow: hidden; aspect-ratio: 4 / 3; background: #eee; }
+.bif-portada__foto img, .bif-portada__foto svg { width: 100%; height: 100%; object-fit: cover; display: block; }
+.bif-portada__pie { position: absolute; left: 14px; bottom: 14px; padding: 6px 12px; border-radius: 6px; background: #fff; font-size: 13px; font-weight: 600; color: var(--bif-verde-profundo); }
+@media (max-width: 990px) {
+  .bif-portada.bif-section { padding: 28px 0 36px !important; }
+  .bif-portada__grid { grid-template-columns: 1fr; gap: 28px; }
+  .bif-portada h1 { font-size: 32px; }
+  .bif-portada__texto > p { font-size: 16px; }
+  .bif-portada__botones .bif-btn { flex: 1 1 100%; }
+  .bif-portada__garantias { flex-direction: column; gap: 10px; margin-top: 24px !important; padding-top: 20px !important; }
+}
+
+/* Aliados: franja de logos, compacta */
+.bif-aliados.bif-section { padding: 48px 0 !important; }
+.bif-aliados .bif-titulo { margin-bottom: 28px; }
+.bif-aliados .bif-titulo h2 { font-size: 26px; }
+.bif-aliados .bif-titulo p { font-size: 15px; margin-top: 8px !important; }
+.bif-aliados__lista { grid-template-columns: repeat(6, 1fr) !important; gap: 12px !important; }
+.bif-aliado { min-height: 96px !important; padding: 10px 14px !important; }
+.bif-aliado img { width: 100%; max-width: 170px !important; max-height: 85px !important; aspect-ratio: 2 / 1; object-fit: contain; }
+@media (max-width: 990px) { .bif-aliados__lista { grid-template-columns: repeat(3, 1fr) !important; } }
+@media (max-width: 560px) { .bif-aliados.bif-section { padding: 36px 0 !important; } .bif-aliados__lista { grid-template-columns: repeat(2, 1fr) !important; gap: 10px !important; } .bif-aliado { min-height: 80px !important; } }
+
+/* Títulos de sección más cerca de su contenido */
+.bif-titulo { margin-bottom: 36px; }
+@media (max-width: 990px) { .bif-titulo { margin-bottom: 28px; } .bif-titulo h2 { font-size: 28px; } }
+
+/* Confianza: las dos columnas arriba, sin hueco */
+.bif-confianza__grid { align-items: start !important; gap: 48px !important; }
+.bif-confianza__caja { padding: 44px 40px !important; }
+.bif-confianza__lista { gap: 14px !important; }
+
+/* Historia en el inicio: sin foto (ya está en la portada); texto y fechas lado a lado */
+.bif-historia.bif-section { padding: 64px 0 !important; }
+body:has(.bif-portada) .bif-historia__foto { display: none !important; }
+body:has(.bif-portada) .bif-historia__grid { grid-template-columns: 1fr !important; }
+@media (min-width: 991px) {
+  body:has(.bif-portada) .bif-historia__texto { display: grid; grid-template-columns: 1fr 1fr; column-gap: 72px; align-items: start; }
+  body:has(.bif-portada) .bif-historia__texto > :not(.bif-historia__linea) { grid-column: 1; }
+  body:has(.bif-portada) .bif-historia__linea { grid-column: 2; grid-row: 1 / span 3; margin-top: 0 !important; }
+  body:has(.bif-portada) .bif-historia__texto > .bif-btn { justify-self: start; margin-top: 24px; }
+}
+@media (max-width: 990px) { .bif-historia.bif-section { padding: 48px 0 !important; } }
+
+/* Llamado final más cerca */
+.bif-cta.bif-section { padding: 0 0 64px !important; }
+@media (max-width: 990px) { .bif-cta.bif-section { padding: 0 0 48px !important; } }
