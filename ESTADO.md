@@ -14,3 +14,8 @@
 - Quitadas frases tipo "estudios dicen" en 3 productos y 9 artículos.
 - Página nueva /pages/compra-segura (pagos con Mercado Pago), en menús de pie de página.
 - Tema v24 (pago seguro) 158173724870: recuadro "Pago 100% seguro con Mercado Pago" en bif-compra. Falta que se publique.
+
+### 18-dic – Diseño sobrio (v25, sin publicar)
+- Tema "BIF Bienestar v25 (diseño sobrio)" (158175461574): sin flechas, sin vidrio, sin animaciones al bajar, sin textos pequeños sobre títulos ni números decorativos, sin cinta de palabras gigantes ni sección "3 pasos".
+- Encabezado blanco de lado a lado; portada verde sólida con 4 productos reales; botones y campos rectos (8px); pie sin logos de PayPal (se paga con Mercado Pago).
+- Falta que el usuario lo publique.
