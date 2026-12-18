@@ -1766,3 +1766,21 @@ button[name="checkout"]:hover, .cart__checkout-button:hover {
 
 /* Secciones que se quitan de la portada: cinta de palabras gigantes y "3 pasos" */
 .shopify-section:has(.bif-cinta), .shopify-section:has(.bif-pasos) { display: none !important; }
+
+/* ---------- Ajustes tras revisar la vista previa ---------- */
+/* Barra de atajos: color sólido (el degradado se había quitado) */
+.shopify-section:has(> .bif-atajos) { background: #1F3B17 !important; }
+.bif-atajos__cinta { -webkit-mask-image: none !important; mask-image: none !important; }
+
+/* Encabezado: franja blanca de lado a lado, sin efecto flotante */
+#header-group .shopify-section:has(> .bif-cap) { background: #fff !important; border-bottom: 1px solid var(--bif-borde); }
+.bif-cap__barra { border: 0 !important; box-shadow: none !important; border-radius: 0 !important; margin: 0 !important; }
+
+/* Razones para confiar: sin la columna del número que se quitó */
+.bif-razon { grid-template-columns: 1fr !important; padding: 22px 24px !important; }
+
+/* Tarjetas de producto: sin marca en mayúsculas y botones alineados */
+.bif-card__tipo { display: none !important; }
+.bif-card__cuerpo { display: flex; flex-direction: column; flex: 1; }
+.bif-card__cuerpo > form, .bif-card__cuerpo > .bif-btn { margin-top: auto; }
+.bif-card { display: flex; flex-direction: column; }
