@@ -31,13 +31,14 @@
           src="{{ section.settings.imagen | image_url: width: 1200 }}"
           srcset="{{ section.settings.imagen | image_url: width: 700 }} 700w, {{ section.settings.imagen | image_url: width: 1200 }} 1200w"
           sizes="(max-width: 990px) 100vw, 50vw"
-          alt="{{ section.settings.imagen.alt | default: 'Sede de BIF en Cali' | escape }}"
+          alt="{{ section.settings.imagen.alt | default: 'Familia feliz' | escape }}"
           width="{{ section.settings.imagen.width }}" height="{{ section.settings.imagen.height }}"
           fetchpriority="high">
       {%- else -%}
         {{ 'image' | placeholder_svg_tag }}
       {%- endif -%}
       {%- if section.settings.pie_foto != blank -%}<span class="bif-portada__pie">{{ section.settings.pie_foto }}</span>{%- endif -%}
+      {%- if section.settings.credito != blank -%}<a class="bif-portada__credito" href="https://www.freepik.es" target="_blank" rel="noopener nofollow">{{ section.settings.credito }}</a>{%- endif -%}
     </div>
   </div>
 </section>
@@ -57,7 +58,8 @@
     { "type": "text", "id": "garantia2", "label": "Garantía 2", "default": "Pago seguro con Mercado Pago" },
     { "type": "text", "id": "garantia3", "label": "Garantía 3", "default": "Asesoría por WhatsApp" },
     { "type": "image_picker", "id": "imagen", "label": "Foto" },
-    { "type": "text", "id": "pie_foto", "label": "Texto sobre la foto (opcional)" }
+    { "type": "text", "id": "pie_foto", "label": "Texto sobre la foto (opcional)" },
+    { "type": "text", "id": "credito", "label": "Crédito de la foto (letra pequeña)" }
   ],
   "presets": [{ "name": "BIF – Portada" }]
 }

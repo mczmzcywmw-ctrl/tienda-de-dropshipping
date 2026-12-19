@@ -1866,3 +1866,6 @@ body:has(.bif-portada) .bif-historia__grid { grid-template-columns: 1fr !importa
 /* Llamado final más cerca */
 .bif-cta.bif-section { padding: 0 0 64px !important; }
 @media (max-width: 990px) { .bif-cta.bif-section { padding: 0 0 48px !important; } }
+/* Crédito de la foto de portada (licencia Freepik) */
+.bif-portada__credito { position: absolute; right: 8px; bottom: 6px; font-size: 9px; line-height: 1; color: rgba(255,255,255,.75); text-decoration: none; text-shadow: 0 0 3px rgba(0,0,0,.5); }
+.bif-portada__credito:hover { color: #fff; }
