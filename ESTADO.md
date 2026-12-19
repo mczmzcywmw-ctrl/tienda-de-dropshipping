@@ -41,3 +41,7 @@
 - Sub-mercado **Zonas lejanas** (gid://shopify/Market/44120473798: Amazonas, Arauca, Casanare, Caquetá, Chocó, Guainía, Guaviare, Putumayo, San Andrés, Vaupés, Vichada): $28.000.
 - **Recoger en tienda** activado en la Unidad Médica BIF (Cl. 13 #78-54, Ciudad Capri), listo en 24 h, sin costo.
 - No mencionar la app que se usa para los domicilios.
+
+## 19-dic: foto de portada
+- Portada (v27) usa `bif-familia-feliz.jpg` (foto real de Freepik, "Loving couple looking at camera hugging their daughter in park", licencia gratuita). La sede ya no sale en la portada.
+- Licencia gratuita de Freepik pide dar crédito ("Imagen de Freepik") salvo que se compre la licencia premium. Pendiente decidir con el usuario.
