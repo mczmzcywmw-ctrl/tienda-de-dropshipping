@@ -44,6 +44,12 @@
         "contactType": "customer service",
         "areaServed": "CO",
         "availableLanguage": "es"
+      },
+      "hasMerchantReturnPolicy": {
+        "@type": "MerchantReturnPolicy",
+        "applicableCountry": "CO",
+        "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted",
+        "url": {{ request.origin | append: '/pages/cambios-y-devoluciones' | json }}
       }
     }
     {%- if request.page_type == 'index' -%},
