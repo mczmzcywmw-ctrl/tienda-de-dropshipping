@@ -27,3 +27,9 @@
 - Menos espacio entre secciones; la historia del inicio va sin foto (texto y fechas lado a lado).
 - Publicados: Calmessens $109.990, Neurexan $85.990, Traumeel S $98.990, Atopeel's Ultraprotect Sun $134.990.
 - Time Max y Fórmula COLO26 quedan en BORRADOR por decisión del usuario (sin precio todavía). No publicarlos hasta que lo pida.
+
+### 19-dic – Devoluciones y avisos de Search Console
+- Página nueva "Cambios y devoluciones" (/pages/cambios-y-devoluciones, plantilla legal), en los menús del pie. Regla: no hay devolución por arrepentimiento (Ley 1480 art. 47); sí si llega dañado, abierto, vencido o equivocado.
+- No se pudo crear la "Política de reembolso" de Shopify (falta permiso write_legal_policies).
+- v27 "BIF Bienestar v27 (devoluciones)" (158216650950): bif-seo con hasMerchantReturnPolicy = MerchantReturnNotPermitted. Falta que el usuario la publique.
+- Envíos: Cali ~1 día; costo variable por domicilio (no nombrar la app) o recoger en la tienda. No se puso shippingDetails porque no hay tarifa fija. Falta saber envío al resto del país.
