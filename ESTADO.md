@@ -33,3 +33,11 @@
 - No se pudo crear la "Política de reembolso" de Shopify (falta permiso write_legal_policies).
 - v27 "BIF Bienestar v27 (devoluciones)" (158216650950): bif-seo con hasMerchantReturnPolicy = MerchantReturnNotPermitted. Falta que el usuario la publique.
 - Envíos: Cali ~1 día; costo variable por domicilio (no nombrar la app) o recoger en la tienda. No se puso shippingDetails porque no hay tarifa fija. Falta saber envío al resto del país.
+
+## 19-dic: tarifas de envío en el checkout
+- La tienda usa "envíos por mercado" (el perfil de envíos ya no manda en el checkout; se dejó actualizado igual por si se desactiva).
+- Mercado **Colombia** (gid://shopify/Market/41951461574): "Envío nacional por transportadora" $18.000.
+- Sub-mercado **Valle del Cauca** (gid://shopify/Market/44120441030): "Domicilio / envío en el Valle del Cauca" $12.000, gratis desde $150.000.
+- Sub-mercado **Zonas lejanas** (gid://shopify/Market/44120473798: Amazonas, Arauca, Casanare, Caquetá, Chocó, Guainía, Guaviare, Putumayo, San Andrés, Vaupés, Vichada): $28.000.
+- **Recoger en tienda** activado en la Unidad Médica BIF (Cl. 13 #78-54, Ciudad Capri), listo en 24 h, sin costo.
+- No mencionar la app que se usa para los domicilios.
