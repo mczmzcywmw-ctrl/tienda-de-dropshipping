@@ -43,5 +43,6 @@
 - No mencionar la app que se usa para los domicilios.
 
 ## 19-dic: foto de portada
-- Portada (v27) usa `bif-familia-feliz.jpg` (foto real de Freepik, "Loving couple looking at camera hugging their daughter in park", licencia gratuita). La sede ya no sale en la portada.
-- Licencia gratuita de Freepik pide dar crédito ("Imagen de Freepik") salvo que se compre la licencia premium. Pendiente decidir con el usuario.
+- Portada (v27) usa `bif-portada-familia.jpg`: foto real de Freepik "Cute family walking in a sunset summer park" (familia al atardecer en campo verde, elegida por el usuario), reducida a 2400x1600 porque Shopify no acepta más de 25 MP.
+- Licencia gratuita de Freepik: crédito "Imagen de Freepik" en letra muy pequeña en la esquina de la foto (ajuste `credito` de bif-portada, enlace a freepik.es).
+- Archivos de prueba (tmp-*) borrados.
