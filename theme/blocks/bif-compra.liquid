@@ -9,7 +9,7 @@
 -%}
 <div class="bif-pd-compra" {{ block.shopify_attributes }}>
   <ul class="bif-pd-compra__lista">
-    {%- if block.settings.envio != blank -%}<li>{% render 'bif-icono', nombre: 'camion' %}<span>{{ block.settings.envio }}</span></li>{%- endif -%}
+    {%- if block.settings.envio != blank -%}<li>{% render 'bif-icono', nombre: 'camion' %}<span>{{ block.settings.envio }}{%- if block.settings.envio_detalle != blank -%}<small class="bif-pd-compra__detalle">{{ block.settings.envio_detalle }}</small>{%- endif -%}</span></li>{%- endif -%}
     {%- if block.settings.pago != blank -%}<li>{% render 'bif-icono', nombre: 'candado' %}<span>{{ block.settings.pago }}</span></li>{%- endif -%}
   </ul>
   {%- if block.settings.seguro_titulo != blank -%}
@@ -39,6 +39,7 @@
   "name": "BIF – Compra segura",
   "settings": [
     { "type": "text", "id": "envio", "label": "Texto de envío", "default": "Envío a toda Colombia" },
+    { "type": "text", "id": "envio_detalle", "label": "Costo del envío", "default": "Valle del Cauca $12.000, gratis desde $150.000. Resto del país desde $18.000." },
     { "type": "text", "id": "pago", "label": "Texto de pago", "default": "Pago seguro con Mercado Pago" },
     { "type": "header", "content": "Pago seguro" },
     { "type": "text", "id": "seguro_titulo", "label": "Título", "default": "Pago 100% seguro con Mercado Pago" },

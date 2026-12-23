@@ -1,0 +1,18 @@
+{%- comment -%}
+  Línea del carrito: cuánto falta para el envío gratis en el Valle del Cauca (desde $150.000)
+  y costo para el resto del país. Se muestra desde snippets/cart-summary.liquid.
+{%- endcomment -%}
+{%- liquid
+  assign bif_meta = 15000000
+  assign bif_falta = bif_meta | minus: cart.items_subtotal_price
+-%}
+{%- if cart.item_count > 0 -%}
+  <div class="bif-carrito-envio">
+    {%- if bif_falta > 0 -%}
+      <p>Te faltan <b>{{ bif_falta | money_without_trailing_zeros }}</b> para el envío gratis en el Valle del Cauca.</p>
+    {%- else -%}
+      <p><b>Tu pedido tiene envío gratis</b> en el Valle del Cauca.</p>
+    {%- endif -%}
+    <small>Valle $12.000 · resto del país desde $18.000 · recoge gratis en Ciudad Capri, Cali.</small>
+  </div>
+{%- endif -%}

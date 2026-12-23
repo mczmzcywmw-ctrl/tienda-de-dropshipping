@@ -1901,3 +1901,11 @@ body:has(.bif-portada) .bif-historia__grid { grid-template-columns: 1fr !importa
 /* Página de producto: WhatsApp encima de la barra fija de compra (no tapa "Agregar al carrito") */
 body:has(sticky-add-to-cart) .bif-whatsapp { bottom: 96px; }
 @media (max-width: 749px) { body:has(sticky-add-to-cart) .bif-whatsapp { bottom: 88px; width: 48px; height: 48px; } }
+
+/* Costo de envío visible en producto y carrito */
+.bif-pd-compra__lista li span { display: flex; flex-direction: column; }
+.bif-pd-compra__detalle { font-size: 13px; color: var(--bif-texto-suave, #5a6655); margin-top: 2px; }
+.bif-carrito-envio { padding: 12px 14px; border-radius: 8px; background: #F1F6EC; border: 1px solid #d8e6cf; color: #1C2618; }
+.bif-carrito-envio p { margin: 0 0 4px; font-size: 14px; }
+.bif-carrito-envio b { color: #2f5d22; }
+.bif-carrito-envio small { display: block; font-size: 12.5px; color: #5a6655; }

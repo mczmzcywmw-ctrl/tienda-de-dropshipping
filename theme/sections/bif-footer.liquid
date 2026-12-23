@@ -49,6 +49,9 @@
         <div class="bif-footer__canales">
           <a href="{{ wa_url }}" target="_blank" rel="noopener">{% render 'bif-icono', nombre: 'whatsapp' %} WhatsApp</a>
           <a href="mailto:{{ section.settings.correo }}">{% render 'bif-icono', nombre: 'correo' %} Correo</a>
+          {%- if section.settings.instagram != blank -%}
+            <a href="{{ section.settings.instagram }}" target="_blank" rel="noopener">{% render 'bif-icono', nombre: 'instagram' %} Instagram</a>
+          {%- endif -%}
         </div>
         <div class="bif-newsletter">
           {%- form 'customer', id: 'bif-newsletter' -%}
@@ -147,7 +150,7 @@
     { "type": "text", "id": "whatsapp", "label": "WhatsApp (solo números con indicativo)", "default": "573173570881" },
     { "type": "text", "id": "whatsapp_visible", "label": "WhatsApp (como se muestra)", "default": "+57 317 357 0881" },
     { "type": "text", "id": "correo", "label": "Correo", "default": "tiendadebienestarbif25@gmail.com" },
-    { "type": "url", "id": "instagram", "label": "Enlace de Instagram" },
+    { "type": "url", "id": "instagram", "label": "Enlace de Instagram", "info": "Pega aquí el enlace de tu perfil, por ejemplo https://www.instagram.com/tu_cuenta. Aparece un botón de Instagram en el pie de página." },
     { "type": "url", "id": "tiktok", "label": "Enlace de TikTok" },
     { "type": "url", "id": "facebook", "label": "Enlace de Facebook (opcional)" },
     { "type": "header", "content": "Parte inferior" },
