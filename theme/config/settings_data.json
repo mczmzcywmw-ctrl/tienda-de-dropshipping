@@ -4,6 +4,7 @@
     "page_width": "narrow",
     "currency_code_enabled_product_pages": false,
     "currency_code_enabled_product_cards": false,
+    "currency_code_enabled_cart_total": false,
     "type_body_font": "inter_n4",
     "type_subheading_font": "inter_n5",
     "type_heading_font": "inter_n7",
