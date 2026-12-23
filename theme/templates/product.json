@@ -253,7 +253,10 @@
             },
             "bif_compra": {
               "type": "bif-compra",
-              "settings": {}
+              "settings": {
+                "envio": "Envío a toda Colombia o recoge gratis en Cali",
+                "pago": "Si llega dañado o vencido, te lo cambiamos"
+              }
             },
             "bif_descripcion": {
               "type": "bif-descripcion",

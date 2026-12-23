@@ -103,7 +103,7 @@
       <span>© {{ 'now' | date: '%Y' }} {{ section.settings.copyright | remove: '© 2025 ' | remove: '© 2026 ' }}</span>
       {%- if section.settings.mostrar_pagos -%}
         <div class="bif-pagos">
-          <span class="bif-pagos__texto">{% render 'bif-icono', nombre: 'candado' %} Pagos seguros</span>
+          <span class="bif-pagos__texto">{% render 'bif-icono', nombre: 'candado' %} Pagos seguros con Mercado Pago</span>
           {%- liquid
             assign tipos = shop.enabled_payment_types
             if tipos.size == 0
@@ -111,6 +111,7 @@
             endif
           -%}
           {%- for tipo in tipos -%}
+            {%- if tipo == 'paypal' -%}{%- continue -%}{%- endif -%}
             {{ tipo | payment_type_svg_tag: class: 'icon icon--full-color' }}
           {%- endfor -%}
         </div>

@@ -1869,3 +1869,31 @@ body:has(.bif-portada) .bif-historia__grid { grid-template-columns: 1fr !importa
 /* Crédito de la foto de portada (licencia Freepik) */
 .bif-portada__credito { position: absolute; right: 8px; bottom: 6px; font-size: 9px; line-height: 1; color: rgba(255,255,255,.75); text-decoration: none; text-shadow: 0 0 3px rgba(0,0,0,.5); }
 .bif-portada__credito:hover { color: #fff; }
+
+/* ==========================================================
+   v28 · Auditoría (dic-2026)
+   ========================================================== */
+/* Logo quieto: no gira, no crece, no se encoge al bajar */
+.bif-cap__sello, .bif-cab__sello, .bif-cap.is-scrolled .bif-cap__sello, .bif-cab.is-scrolled .bif-cab__sello { transition: none !important; }
+.bif-cap__sello img, .bif-cab__sello img, .bif-logo img { transition: none !important; transform: none !important; filter: none !important; }
+.bif-cap__sello::after, .bif-cab__sello::before { display: none !important; }
+.bif-cap__marca:hover .bif-cap__sello img, .bif-cab__marca:hover .bif-cab__sello img, .bif-logo:hover img { transform: none !important; }
+.bif-cap.is-scrolled .bif-cap__sello { width: 62px !important; height: 62px !important; }
+@media (max-width: 990px) { .bif-cap.is-scrolled .bif-cap__sello, .bif-cap__sello { width: 46px !important; height: 46px !important; } }
+
+/* Un solo botón flotante (WhatsApp): sin "volver arriba" */
+.bif-arriba { display: none !important; }
+
+/* Página de productos: sin texto pequeño en mayúsculas encima del título */
+.bif-explorar__ante { display: none !important; }
+
+/* Pie: texto de pago legible */
+.bif-pagos__texto { margin-right: 0; }
+/* Encabezado estable: misma altura al bajar, sin barra de progreso ni sombras */
+.bif-cap__barra, .bif-cap.is-scrolled .bif-cap__barra { transition: none !important; height: 76px !important; box-shadow: none !important; }
+@media (max-width: 990px) { .bif-cap__barra, .bif-cap.is-scrolled .bif-cap__barra { height: 64px !important; } }
+.bif-header__progreso { display: none !important; }
+
+/* Producto: un solo botón principal (Agregar al carrito); "Comprar ahora" queda secundario */
+.shopify-payment-button__button--unbranded { background: #fff !important; color: var(--bif-verde-profundo, #1F3B17) !important; border: 1.5px solid var(--bif-verde, #477E33) !important; border-radius: 8px !important; box-shadow: none !important; font-weight: 600; }
+.shopify-payment-button__button--unbranded:hover { background: #F3F7F0 !important; }

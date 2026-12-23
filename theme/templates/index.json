@@ -22,7 +22,7 @@
           "type": "categoria",
           "settings": {
             "titulo": "Homeopáticos",
-            "texto": "Alternativas naturales y suaves para acompañar tu salud día a día.",
+            "texto": "Para el sueño, el estrés, las defensas, la digestión y los golpes.",
             "icono": "gota",
             "color": "#477E33",
             "boton": "Ver homeopáticos",
@@ -33,7 +33,7 @@
           "type": "categoria",
           "settings": {
             "titulo": "Nutrición deportiva",
-            "texto": "Creatina y suplementos para rendir y recuperarte mejor.",
+            "texto": "Creatina monohidratada de Healthy Sports.",
             "icono": "pesa",
             "color": "#3A6B8A",
             "boton": "Ver suplementos",
@@ -44,7 +44,7 @@
           "type": "categoria",
           "settings": {
             "titulo": "Naturales y vitaminas",
-            "texto": "Vitaminas, minerales y productos de origen natural para tu bienestar.",
+            "texto": "Vitamina C, vitamina D3, magnesio, ashwagandha, glutatión y más.",
             "icono": "hoja",
             "color": "#B08A2E",
             "boton": "Ver naturales",
@@ -79,34 +79,44 @@
         "razon_1": {
           "type": "razon",
           "settings": {
-            "titulo": "Productos seleccionados con cuidado",
-            "texto": "Solo ofrecemos productos de marcas y laboratorios confiables."
+            "titulo": "Laboratorios reconocidos",
+            "texto": "Heel, LHA, Jaquin, Nutrabiotics, HLG y Healthy Sports, en su presentación original y sellada."
           }
         },
         "razon_2": {
           "type": "razon",
           "settings": {
-            "titulo": "Asesoría cercana",
-            "texto": "Te orientamos por WhatsApp antes y después de tu compra."
+            "titulo": "Envío a toda Colombia o recogida gratis",
+            "texto": "Te lo enviamos a casa o lo recoges sin costo en Ciudad Capri, Cali."
           }
         },
         "razon_3": {
           "type": "razon",
           "settings": {
-            "titulo": "Compra segura y envío a toda Colombia",
-            "texto": "Pagas en una plataforma protegida y recibes tu pedido en la puerta de tu casa."
+            "titulo": "Pago seguro con Mercado Pago",
+            "texto": "Pagas en la plataforma de Mercado Pago. Nosotros nunca vemos los datos de tu tarjeta."
+          }
+        },
+        "razon_4": {
+          "type": "razon",
+          "settings": {
+            "titulo": "Si llega mal, lo resolvemos",
+            "texto": "Si tu pedido llega dañado, abierto, vencido o equivocado, te enviamos el producto correcto o te devolvemos el dinero."
           }
         }
       },
       "block_order": [
         "razon_1",
         "razon_2",
-        "razon_3"
+        "razon_3",
+        "razon_4"
       ],
       "settings": {
-        "texto": "En BIF no solo vendemos productos: te acompañamos. Resolvemos tus dudas antes y después de tu compra para que tomes la mejor decisión para tu salud.",
+        "texto": "Los pedidos salen de nuestra sede en Ciudad Capri. Si no sabes qué producto te conviene, escríbenos por WhatsApp y te orientamos antes de comprar.",
         "padding_top": 64,
-        "padding_bottom": 64
+        "padding_bottom": 64,
+        "cita": "Detrás de esta tienda está la Unidad Médica BIF, en Cali.",
+        "titulo_lista": "Por qué comprar en BIF"
       }
     },
     "blog": {
