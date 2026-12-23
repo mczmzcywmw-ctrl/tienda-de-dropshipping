@@ -49,3 +49,9 @@
 
 ## 23-dic
 - El usuario publicó la v27 (158216650950): ya es MAIN. Para el próximo cambio de tema hay que duplicarla.
+
+## 23-dic: v28 (auditoría) — sin publicar
+- Tema v28 "BIF Bienestar v28 (auditoría)" gid://shopify/OnlineStoreTheme/158353129670 (copia de v27).
+- Cambios: pie sin ícono PayPal ("Pagos seguros con Mercado Pago"); logo y encabezado quietos (sin giro, sin encoger, sin barra de progreso); sin botón "volver arriba"; precios sin ",00 COP" (snippets/price.liquid y format-price.liquid con money_without_trailing_zeros, settings currency_code_* = false); botones radio 8; sin campo de cupón en el carrito; "Comprar ahora" como botón secundario; WhatsApp sube sobre la barra fija de compra; textos de confianza y categorías con datos reales; recuadro de compra: "Envío a toda Colombia o recoge gratis en Cali" / "Si llega dañado o vencido, te lo cambiamos".
+- Pendiente del usuario: desactivar PayPal (Configuración → Pagos), formato de moneda sin decimales (Configuración → General), publicar v28, activar correo de carrito abandonado.
+- Informe con plan priorizado: https://claude.ai/artifact/2xzgLYniQyohTnPEhMDBME
