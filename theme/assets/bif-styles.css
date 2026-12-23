@@ -1897,3 +1897,7 @@ body:has(.bif-portada) .bif-historia__grid { grid-template-columns: 1fr !importa
 /* Producto: un solo botón principal (Agregar al carrito); "Comprar ahora" queda secundario */
 .shopify-payment-button__button--unbranded { background: #fff !important; color: var(--bif-verde-profundo, #1F3B17) !important; border: 1.5px solid var(--bif-verde, #477E33) !important; border-radius: 8px !important; box-shadow: none !important; font-weight: 600; }
 .shopify-payment-button__button--unbranded:hover { background: #F3F7F0 !important; }
+
+/* Página de producto: WhatsApp encima de la barra fija de compra (no tapa "Agregar al carrito") */
+body:has(sticky-add-to-cart) .bif-whatsapp { bottom: 96px; }
+@media (max-width: 749px) { body:has(sticky-add-to-cart) .bif-whatsapp { bottom: 88px; width: 48px; height: 48px; } }
