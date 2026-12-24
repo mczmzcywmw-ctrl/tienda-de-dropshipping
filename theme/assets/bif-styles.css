@@ -1979,3 +1979,21 @@ body:has(sticky-add-to-cart) .bif-whatsapp { bottom: 96px; }
 .bif-blog .bif-articulo { background: #fff !important; }
 .shopify-section:has(> .bif-cta), .bif-cta.bif-section { background: #F6F1E4 !important; }
 .bif-cta.bif-section { padding: 56px 0 !important; }
+
+/* ===== v29 · Franja superior ordenada y menos redondeo ===== */
+:root { --bif-radio: 10px; }
+.bif-atajos__fila { height: 44px; gap: 0; }
+.bif-atajos__pregunta { padding-right: 18px; margin-right: 6px; border-right: 1px solid rgba(255,255,255,.18); height: 22px; }
+.bif-atajos__cinta { flex: 1; }
+.bif-atajos__pista--fija { width: 100%; justify-content: space-between; gap: 0 !important; padding-right: 0 !important; }
+.bif-atajos__chip { gap: 6px; padding: 4px 12px !important; height: auto; font-weight: 500 !important; border-radius: 0 !important; }
+.bif-atajos__chip + .bif-atajos__chip { border-left: 1px solid rgba(255,255,255,.12) !important; }
+.bif-atajos__chip svg { display: inline-block !important; width: 14px; height: 14px; color: #E8C872; }
+.bif-atajos__chip:hover { background: none !important; color: #E8C872 !important; text-decoration: none; transform: none; }
+.bif-atajos__chip:hover svg { color: #E8C872; }
+.bif-atajos__wa { padding-left: 18px; margin-left: 6px; border-left: 1px solid rgba(255,255,255,.18); height: 22px; }
+@media (max-width: 1200px) { .bif-atajos__pista--fija { width: max-content; justify-content: flex-start; } }
+
+/* Botones de iconos y menú: esquinas suaves, no círculos */
+.bif-icono-btn, .bif-hamburguesa, .bif-cap .bif-hamburguesa { border-radius: 8px !important; }
+.bif-portada__foto, .bif-historia img, .bif-articulo, .bif-razon, .bif-categoria { border-radius: 10px !important; }
