@@ -56,3 +56,8 @@
 - Pendiente del usuario: desactivar PayPal (Configuración → Pagos), formato de moneda sin decimales (Configuración → General), publicar v28, activar correo de carrito abandonado.
 - Informe con plan priorizado: https://claude.ai/artifact/2xzgLYniQyohTnPEhMDBME
 - 23-dic (v28): botón "Instagram" en el pie (aparece cuando se llena "Enlace de Instagram" en el pie de página del editor). Costo de envío bajo el botón de compra (bif-compra `envio_detalle`) y aviso en el carrito "Te faltan $X para el envío gratis en el Valle" (snippets/bif-envio-carrito.liquid, llamado desde snippets/cart-summary.liquid). Total del carrito sin "COP".
+
+## 24-dic: v28 publicada por el usuario (MAIN). v29 sin publicar
+- Tema v29 "BIF Bienestar v29 (inicio con buscador)" gid://shopify/OnlineStoreTheme/158412800198 (copia de v28).
+- Inicio nuevo: aliados (logos grandes sobre verde) justo debajo del menú → portada (foto familia + qué vendemos) → sección nueva `bif-tienda-inicio` (buscador + categorías al lado que filtran en la página: colecciones y etiquetas sueno, dolor, defensas, estres, energia, digestion, huesos, mujer, piel) → confianza → historia → blog → cta. Secciones `categorias` y `productos` quedan desactivadas.
+- Fondos alternados (verde oscuro, verde claro #E6EFDD, crema #F6F1E4) para que no se vea todo blanco. Franja superior con separadores e íconos; botones de íconos con esquinas de 8 px en vez de círculos.
