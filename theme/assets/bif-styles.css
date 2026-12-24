@@ -2093,3 +2093,6 @@ body:has(sticky-add-to-cart) .bif-whatsapp { bottom: 96px; }
 .bif-aliado { overflow: visible !important; }
 .bif-aliado img { transform: scale(1.45); }
 @media (max-width: 560px) { .bif-aliado img { transform: scale(1.3); } }
+.bif-aliados__lista { gap: 28px !important; }
+.bif-aliado { background: transparent !important; }
+.bif-aliado img { transform: scale(1.3); }
