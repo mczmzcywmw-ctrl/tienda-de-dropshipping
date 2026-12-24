@@ -8,19 +8,19 @@
         "frase_1": {
           "type": "frase",
           "settings": {
-            "texto": "Domicilio gratis en el Valle del Cauca desde $150.000"
+            "texto": "Domicilio gratis en Cali y el Valle desde $150.000"
           }
         },
         "frase_2": {
           "type": "frase",
           "settings": {
-            "texto": "Envíos a toda Colombia"
+            "texto": "Domicilios en Cali desde $8.000"
           }
         },
         "frase_3": {
           "type": "frase",
           "settings": {
-            "texto": "Recoge gratis en Ciudad Capri, Cali"
+            "texto": "Envíos a toda Colombia"
           }
         }
       },

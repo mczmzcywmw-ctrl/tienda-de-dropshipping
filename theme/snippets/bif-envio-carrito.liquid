@@ -9,10 +9,10 @@
 {%- if cart.item_count > 0 -%}
   <div class="bif-carrito-envio">
     {%- if bif_falta > 0 -%}
-      <p>Te faltan <b>{{ bif_falta | money_without_trailing_zeros }}</b> para el envío gratis en el Valle del Cauca.</p>
+      <p>Te faltan <b>{{ bif_falta | money_without_trailing_zeros }}</b> para el domicilio gratis en Cali y el Valle.</p>
     {%- else -%}
-      <p><b>Tu pedido tiene envío gratis</b> en el Valle del Cauca.</p>
+      <p><b>Tu pedido tiene domicilio gratis</b> en Cali y el Valle.</p>
     {%- endif -%}
-    <small>Valle $12.000 · resto del país desde $18.000 · recoge gratis en Ciudad Capri, Cali.</small>
+    <small>Cali desde $8.000 según el barrio · resto del Valle $12.000 · resto del país desde $18.000 · recoge gratis en Ciudad Capri.</small>
   </div>
 {%- endif -%}

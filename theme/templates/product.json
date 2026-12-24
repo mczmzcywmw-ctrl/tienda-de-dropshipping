@@ -255,7 +255,7 @@
               "type": "bif-compra",
               "settings": {
                 "envio": "Envío a toda Colombia o recoge gratis en Cali",
-                "envio_detalle": "Valle del Cauca $12.000, gratis desde $150.000. Resto del país desde $18.000.",
+                "envio_detalle": "Cali desde $8.000 según el barrio. Resto del Valle $12.000 y resto del país desde $18.000. Gratis en Cali y el Valle desde $150.000.",
                 "pago": "Si llega dañado o vencido, te lo cambiamos"
               }
             },
