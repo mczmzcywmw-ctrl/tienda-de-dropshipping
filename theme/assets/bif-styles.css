@@ -2083,3 +2083,10 @@ body:has(sticky-add-to-cart) .bif-whatsapp { bottom: 96px; }
 .bif-aliado img { max-width: 100% !important; width: 100% !important; max-height: 120px !important; aspect-ratio: auto !important; }
 @media (max-width: 990px) { .bif-aliado { min-height: 120px !important; } .bif-aliado img { max-height: 100px !important; } }
 @media (max-width: 560px) { .bif-aliado { min-height: 100px !important; } .bif-aliado img { max-height: 84px !important; } }
+
+/* v33 · Logos de laboratorios más grandes */
+.bif-aliados__lista { gap: 8px !important; }
+.bif-aliado { min-height: 150px !important; padding: 4px 8px !important; }
+.bif-aliado img { width: 100% !important; max-width: 100% !important; max-height: 130px !important; aspect-ratio: auto !important; object-fit: contain; }
+@media (max-width: 990px) { .bif-aliado { min-height: 130px !important; } .bif-aliado img { max-height: 110px !important; } }
+@media (max-width: 560px) { .bif-aliado { min-height: 110px !important; } .bif-aliado img { max-height: 92px !important; } }
