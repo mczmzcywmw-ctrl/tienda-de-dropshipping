@@ -1,0 +1,14 @@
+{%- doc -%}
+  BIF: bloque vacío a propósito. El botón de pago rápido de Shopify mostraba PayPal,
+  que la tienda no usa. La compra se hace con "Agregar al carrito" y luego "Pagar" (Mercado Pago).
+
+  @param {string} can_add_to_cart - Whether the product can be added to the cart
+  @param form_obj - The form object
+{%- enddoc -%}
+
+{% schema %}
+{
+  "name": "t:names.accelerated_checkout",
+  "tag": null
+}
+{% endschema %}

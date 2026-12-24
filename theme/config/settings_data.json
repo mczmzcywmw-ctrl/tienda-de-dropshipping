@@ -27,6 +27,7 @@
     "cart_type": "drawer",
     "auto_open_cart_drawer": true,
     "show_add_discount_code": false,
+    "show_accelerated_checkout_buttons": false,
     "content_for_index": [],
     "color_palette": {
       "background": "#ffffff",
