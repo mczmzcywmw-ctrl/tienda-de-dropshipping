@@ -1999,16 +1999,38 @@ body:has(sticky-add-to-cart) .bif-whatsapp { bottom: 96px; }
 .bif-portada__foto, .bif-historia img, .bif-articulo, .bif-razon, .bif-categoria { border-radius: 10px !important; }
 @media (max-width: 1440px) { .bif-atajos__chip { padding: 4px 9px !important; } .bif-atajos__chip svg { display: none !important; } }
 
-/* v29 · Franja "¿Qué quieres cuidar hoy?" sin desplazamiento: cabe completa */
-.bif-atajos__cinta { overflow: visible !important; }
-.bif-atajos__pista--fija { width: 100% !important; justify-content: space-between !important; }
-.bif-atajos__chip svg { display: inline-block !important; }
-@media (max-width: 1200px) { .bif-atajos__wa span { display: none; } .bif-atajos__wa { padding-left: 12px; } }
-@media (max-width: 990px) {
-  .bif-atajos__fila { height: auto; padding-top: 6px; padding-bottom: 6px; }
-  .bif-atajos__pregunta, .bif-atajos__wa { display: none !important; }
-  .bif-atajos__pista--fija { display: grid !important; grid-template-columns: repeat(4, minmax(0,1fr)); row-gap: 2px !important; }
-  .bif-atajos__chip { flex-direction: column; justify-content: center; gap: 2px; padding: 4px 2px !important; font-size: 11.5px; line-height: 1.2; text-align: center; white-space: normal; border-left: 0 !important; }
-  .bif-atajos__chip svg { width: 16px; height: 16px; }
-}
-@media (min-width: 600px) and (max-width: 990px) { .bif-atajos__pista--fija { grid-template-columns: repeat(8, minmax(0,1fr)); } }
+
+/* ===== v29 · Colores del inicio (pedido del usuario) ===== */
+/* Laboratorios: fondo blanco, logos sin cuadros */
+.shopify-section:has(> .bif-aliados), .bif-aliados.bif-section { background: #fff !important; }
+.bif-aliados .bif-titulo h2 { color: var(--bif-verde-profundo) !important; }
+.bif-aliados .bif-titulo p { color: var(--bif-gris) !important; }
+.bif-aliado { background: none !important; min-height: 110px !important; padding: 8px 12px !important; }
+.bif-aliado img { max-height: 90px !important; }
+/* Portada en verde */
+.shopify-section:has(> .bif-portada), .bif-portada.bif-section { background: var(--bif-verde-profundo) !important; }
+.bif-portada h1 { color: #fff !important; }
+.bif-portada__texto > p { color: rgba(255,255,255,.82) !important; }
+.bif-portada__garantias { border-top-color: rgba(255,255,255,.2) !important; }
+.bif-portada__garantias li { color: #fff !important; }
+.bif-portada__garantias svg { color: #9CCB7E !important; }
+.bif-portada .bif-btn--verde { background: #F5A524 !important; border-color: #F5A524 !important; color: #1F3B17 !important; }
+.bif-portada .bif-btn--linea { background: none !important; border-color: rgba(255,255,255,.6) !important; color: #fff !important; }
+/* Productos: fondo blanco, buscador debajo del título, más aire arriba */
+.shopify-section:has(> .bif-ti), .bif-ti.bif-section { background: #fff !important; }
+.bif-ti.bif-section { padding: 80px 0 72px !important; }
+.bif-ti__cabeza { flex-direction: column; align-items: flex-start; gap: 18px; margin-bottom: 32px; }
+.bif-ti__buscar { width: 100%; max-width: 680px; flex: none; border-color: #D3DFC9; }
+.bif-ti__lado { background: #F1F6EC; border-color: #DCE8D2; }
+.bif-ti__lado button:hover { background: #E3EDD9; }
+.bif-ti .bif-card { border-color: #E3EAD9; }
+/* Por qué comprar: verde claro y separado de la sección de arriba */
+.shopify-section:has(> .bif-confianza), .bif-confianza.bif-section { background: #E6EFDD !important; }
+.bif-confianza.bif-section { padding-top: 80px !important; padding-bottom: 80px !important; }
+/* Historia: mismo verde claro que "Consejos para vivir mejor" */
+.shopify-section:has(> .bif-historia), .bif-historia.bif-section { background: #E6EFDD !important; }
+.shopify-section:has(> .bif-historia) { border-top: 1px solid #D3DFC9; }
+.shopify-section:has(> .bif-blog) { border-top: 1px solid #D3DFC9; }
+.shopify-section:has(> .bif-cta), .bif-cta.bif-section { background: #fff !important; }
+.bif-cta.bif-section { padding: 64px 0 !important; }
+@media (max-width: 990px) { .bif-ti.bif-section { padding: 56px 0 48px !important; } .bif-confianza.bif-section { padding-top: 56px !important; padding-bottom: 56px !important; } }

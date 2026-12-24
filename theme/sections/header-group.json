@@ -25,7 +25,7 @@
           "type": "atajo",
           "settings": {
             "emoji": "🛡️",
-            "texto": "Defensas",
+            "texto": "Defensas y gripa",
             "enlace": "/collections/all/defensas"
           }
         },
@@ -33,7 +33,7 @@
           "type": "atajo",
           "settings": {
             "emoji": "🧘",
-            "texto": "Estrés",
+            "texto": "Estrés y ánimo",
             "enlace": "/collections/all/estres"
           }
         },
@@ -41,7 +41,7 @@
           "type": "atajo",
           "settings": {
             "emoji": "⚡",
-            "texto": "Energía",
+            "texto": "Más energía",
             "enlace": "/collections/all/energia"
           }
         },
@@ -57,7 +57,7 @@
           "type": "atajo",
           "settings": {
             "emoji": "🦴",
-            "texto": "Huesos",
+            "texto": "Huesos y articulaciones",
             "enlace": "/collections/all/huesos"
           }
         },
