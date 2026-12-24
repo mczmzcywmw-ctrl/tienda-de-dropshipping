@@ -2068,3 +2068,11 @@ body:has(sticky-add-to-cart) .bif-whatsapp { bottom: 96px; }
 .bif-anuncio__item svg { width: 17px; height: 17px; color: #E8C872; }
 .bif-anuncio__item a { color: inherit; }
 @media (max-width: 749px) { .bif-anuncio__item:not(.bif-anuncio__item--principal) { display: none; } .bif-anuncio__item { white-space: normal; text-align: center; font-size: 12.5px; padding: 0 8px; } .bif-anuncio--fijo .bif-anuncio__fila { min-height: 36px; } }
+
+/* Cierre del inicio sin árbol */
+.bif-cta__caja { padding: 48px 56px !important; }
+@media (max-width: 990px) { .bif-cta__caja { padding: 36px 24px !important; } }
+/* Blog único (misma página desde el menú y desde el inicio) */
+.shopify-section:has(> .bif-blog-unico) { background: #fff !important; }
+.bif-blog-unico.bif-section { padding: 40px 0 72px; }
+.bif-blog-unico .bif-container { max-width: 1244px; }

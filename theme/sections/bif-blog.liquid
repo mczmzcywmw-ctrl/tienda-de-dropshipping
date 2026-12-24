@@ -41,7 +41,7 @@
       {%- endfor -%}
     </div>
     {%- if blog and blog.articles_count > 0 -%}
-      <div class="bif-productos__pie"><a class="bif-btn bif-btn--linea" href="{{ blog.url }}">Ver el blog</a></div>
+      <div class="bif-productos__pie"><a class="bif-btn bif-btn--linea" href="{{ pages['blog-de-bienestar'].url | default: blog.url }}">Ver el blog</a></div>
     {%- endif -%}
   </div>
 </section>

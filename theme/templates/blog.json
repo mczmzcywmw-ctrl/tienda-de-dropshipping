@@ -12,8 +12,7 @@
     "main": {
       "type": "bif-blog-pagina",
       "settings": {
-        "titulo": "Consejos para vivir mejor",
-        "texto": "Artículos sobre sueño, defensas, articulaciones y bienestar, escritos por el equipo de BIF."
+        "pagina": "blog-de-bienestar"
       }
     }
   },
