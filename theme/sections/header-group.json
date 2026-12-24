@@ -5,80 +5,29 @@
     "anuncio": {
       "type": "bif-anuncio",
       "blocks": {
-        "atajo_1": {
-          "type": "atajo",
+        "frase_1": {
+          "type": "frase",
           "settings": {
-            "emoji": "😴",
-            "texto": "Dormir mejor",
-            "enlace": "/collections/all/sueno"
+            "texto": "Domicilio gratis en el Valle del Cauca desde $150.000"
           }
         },
-        "atajo_2": {
-          "type": "atajo",
+        "frase_2": {
+          "type": "frase",
           "settings": {
-            "emoji": "🩹",
-            "texto": "Dolor y golpes",
-            "enlace": "/collections/all/dolor"
+            "texto": "Envíos a toda Colombia"
           }
         },
-        "atajo_3": {
-          "type": "atajo",
+        "frase_3": {
+          "type": "frase",
           "settings": {
-            "emoji": "🛡️",
-            "texto": "Defensas",
-            "enlace": "/collections/all/defensas"
-          }
-        },
-        "atajo_4": {
-          "type": "atajo",
-          "settings": {
-            "emoji": "🧘",
-            "texto": "Estrés",
-            "enlace": "/collections/all/estres"
-          }
-        },
-        "atajo_5": {
-          "type": "atajo",
-          "settings": {
-            "emoji": "⚡",
-            "texto": "Energía",
-            "enlace": "/collections/all/energia"
-          }
-        },
-        "atajo_6": {
-          "type": "atajo",
-          "settings": {
-            "emoji": "🍃",
-            "texto": "Digestión",
-            "enlace": "/collections/all/digestion"
-          }
-        },
-        "atajo_7": {
-          "type": "atajo",
-          "settings": {
-            "emoji": "🦴",
-            "texto": "Huesos",
-            "enlace": "/collections/all/huesos"
-          }
-        },
-        "atajo_8": {
-          "type": "atajo",
-          "settings": {
-            "emoji": "🌸",
-            "texto": "Salud femenina",
-            "enlace": "/collections/all/mujer"
+            "texto": "Recoge gratis en Ciudad Capri, Cali"
           }
         }
       },
       "block_order": [
-        "atajo_1",
-        "atajo_2",
-        "atajo_3",
-        "atajo_4",
-        "atajo_5",
-        "atajo_6",
-        "atajo_7",
-        "atajo_8"
+        "frase_1",
+        "frase_2",
+        "frase_3"
       ],
       "settings": {
         "segundos": 6

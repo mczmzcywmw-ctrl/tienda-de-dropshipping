@@ -2058,3 +2058,13 @@ body:has(sticky-add-to-cart) .bif-whatsapp { bottom: 96px; }
   .bif-atajos__chip svg { width: 16px; height: 16px; }
 }
 @media (min-width: 600px) and (max-width: 990px) { .bif-atajos__pista--fija { grid-template-columns: repeat(8, minmax(0,1fr)); } }
+
+/* Barra superior: aviso fijo del domicilio (sin movimiento) */
+.shopify-section:has(> .bif-anuncio--fijo) { background: #1F3B17 !important; padding: 0 !important; }
+.bif-anuncio--fijo .bif-anuncio__fila { display: flex; align-items: center; justify-content: center; min-height: 38px; gap: 0; color: #F6F1E4; font-size: 13px; letter-spacing: 0; }
+.bif-anuncio__item { display: inline-flex; align-items: center; gap: 8px; padding: 0 18px; white-space: nowrap; font-weight: 400; }
+.bif-anuncio__item + .bif-anuncio__item { border-left: 1px solid rgba(255,255,255,.22); }
+.bif-anuncio__item--principal { font-weight: 600; color: #fff; }
+.bif-anuncio__item svg { width: 17px; height: 17px; color: #E8C872; }
+.bif-anuncio__item a { color: inherit; }
+@media (max-width: 749px) { .bif-anuncio__item:not(.bif-anuncio__item--principal) { display: none; } .bif-anuncio__item { white-space: normal; text-align: center; font-size: 12.5px; padding: 0 8px; } .bif-anuncio--fijo .bif-anuncio__fila { min-height: 36px; } }

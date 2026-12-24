@@ -56,20 +56,14 @@
     </div>
   </div>
 {%- elsif frases.size > 0 -%}
-  <div class="bif-anuncio bif-section" style="--bif-anuncio-vel: {{ section.settings.segundos | times: 8 }}s">
-    <div class="bif-anuncio__cinta">
-      <div class="bif-anuncio__pista">
-        {%- for vuelta in (1..4) -%}
-          <div class="bif-anuncio__grupo" {% if vuelta > 1 %}aria-hidden="true"{% endif %}>
-            {%- for block in frases -%}
-              <span class="bif-anuncio__frase" {% if vuelta == 1 %}{{ block.shopify_attributes }}{% endif %}>
-                {%- if block.settings.enlace != blank -%}<a href="{{ block.settings.enlace }}">{{ block.settings.texto }}</a>{%- else -%}{{ block.settings.texto }}{%- endif -%}
-              </span>
-              <span class="bif-anuncio__sep" aria-hidden="true">{% render 'bif-icono', nombre: 'hoja' %}</span>
-            {%- endfor -%}
-          </div>
-        {%- endfor -%}
-      </div>
+  <div class="bif-anuncio bif-anuncio--fijo bif-section">
+    <div class="bif-container bif-anuncio__fila">
+      {%- for block in frases -%}
+        <span class="bif-anuncio__item{% if forloop.first %} bif-anuncio__item--principal{% endif %}" {{ block.shopify_attributes }}>
+          {%- if forloop.first -%}{% render 'bif-icono', nombre: 'camion' %}{%- endif -%}
+          {%- if block.settings.enlace != blank -%}<a href="{{ block.settings.enlace }}">{{ block.settings.texto }}</a>{%- else -%}{{ block.settings.texto }}{%- endif -%}
+        </span>
+      {%- endfor -%}
     </div>
   </div>
 {%- endif -%}
