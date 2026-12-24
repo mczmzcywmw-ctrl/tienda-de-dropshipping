@@ -2076,3 +2076,10 @@ body:has(sticky-add-to-cart) .bif-whatsapp { bottom: 96px; }
 .shopify-section:has(> .bif-blog-unico) { background: #fff !important; }
 .bif-blog-unico.bif-section { padding: 40px 0 72px; }
 .bif-blog-unico .bif-container { max-width: 1244px; }
+
+/* Logos de laboratorios más grandes */
+.bif-aliados__lista { gap: 8px 20px !important; }
+.bif-aliado { min-height: 140px !important; padding: 4px 6px !important; }
+.bif-aliado img { max-width: 100% !important; width: 100% !important; max-height: 120px !important; aspect-ratio: auto !important; }
+@media (max-width: 990px) { .bif-aliado { min-height: 120px !important; } .bif-aliado img { max-height: 100px !important; } }
+@media (max-width: 560px) { .bif-aliado { min-height: 100px !important; } .bif-aliado img { max-height: 84px !important; } }
