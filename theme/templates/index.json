@@ -3,8 +3,8 @@
     "portada": {
       "type": "bif-portada",
       "settings": {
-        "titulo": "Homeopatía, medicina natural y suplementos",
-        "texto": "Productos de laboratorios reconocidos, elegidos con cuidado y con asesoría por WhatsApp antes y después de tu compra.",
+        "titulo": "Homeopáticos, vitaminas y suplementos naturales",
+        "texto": "Medicamentos homeopáticos, vitaminas, suplementos naturales y creatina de laboratorios como Heel, LHA, Nutrabiotics y Healthy Sports. Te ayudamos a elegir por WhatsApp antes de comprar.",
         "boton1_texto": "Ver productos",
         "boton2_texto": "Pedir asesoría",
         "whatsapp": "573173570881",
@@ -60,7 +60,8 @@
       "settings": {
         "padding_top": 56,
         "padding_bottom": 56
-      }
+      },
+      "disabled": true
     },
     "productos": {
       "type": "bif-productos",
@@ -71,7 +72,8 @@
         "cantidad": 8,
         "padding_top": 56,
         "padding_bottom": 64
-      }
+      },
+      "disabled": true
     },
     "confianza": {
       "type": "bif-confianza",
@@ -167,8 +169,8 @@
     "aliados": {
       "type": "bif-aliados",
       "settings": {
-        "titulo": "Nuestros aliados",
-        "texto": "Trabajamos con laboratorios reconocidos en homeopatía, productos naturales y nutrición deportiva."
+        "titulo": "Laboratorios con los que trabajamos",
+        "texto": "Productos originales, en su presentación sellada."
       },
       "blocks": {
         "a1": {
@@ -222,16 +224,125 @@
         "a5",
         "a6"
       ]
+    },
+    "tienda": {
+      "type": "bif-tienda-inicio",
+      "blocks": {
+        "col_homeopaticos": {
+          "type": "coleccion",
+          "settings": {
+            "coleccion": "homeopaticos",
+            "nombre": "Homeopáticos"
+          }
+        },
+        "col_naturales_y_vitaminas": {
+          "type": "coleccion",
+          "settings": {
+            "coleccion": "naturales-y-vitaminas",
+            "nombre": "Naturales y vitaminas"
+          }
+        },
+        "col_nutricion_deportiva": {
+          "type": "coleccion",
+          "settings": {
+            "coleccion": "nutricion-deportiva",
+            "nombre": "Nutrición deportiva"
+          }
+        },
+        "nec_sueno": {
+          "type": "necesidad",
+          "settings": {
+            "nombre": "Dormir mejor",
+            "etiqueta": "sueno"
+          }
+        },
+        "nec_dolor": {
+          "type": "necesidad",
+          "settings": {
+            "nombre": "Dolor y golpes",
+            "etiqueta": "dolor"
+          }
+        },
+        "nec_defensas": {
+          "type": "necesidad",
+          "settings": {
+            "nombre": "Defensas y gripa",
+            "etiqueta": "defensas"
+          }
+        },
+        "nec_estres": {
+          "type": "necesidad",
+          "settings": {
+            "nombre": "Estrés y ánimo",
+            "etiqueta": "estres"
+          }
+        },
+        "nec_energia": {
+          "type": "necesidad",
+          "settings": {
+            "nombre": "Más energía",
+            "etiqueta": "energia"
+          }
+        },
+        "nec_digestion": {
+          "type": "necesidad",
+          "settings": {
+            "nombre": "Digestión",
+            "etiqueta": "digestion"
+          }
+        },
+        "nec_huesos": {
+          "type": "necesidad",
+          "settings": {
+            "nombre": "Huesos y articulaciones",
+            "etiqueta": "huesos"
+          }
+        },
+        "nec_mujer": {
+          "type": "necesidad",
+          "settings": {
+            "nombre": "Salud femenina",
+            "etiqueta": "mujer"
+          }
+        },
+        "nec_piel": {
+          "type": "necesidad",
+          "settings": {
+            "nombre": "Piel",
+            "etiqueta": "piel"
+          }
+        }
+      },
+      "block_order": [
+        "col_homeopaticos",
+        "col_naturales_y_vitaminas",
+        "col_nutricion_deportiva",
+        "nec_sueno",
+        "nec_dolor",
+        "nec_defensas",
+        "nec_estres",
+        "nec_energia",
+        "nec_digestion",
+        "nec_huesos",
+        "nec_mujer",
+        "nec_piel"
+      ],
+      "settings": {
+        "titulo": "Nuestros productos",
+        "placeholder": "Busca un producto: vitamina D, creatina, Traumeel…",
+        "cantidad": 12
+      }
     }
   },
   "order": [
-    "portada",
     "aliados",
-    "categorias",
-    "productos",
+    "portada",
+    "tienda",
     "confianza",
     "historia",
     "blog",
-    "cta"
+    "cta",
+    "categorias",
+    "productos"
   ]
 }

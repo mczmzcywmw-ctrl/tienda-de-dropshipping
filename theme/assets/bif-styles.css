@@ -1909,3 +1909,73 @@ body:has(sticky-add-to-cart) .bif-whatsapp { bottom: 96px; }
 .bif-carrito-envio p { margin: 0 0 4px; font-size: 14px; }
 .bif-carrito-envio b { color: #2f5d22; }
 .bif-carrito-envio small { display: block; font-size: 12.5px; color: #5a6655; }
+
+/* ===== v28 · Inicio con más color: aliados, portada, tienda con buscador ===== */
+.shopify-section:has(> .bif-aliados), .shopify-section:has(> .bif-portada), .shopify-section:has(> .bif-ti),
+.shopify-section:has(> .bif-confianza), .shopify-section:has(> .bif-historia), .shopify-section:has(> .bif-blog), .shopify-section:has(> .bif-cta) { background-image: none !important; }
+
+/* Aliados: primero y grandes, sobre verde oscuro */
+.shopify-section:has(> .bif-aliados), .bif-aliados.bif-section { background: var(--bif-verde-profundo) !important; }
+.bif-aliados.bif-section { padding: 44px 0 48px !important; }
+.bif-aliados .bif-titulo { margin-bottom: 24px !important; }
+.bif-aliados .bif-titulo h2 { color: #fff !important; font-size: 28px; }
+.bif-aliados .bif-titulo p { color: rgba(255,255,255,.78) !important; }
+.bif-aliados__lista { grid-template-columns: repeat(6, minmax(0,1fr)) !important; gap: 14px !important; }
+.bif-aliado { min-height: 132px !important; padding: 16px 18px !important; border-radius: 10px !important; background: #fff !important; border: 0 !important; }
+.bif-aliado img { max-width: 100% !important; max-height: 96px !important; }
+@media (max-width: 990px) { .bif-aliados__lista { grid-template-columns: repeat(3, minmax(0,1fr)) !important; } }
+@media (max-width: 560px) { .bif-aliados.bif-section { padding: 32px 0 !important; } .bif-aliados .bif-titulo h2 { font-size: 22px; } .bif-aliados__lista { grid-template-columns: repeat(2, minmax(0,1fr)) !important; gap: 10px !important; } .bif-aliado { min-height: 104px !important; } .bif-aliado img { max-height: 72px !important; } }
+
+/* Portada en verde claro */
+.shopify-section:has(> .bif-portada), .bif-portada.bif-section { background: #E6EFDD !important; border-bottom: 0 !important; }
+.bif-portada__garantias { border-top-color: #C9DABC !important; }
+
+/* Tienda con buscador y categorías al lado */
+.shopify-section:has(> .bif-ti), .bif-ti.bif-section { background: #F6F1E4 !important; }
+.bif-ti.bif-section { padding: 56px 0 64px; }
+.bif-ti__cabeza { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; margin-bottom: 28px; }
+.bif-ti__cabeza h2 { font-size: 32px; color: var(--bif-verde-profundo); margin: 0; }
+.bif-ti__buscar { flex: 1 1 420px; max-width: 620px; display: flex; align-items: center; gap: 8px; padding: 6px 6px 6px 14px; background: #fff; border: 1px solid #D9D2BE; border-radius: 10px; }
+.bif-ti__buscar svg { width: 20px; height: 20px; color: var(--bif-verde); flex: none; }
+.bif-ti__buscar input[type=search] { flex: 1; min-width: 0; border: 0; outline: 0; background: none; font: inherit; font-size: 16px; padding: 10px 4px; color: var(--bif-texto); }
+.bif-ti__buscar .bif-btn { min-height: 44px; padding: 0 22px; border-radius: 8px; }
+.bif-ti__buscar:focus-within { border-color: var(--bif-verde); box-shadow: 0 0 0 3px rgba(71,126,51,.18); }
+.bif-ti__cuerpo { display: grid; grid-template-columns: 230px minmax(0,1fr); gap: 28px; align-items: start; }
+.bif-ti__lado { position: sticky; top: 100px; background: #fff; border: 1px solid #E4DDC9; border-radius: 10px; padding: 16px 12px; }
+.bif-ti__grupo { margin: 4px 8px 8px !important; font-size: 14px; font-weight: 700; color: var(--bif-verde-profundo); }
+.bif-ti__grupo + ul + .bif-ti__grupo, ul + .bif-ti__grupo { margin-top: 18px !important; }
+.bif-ti__lado ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.bif-ti__lado button { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 9px 10px; border: 0; border-radius: 8px; background: none; font: inherit; font-size: 14px; color: var(--bif-texto); text-align: left; cursor: pointer; }
+.bif-ti__lado button span { font-size: 12px; color: var(--bif-gris); }
+.bif-ti__lado button:hover { background: #F1F6EC; }
+.bif-ti__lado button.es-activo { background: var(--bif-verde); color: #fff; font-weight: 600; }
+.bif-ti__lado button.es-activo span { color: rgba(255,255,255,.85); }
+.bif-ti .bif-productos__grid { --bif-cols: 3; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 18px; }
+.bif-ti .bif-card { background: #fff; border: 1px solid #E8E2D0; border-radius: 10px; padding: 10px 10px 12px; }
+.bif-ti .bif-card[hidden] { display: none !important; }
+.bif-ti .bif-card__media { border-radius: 8px; background: #fff; }
+.bif-ti__vacio { padding: 28px; background: #fff; border-radius: 10px; text-align: center; color: var(--bif-gris); }
+.bif-ti .bif-productos__pie { margin-top: 32px; }
+@media (min-width: 1200px) { .bif-ti .bif-productos__grid { grid-template-columns: repeat(4, minmax(0,1fr)); } }
+@media (max-width: 990px) {
+  .bif-ti.bif-section { padding: 36px 0 44px; }
+  .bif-ti__cabeza h2 { font-size: 26px; }
+  .bif-ti__buscar { flex-basis: 100%; max-width: none; }
+  .bif-ti__cuerpo { grid-template-columns: minmax(0,1fr); gap: 16px; }
+  .bif-ti__lado { position: static; display: flex; gap: 8px; overflow-x: auto; padding: 0; background: none; border: 0; scrollbar-width: none; }
+  .bif-ti__lado::-webkit-scrollbar { display: none; }
+  .bif-ti__grupo { display: none; }
+  .bif-ti__lado ul { display: flex; gap: 8px; flex: none; }
+  .bif-ti__lado button { white-space: nowrap; background: #fff; border: 1px solid #E4DDC9; padding: 8px 12px; font-size: 13px; }
+  .bif-ti .bif-productos__grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; }
+}
+@media (max-width: 560px) { .bif-ti__buscar .bif-btn { padding: 0 14px; } }
+
+/* Resto del inicio alternando tonos */
+.shopify-section:has(> .bif-confianza), .bif-confianza.bif-section { background: #E6EFDD !important; }
+.bif-confianza .bif-razon { background: #fff !important; }
+.shopify-section:has(> .bif-historia), .bif-historia.bif-section { background: #F6F1E4 !important; }
+.shopify-section:has(> .bif-blog), .bif-blog.bif-section { background: #E6EFDD !important; }
+.bif-blog .bif-articulo { background: #fff !important; }
+.shopify-section:has(> .bif-cta), .bif-cta.bif-section { background: #F6F1E4 !important; }
+.bif-cta.bif-section { padding: 56px 0 !important; }
