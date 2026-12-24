@@ -1,0 +1,46 @@
+{{ 'bif-styles.css' | asset_url | stylesheet_tag }}
+
+{%- comment -%}
+  Página del blog con el mismo diseño de "Consejos para vivir mejor" del inicio.
+{%- endcomment -%}
+<section class="bif-blog bif-blog--pagina bif-section">
+  <div class="bif-container">
+    <div class="bif-titulo">
+      <h1>{{ section.settings.titulo | default: blog.title }}</h1>
+      {%- if section.settings.texto != blank -%}<p>{{ section.settings.texto }}</p>{%- endif -%}
+    </div>
+    {%- paginate blog.articles by 12 -%}
+      <div class="bif-blog__grid">
+        {%- for article in blog.articles -%}
+          <a href="{{ article.url }}" class="bif-articulo">
+            <div class="bif-articulo__cuerpo">
+              <time datetime="{{ article.published_at | date: '%Y-%m-%d' }}">{{ article.published_at | date: '%d/%m/%Y' }}</time>
+              <h3>{{ article.title }}</h3>
+              <p>{{ article.excerpt_or_content | strip_html | truncatewords: 22 }}</p>
+              <span class="bif-blog__leer">Leer artículo</span>
+            </div>
+          </a>
+        {%- else -%}
+          <div class="bif-vacio">Pronto publicaremos nuevos consejos.</div>
+        {%- endfor -%}
+      </div>
+      {%- if paginate.pages > 1 -%}
+        <nav class="bif-blog__paginas" aria-label="Páginas del blog">
+          {%- if paginate.previous -%}<a class="bif-btn bif-btn--linea" href="{{ paginate.previous.url }}">Anteriores</a>{%- endif -%}
+          {%- if paginate.next -%}<a class="bif-btn bif-btn--linea" href="{{ paginate.next.url }}">Más artículos</a>{%- endif -%}
+        </nav>
+      {%- endif -%}
+    {%- endpaginate -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "BIF – Página del blog",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "titulo", "label": "Título", "default": "Consejos para vivir mejor" },
+    { "type": "textarea", "id": "texto", "label": "Texto", "default": "Artículos sobre sueño, defensas, articulaciones y bienestar, escritos por el equipo de BIF." }
+  ]
+}
+{% endschema %}
