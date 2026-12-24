@@ -103,6 +103,7 @@
     var s = document.currentScript.previousElementSibling;
     if (!s || !s.matches('[data-bif-ti]')) return;
     var limite = parseInt(s.dataset.limite, 10) || 12;
+    if (window.innerWidth < 750) limite = Math.min(limite, 8);
     var cards = s.querySelectorAll('.bif-ti__grid .bif-card');
     var btns = s.querySelectorAll('[data-bif-ti-f]');
     var q = s.querySelector('[data-bif-ti-q]');
@@ -131,6 +132,7 @@
       });
     });
     q.addEventListener('input', aplicar);
+    aplicar();
   })();
 </script>
 

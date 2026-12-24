@@ -1997,3 +1997,4 @@ body:has(sticky-add-to-cart) .bif-whatsapp { bottom: 96px; }
 /* Botones de iconos y menú: esquinas suaves, no círculos */
 .bif-icono-btn, .bif-hamburguesa, .bif-cap .bif-hamburguesa { border-radius: 8px !important; }
 .bif-portada__foto, .bif-historia img, .bif-articulo, .bif-razon, .bif-categoria { border-radius: 10px !important; }
+@media (max-width: 1440px) { .bif-atajos__chip { padding: 4px 9px !important; } .bif-atajos__chip svg { display: none !important; } }
