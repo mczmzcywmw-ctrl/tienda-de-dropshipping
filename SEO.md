@@ -33,3 +33,10 @@
 ## Decisiones
 - La v19 está publicada y tiene la etiqueta de verificación de Google Search Console.
 - BIF es solo tienda online (no atiende en persona): no se usa LocalBusiness ni Perfil de Empresa en Google. El schema Organization solo indica la ciudad (Cali) y que se envía a toda Colombia.
+
+
+## 25-dic-2026
+- 8 colecciones por necesidad con título, descripción SEO y texto propio (antes eran filtros que Google no muestra).
+- 8 artículos nuevos con fuentes oficiales; cada producto enlaza artículos y cada artículo enlaza su categoría.
+- v34: título de la portada "Homeopáticos, vitaminas y suplementos en Colombia | BIF"; /blogs/noticias apunta (canonical) a /pages/blog-de-bienestar.
+- Descripción SEO de Colagoquin y descripción de Nutrición deportiva corregidas.

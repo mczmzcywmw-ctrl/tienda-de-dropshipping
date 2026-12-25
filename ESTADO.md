@@ -67,3 +67,17 @@
 - PENDIENTE DEL USUARIO (no hay API): Entrega local por distancia desde Ciudad Capri: hasta 5 km $7.000, 5–10 km $8.000, más de 10 km $9.000, gratis desde $150.000. (PayPal ya lo desactivó el usuario el 24-dic; comprobado en la tienda.)
 - 24-dic: el usuario publicó la v31. v32 "BIF Bienestar v32 (blog unificado)" 158415487174 sin publicar: /blogs/noticias muestra el contenido de la página "blog-de-bienestar" (sección bif-blog-pagina); "Ver el blog" del inicio lleva a /pages/blog-de-bienestar; cierre del inicio (bif-cta) sin árbol.
 - 24-dic: el usuario publicó la v32. v33 "BIF Bienestar v33 (logos grandes)" 158428561606 sin publicar: logos de laboratorios más grandes (CSS al final de bif-styles.css).
+
+
+## 25-dic-2026 – v34 "rediseño profesional" (158458806470, SIN PUBLICAR)
+- La v33 (logos grandes, 158428561606) es la publicada. La v34 sale de ella.
+- Colores tomados del logo: verde hoja #2F6B2A, verde profundo #1C3A17, fondo verde claro #EFF4EA, dorado #DDA83F para comprar.
+- Clases nuevas `b-*` al final de `bif-styles.css`. Se quitaron 837 reglas sin uso y 8 secciones viejas (siguen en la v33 y en git).
+- Aliados sin enlace. Inicio: 12 productos escogidos primero (ajuste "Productos que salen primero"), cada tarjeta dice para qué se usa (`snippets/bif-uso`, sale del primer punto de "¿Para qué se usa?").
+- Producto: descripción organizada en `sections/bif-producto-info` + preguntas de envío/pago/cambios + artículos relacionados.
+- 8 colecciones nuevas por necesidad, YA EN VIVO (por etiqueta): dormir-mejor, estres-y-animo, defensas-y-gripa, dolor-y-golpes, digestion, energia, huesos-y-articulaciones, ejercicio-y-recuperacion. Enlaces en `snippets/bif-enlace-necesidad`.
+- `sections/bif-pagina` dibuja Soluciones, Acerca de y el blog según la página; las demás muestran su texto. `sections/bif-articulo` para los artículos.
+- 8 artículos nuevos, YA EN VIVO (41 en total).
+- Se quitó de Contacto la pregunta falsa del 15% de descuento.
+- Nombres de `{% schema %}`: máximo 25 caracteres, o Shopify rechaza el archivo sin avisar.
+- Pendiente del usuario: publicar v34; zonas de Entrega local en Cali ($7.000/$8.000/$9.000); formato de moneda sin decimales; enlace de Instagram.
