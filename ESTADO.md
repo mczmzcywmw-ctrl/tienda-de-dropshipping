@@ -72,7 +72,7 @@
 ## 25-dic-2026 – v34 "rediseño profesional" (158458806470, SIN PUBLICAR)
 - La v33 (logos grandes, 158428561606) es la publicada. La v34 sale de ella.
 - Colores tomados del logo: verde hoja #2F6B2A, verde profundo #1C3A17, fondo verde claro #EFF4EA, dorado #DDA83F para comprar.
-- Clases nuevas `b-*` al final de `bif-styles.css`. Se quitaron 837 reglas sin uso y 8 secciones viejas (siguen en la v33 y en git).
+- Clases nuevas `b-*` al final de `bif-styles.css`. Se quitaron 837 reglas sin uso. Las 8 secciones viejas salieron del repo; siguen como archivos sin uso dentro de la v34 (Shopify no dejó borrarlas por aquí) y no afectan.
 - Aliados sin enlace. Inicio: 12 productos escogidos primero (ajuste "Productos que salen primero"), cada tarjeta dice para qué se usa (`snippets/bif-uso`, sale del primer punto de "¿Para qué se usa?").
 - Producto: descripción organizada en `sections/bif-producto-info` + preguntas de envío/pago/cambios + artículos relacionados.
 - 8 colecciones nuevas por necesidad, YA EN VIVO (por etiqueta): dormir-mejor, estres-y-animo, defensas-y-gripa, dolor-y-golpes, digestion, energia, huesos-y-articulaciones, ejercicio-y-recuperacion. Enlaces en `snippets/bif-enlace-necesidad`.
