@@ -23,7 +23,11 @@
             assign titulo_html = t | append: '</strong>'
             assign cuerpo = parte | split: '</strong>'
             assign quitar = cuerpo | first | append: '</strong>'
-            assign resto = parte | remove_first: quitar | strip
+            assign resto = parte | remove_first: quitar | replace: '<br/>', '<br>' | replace: '<br />', '<br>' | strip
+            assign inicio = resto | slice: 0, 4
+            if inicio == '<br>'
+              assign resto = resto | remove_first: '<br>'
+            endif
             assign es_der = false
             if t contains 'Importante' or t contains 'Composición' or t contains 'Recomendaciones'
               assign es_der = true

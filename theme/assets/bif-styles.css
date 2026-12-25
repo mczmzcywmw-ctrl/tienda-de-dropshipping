@@ -1562,3 +1562,5 @@ product-recommendations :is(h2, h3, h4) { font-family: var(--bif-fuente) !import
 main:has(.bifa) h1.b-h1.b-h1:not(.bifa h1), .bif-section h1.b-h1.b-h1 { font-family: var(--bif-fuente) !important; font-weight: 700 !important; font-size: clamp(29px, 3.4vw, 42px) !important; letter-spacing: -.025em !important; color: var(--bif-verde-profundo) !important; text-align: left !important; }
 .product-details .b-uso.b-uso { font-size: 16.5px !important; }
 .b-legal__grid.b-legal__grid .b-btn { width: 100%; }
+.b-lectura.b-lectura .bifa__prod p a + a { margin-left: 16px; }
+@media (max-width: 749px) { .b-tema.b-tema li p { display: none; } .b-tema.b-tema li a { padding-bottom: 14px; margin-bottom: 14px; } }
