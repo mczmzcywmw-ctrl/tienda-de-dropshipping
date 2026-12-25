@@ -20,7 +20,7 @@
             "show_swatch_label": false,
             "show_filter_label": false,
             "enable_sorting": true,
-            "enable_grid_density": true,
+            "enable_grid_density": false,
             "padding-block-start": 8,
             "padding-block-end": 8,
             "padding-inline-start": 0,
@@ -104,12 +104,22 @@
                 "padding-inline-end": 0
               },
               "blocks": {}
+            },
+            "b_uso": {
+              "type": "bif-uso",
+              "settings": {}
+            },
+            "b_pie": {
+              "type": "bif-tarjeta-pie",
+              "settings": {}
             }
           },
           "block_order": [
             "card-gallery",
             "product_title_4nY4eT",
-            "price_EzJzMm"
+            "b_uso",
+            "price_EzJzMm",
+            "b_pie"
           ]
         }
       },
@@ -293,7 +303,10 @@
         "nec_colesterol",
         "nec_piel"
       ],
-      "settings": {}
+      "settings": {
+        "titulo_todos": "Todos los productos",
+        "texto": "Homeopáticos, vitaminas y suplementos naturales de laboratorios reconocidos. Elige por tipo de producto o por lo que quieres cuidar."
+      }
     }
   },
   "order": [

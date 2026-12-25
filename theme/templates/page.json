@@ -1,0 +1,11 @@
+{
+  "sections": {
+    "main": {
+      "type": "bif-pagina",
+      "settings": {}
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

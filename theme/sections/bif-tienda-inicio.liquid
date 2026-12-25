@@ -2,96 +2,93 @@
 
 {%- comment -%}
   Productos del inicio con buscador y categorías al lado.
-  Las categorías filtran la lista en la misma página (por colección o por etiqueta);
-  el buscador filtra mientras escribes y con Enter abre la búsqueda completa.
+  Las categorías filtran en la misma página; el buscador filtra mientras escribes y con Enter abre la búsqueda completa.
+  Primero salen los productos escogidos en "Productos que salen primero".
 {%- endcomment -%}
-{%- liquid
-  assign limite = section.settings.cantidad
--%}
-<section class="bif-ti bif-section" data-bif-ti data-limite="{{ limite }}">
+{%- assign limite = section.settings.cantidad -%}
+<section class="b-tienda bif-section" id="productos" data-bif-ti data-limite="{{ limite }}">
   <div class="bif-container">
-    <div class="bif-ti__cabeza">
+    <div class="b-tienda__cabeza">
       <h2>{{ section.settings.titulo }}</h2>
-      <form class="bif-ti__buscar" action="{{ routes.search_url }}" method="get" role="search">
+      <form class="b-buscar" action="{{ routes.search_url }}" method="get" role="search">
         <input type="hidden" name="type" value="product">
         <label for="bif-ti-q" class="bif-oculto">Buscar productos</label>
         {% render 'bif-icono', nombre: 'buscar' %}
         <input id="bif-ti-q" type="search" name="q" placeholder="{{ section.settings.placeholder }}" autocomplete="off" data-bif-ti-q>
-        <button type="submit" class="bif-btn bif-btn--verde">Buscar</button>
+        <button type="submit">Buscar</button>
       </form>
     </div>
 
-    <div class="bif-ti__cuerpo">
-      <aside class="bif-ti__lado" aria-label="Categorías">
-        <p class="bif-ti__grupo">Tipo de producto</p>
+    <div class="b-tienda__cuerpo">
+      <aside class="b-lado" aria-label="Categorías">
+        <p>Tipo de producto</p>
         <ul>
-          <li><button type="button" class="es-activo" data-bif-ti-f="" data-url="{{ routes.all_products_collection_url }}">Todos <span>{{ collections.all.products_count }}</span></button></li>
+          <li><button type="button" class="es-activo" data-bif-ti-f="" data-url="{{ routes.all_products_collection_url }}">Todos</button></li>
           {%- for block in section.blocks -%}
             {%- if block.type == 'coleccion' and block.settings.coleccion != blank -%}
               {%- assign c = block.settings.coleccion -%}
-              <li {{ block.shopify_attributes }}><button type="button" data-bif-ti-f="c-{{ c.handle }}" data-url="{{ c.url }}">{{ block.settings.nombre | default: c.title }} <span>{{ c.products_count }}</span></button></li>
+              <li {{ block.shopify_attributes }}><button type="button" data-bif-ti-f="c-{{ c.handle }}" data-url="{{ c.url }}">{{ block.settings.nombre | default: c.title }}</button></li>
             {%- endif -%}
           {%- endfor -%}
         </ul>
-        <p class="bif-ti__grupo">¿Qué quieres cuidar?</p>
+        <p>¿Qué quieres cuidar?</p>
         <ul>
           {%- for block in section.blocks -%}
             {%- if block.type == 'necesidad' and block.settings.etiqueta != blank -%}
               {%- assign et = block.settings.etiqueta | handleize -%}
-              <li {{ block.shopify_attributes }}><button type="button" data-bif-ti-f="t-{{ et }}" data-url="{{ routes.all_products_collection_url }}/{{ et }}">{{ block.settings.nombre }}</button></li>
+              {%- capture destino -%}{%- render 'bif-enlace-necesidad', etiqueta: et -%}{%- endcapture -%}
+              <li {{ block.shopify_attributes }}><button type="button" data-bif-ti-f="t-{{ et }}" data-url="{{ destino }}">{{ block.settings.nombre }}</button></li>
             {%- endif -%}
           {%- endfor -%}
         </ul>
       </aside>
+      <label class="b-elige">
+        <span>¿Qué quieres cuidar?</span>
+        <select data-bif-ti-sel aria-label="Elegir categoría"></select>
+      </label>
 
-      <div class="bif-ti__lista">
-        <div class="bif-productos__grid bif-ti__grid">
-          {%- for product in collections.all.products limit: 60 -%}
+      <div>
+        <div class="b-rejilla" data-bif-ti-lista>
+          {%- liquid
+            assign puestos = '|'
+            assign n = 0
+          -%}
+          {%- for vuelta in (1..2) -%}
             {%- liquid
-              assign filtros = ''
-              for col in product.collections
-                assign filtros = filtros | append: ' c-' | append: col.handle
-              endfor
-              for t in product.tags
-                assign th = t | handleize
-                assign filtros = filtros | append: ' t-' | append: th
-              endfor
-              assign texto = product.title | append: ' ' | append: product.vendor | append: ' ' | append: product.type | downcase
-              assign marca = product.vendor
-              if marca == 'Mi tienda' or marca == shop.name
-                assign marca = product.type
+              if vuelta == 1
+                assign lista = section.settings.destacados
+              else
+                assign lista = collections.all.products
               endif
-              assign variante = product.selected_or_first_available_variant
             -%}
-            <article class="bif-card" data-f="{{ filtros }}" data-q="{{ texto | escape }}"{% if forloop.index > limite %} hidden{% endif %}>
-              <a href="{{ product.url }}" class="bif-card__media" aria-label="{{ product.title | escape }}">
-                {%- unless product.available -%}<span class="bif-card__etiqueta bif-card__etiqueta--agotado">Agotado</span>{%- endunless -%}
-                {%- if product.featured_image -%}
-                  <img src="{{ product.featured_image | image_url: width: 600 }}" alt="{{ product.featured_image.alt | default: product.title | escape }}" loading="lazy" width="{{ product.featured_image.width }}" height="{{ product.featured_image.height }}">
-                {%- else -%}
-                  {{ 'product-1' | placeholder_svg_tag }}
-                {%- endif -%}
-              </a>
-              <div class="bif-card__cuerpo">
-                {%- if marca != blank -%}<span class="bif-card__tipo">{{ marca }}</span>{%- endif -%}
-                <h3 class="bif-card__titulo"><a href="{{ product.url }}">{{ product.title }}</a></h3>
-                <div class="bif-card__precio"><span>{%- if product.price_varies -%}Desde {% endif -%}{{ product.price | money_without_trailing_zeros }}</span></div>
-                {%- if product.available and product.has_only_default_variant -%}
-                  <form method="post" action="{{ routes.cart_add_url }}">
-                    <input type="hidden" name="id" value="{{ variante.id }}">
-                    <input type="hidden" name="quantity" value="1">
-                    <button type="submit" class="bif-btn bif-btn--verde">Agregar al carrito</button>
-                  </form>
-                {%- else -%}
-                  <a class="bif-btn bif-btn--linea" href="{{ product.url }}">Ver producto</a>
-                {%- endif -%}
-              </div>
-            </article>
+            {%- for product in lista limit: 60 -%}
+              {%- liquid
+                assign clave = '|' | append: product.id | append: '|'
+                if puestos contains clave
+                  continue
+                endif
+                assign puestos = puestos | append: product.id | append: '|'
+                assign n = n | plus: 1
+                assign filtros = 'todos'
+                for col in product.collections
+                  assign filtros = filtros | append: ' c-' | append: col.handle
+                endfor
+                for t in product.tags
+                  assign th = t | handleize
+                  assign filtros = filtros | append: ' t-' | append: th
+                endfor
+                assign oculta = false
+                if n > limite
+                  assign oculta = true
+                endif
+                render 'bif-tarjeta', producto: product, filtros: filtros, oculta: oculta
+              -%}
+            {%- endfor -%}
           {%- endfor -%}
         </div>
-        <p class="bif-ti__vacio" data-bif-ti-vacio hidden>No encontramos productos con esa búsqueda. Escríbenos por WhatsApp y te ayudamos a encontrarlo.</p>
-        <div class="bif-productos__pie">
-          <a class="bif-btn bif-btn--linea" href="{{ routes.all_products_collection_url }}" data-bif-ti-todo>Ver todos los productos</a>
+        <p class="b-vacio" data-bif-ti-vacio hidden>No encontramos productos con esa búsqueda. Escríbenos por WhatsApp y te ayudamos a encontrarlo.</p>
+        <div class="b-centro">
+          <a class="b-btn b-btn--linea b-btn--grande" href="{{ routes.all_products_collection_url }}" data-bif-ti-todo>Ver todos los productos</a>
         </div>
       </div>
     </div>
@@ -104,8 +101,9 @@
     if (!s || !s.matches('[data-bif-ti]')) return;
     var limite = parseInt(s.dataset.limite, 10) || 12;
     if (window.innerWidth < 750) limite = Math.min(limite, 8);
-    var cards = s.querySelectorAll('.bif-ti__grid .bif-card');
+    var cards = s.querySelectorAll('[data-bif-ti-lista] > article');
     var btns = s.querySelectorAll('[data-bif-ti-f]');
+    var sel = s.querySelector('[data-bif-ti-sel]');
     var q = s.querySelector('[data-bif-ti-q]');
     var vacio = s.querySelector('[data-bif-ti-vacio]');
     var todo = s.querySelector('[data-bif-ti-todo]');
@@ -116,21 +114,24 @@
       var n = 0;
       cards.forEach(function (c) {
         var ok = (!filtro || (' ' + c.dataset.f + ' ').indexOf(' ' + filtro + ' ') > -1) && (!texto || norm(c.dataset.q).indexOf(texto) > -1);
-        var ver = ok && n < limite;
+        c.hidden = !(ok && n < limite);
         if (ok) n++;
-        c.hidden = !ver;
       });
       vacio.hidden = n > 0;
     }
-    btns.forEach(function (b) {
-      b.addEventListener('click', function () {
-        btns.forEach(function (x) { x.classList.remove('es-activo'); });
-        b.classList.add('es-activo');
-        filtro = b.dataset.bifTiF;
-        todo.href = b.dataset.url;
-        aplicar();
-      });
+    function elegir(i) {
+      btns.forEach(function (x, j) { x.classList.toggle('es-activo', i === j); x.setAttribute('aria-pressed', i === j); });
+      sel.selectedIndex = i;
+      filtro = btns[i].dataset.bifTiF;
+      todo.href = btns[i].dataset.url;
+      todo.textContent = filtro ? 'Ver todo en ' + btns[i].textContent.trim() : 'Ver todos los productos';
+      aplicar();
+    }
+    btns.forEach(function (b, i) {
+      sel.add(new Option(b.textContent.trim() === 'Todos' ? 'Todos los productos' : b.textContent.trim(), i));
+      b.addEventListener('click', function () { elegir(i); });
     });
+    sel.addEventListener('change', function () { elegir(sel.selectedIndex); });
     q.addEventListener('input', aplicar);
     aplicar();
   })();
@@ -143,7 +144,8 @@
   "settings": [
     { "type": "text", "id": "titulo", "label": "Título", "default": "Nuestros productos" },
     { "type": "text", "id": "placeholder", "label": "Texto del buscador", "default": "Busca un producto: vitamina D, creatina, Traumeel…" },
-    { "type": "range", "id": "cantidad", "label": "Productos visibles", "min": 4, "max": 24, "step": 1, "default": 12 }
+    { "type": "range", "id": "cantidad", "label": "Productos visibles", "min": 4, "max": 24, "step": 1, "default": 12 },
+    { "type": "product_list", "id": "destacados", "label": "Productos que salen primero", "limit": 24 }
   ],
   "blocks": [
     {

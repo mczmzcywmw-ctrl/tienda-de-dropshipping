@@ -1,0 +1,49 @@
+{%- comment -%}
+  Blog completo, organizado por tema. Se actualiza solo cada vez que se publica un artículo.
+{%- endcomment -%}
+{%- liquid
+  assign b = blogs.noticias
+  assign temas = 'Guías de bienestar|Medicina natural y bienestar|Plantas y fitoterapia' | split: '|'
+  assign textos = 'Sueño, defensas, digestión, vitaminas y más: qué ayuda y cómo hacerlo en tu día a día.|Conceptos y hábitos para cuidar tu salud de forma integral y responsable.|Cómo se usan las plantas, cómo se estudian y cómo elegirlas bien.' | split: '|'
+  assign primero = articles['noticias/dormir-mejor-de-forma-natural']
+-%}
+<header class="b-blogcab bif-section">
+  <div class="bif-container b-blogcab__grid">
+    <h1>Aprende a cuidarte <em>de forma natural</em></h1>
+    <div>
+      <p>Artículos claros e investigados sobre medicina natural, vitaminas y hábitos saludables, con fuentes como la OMS e institutos de salud.</p>
+      <p class="b-blogcab__cifras">{{ b.articles_count }} artículos en 3 temas</p>
+    </div>
+  </div>
+</header>
+<div class="b-bloglista bif-section">
+  <div class="bif-container">
+    <div class="b-destacado">
+      {%- if primero != blank -%}
+        <a class="b-destacado__grande" href="{{ primero.url }}">
+          <span>{{ primero.tags.first }}</span>
+          <h2>{{ primero.title }}</h2>
+          <p>{{ primero.excerpt_or_content | strip_html | truncatewords: 30 }}</p>
+          <b>Leer artículo</b>
+        </a>
+      {%- endif -%}
+      <div>
+        {%- for article in b.articles limit: 2 -%}{%- render 'bif-articulo-tarjeta', article: article, nivel: 2 -%}{%- endfor -%}
+      </div>
+    </div>
+    <nav class="b-saltos" aria-label="Temas del blog">{%- for t in temas -%}<a href="#{{ t | handleize }}">{{ t }}</a>{%- endfor -%}</nav>
+    {%- for t in temas -%}
+      <section class="b-tema" id="{{ t | handleize }}">
+        <div class="b-tema__cab"><h2>{{ t }}</h2><p>{{ textos[forloop.index0] }}</p></div>
+        <ul>
+          {%- for article in b.articles limit: 50 -%}
+            {%- if article.tags contains t -%}
+              <li><a href="{{ article.url }}"><h3>{{ article.title }}</h3><p>{{ article.excerpt_or_content | strip_html | truncatewords: 22 }}</p></a></li>
+            {%- endif -%}
+          {%- endfor -%}
+        </ul>
+      </section>
+    {%- endfor -%}
+  </div>
+</div>
+{%- render 'bif-cierre-wa' -%}

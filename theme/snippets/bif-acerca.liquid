@@ -1,0 +1,40 @@
+{%- comment -%} Acerca de nosotros: historia real de BIF. {%- endcomment -%}
+{%- assign foto = images['bif-sede-cali.webp'] -%}
+<header class="b-cabeza bif-section">
+  <div class="bif-container">
+    <h1>Somos BIF, de Cali para toda Colombia</h1>
+    <p>Empezamos en 2017 compartiendo consejos de alimentación y salud. Hoy tenemos sede en Ciudad Capri y una tienda virtual para que recibas tus productos donde estés.</p>
+  </div>
+</header>
+<section class="b-acerca bif-section">
+  <div class="bif-container b-acerca__grid">
+    {%- if foto != blank -%}
+      <figure><img src="{{ foto | image_url: width: 1000 }}" srcset="{{ foto | image_url: width: 600 }} 600w, {{ foto | image_url: width: 1000 }} 1000w" sizes="(max-width: 990px) 100vw, 50vw" alt="Entrada de la Unidad Médica BIF en Ciudad Capri, Cali" width="{{ foto.width }}" height="{{ foto.height }}"><figcaption>Nuestra sede en Ciudad Capri, Cali</figcaption></figure>
+    {%- endif -%}
+    <div class="b-texto">
+      <h2>De un consejo en redes a una tienda</h2>
+      <p>La historia de Tienda de Bienestar BIF comenzó en 2017 con el nombre <strong>Tips Saludables.doc</strong>, compartiendo en redes sociales recomendaciones de alimentación y salud.</p>
+      <p>En 2021 adoptamos nuestro nombre actual, <strong>BIF: Biorreguladora Integrativa Funcional</strong>, una propuesta de medicina natural para el bienestar integral.</p>
+      <p>Hemos atendido a más de 1.000 pacientes. Con esa experiencia elegimos lo que vendemos y te orientamos antes de comprar.</p>
+    </div>
+  </div>
+</section>
+<section class="b-historia bif-section">
+  <div class="bif-container b-historia__grid">
+    <h2>Nuestro camino</h2>
+    <dl class="b-fechas">
+      <div><dt>2017</dt><dd>Nace Tips Saludables.doc en redes sociales.</dd></div>
+      <div><dt>2020</dt><dd>Atendemos a nuestros pacientes en un espacio en casa, con medidas de bioseguridad durante la pandemia.</dd></div>
+      <div><dt>2021</dt><dd>Adoptamos el nombre BIF: Biorreguladora Integrativa Funcional. Después abrimos nuestro punto físico en Cali.</dd></div>
+      <div><dt>2025</dt><dd>En agosto abrimos la tienda virtual, con envíos a toda Colombia.</dd></div>
+    </dl>
+  </div>
+</section>
+<section class="b-acerca bif-section">
+  <div class="bif-container b-vision">
+    <h2>Hacia dónde vamos</h2>
+    <div class="b-texto"><p>Queremos ser una de las tiendas de medicina natural más confiables de Colombia y Latinoamérica: con productos de calidad, orientación cercana y hábitos saludables que se puedan mantener en el tiempo.</p>
+    <p>Puedes recoger tu pedido en la Calle 13 #78-54, Ciudad Capri, Cali, o recibirlo en tu casa.</p></div>
+  </div>
+</section>
+{%- render 'bif-cierre-wa' -%}

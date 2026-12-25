@@ -1,0 +1,8 @@
+{%- doc -%}
+  Escribe el contenido sin emojis ni flechas, para que todas las páginas se vean igual de sobrias.
+  @param {string} html - contenido
+{%- enddoc -%}
+{%- liquid
+  assign h = html | replace: '📚 ', '' | replace: '🔒 ', '' | replace: '🛡️ ', '' | replace: '✅ ', '' | replace: '📩 ', '' | replace: ' →', '' | replace: '← ', ''
+-%}
+{{- h -}}

@@ -1,94 +1,55 @@
 {{ 'bif-styles.css' | asset_url | stylesheet_tag }}
 
 {%- comment -%}
-  Banner de la página de productos: categorías arriba y, debajo, "¿Qué necesitas?" con las necesidades
-  (dolor, sueño, defensas…). Cada necesidad es una etiqueta de producto; solo se muestran las que
-  tienen productos en la categoría que se está viendo.
+  Encabezado del catálogo: título, texto, tipo de producto y necesidades.
+  Las necesidades llevan a su categoría propia cuando existe.
 {%- endcomment -%}
-
-{%- assign col = collection -%}
-{%- assign activa = current_tags.first | default: '' -%}
-{%- assign wa = section.settings.whatsapp | remove: '+' | remove: ' ' -%}
-{%- assign titulo_activa = '' -%}
-{%- for block in section.blocks -%}
-  {%- if block.type == 'necesidad' and block.settings.etiqueta == activa -%}{%- assign titulo_activa = block.settings.titulo -%}{%- endif -%}
-{%- endfor -%}
-
-<div class="bif-explorar bif-section">
-  <div class="bif-explorar__banner">
-    <span class="bif-explorar__brillo" aria-hidden="true"></span>
-    <div class="bif-container bif-explorar__cabeza">
-      {%- if section.settings.antetitulo != blank -%}<p class="bif-explorar__ante">{{ section.settings.antetitulo }}</p>{%- endif -%}
-      <h1 class="bif-explorar__titulo">
-        {%- if col.handle == 'all' or col == blank -%}{{ section.settings.titulo_todos }}{%- else -%}{{ col.title }}{%- endif -%}
-      </h1>
-      <p class="bif-explorar__texto">
-        {%- assign desc = col.description | strip_html | strip -%}
-        {%- if desc != blank and col.handle != 'all' -%}{{ desc | truncatewords: 32 }}{%- else -%}{{ section.settings.texto }}{%- endif -%}
-      </p>
-
-      <nav class="bif-explorar__cats" aria-label="Categorías">
-        <a class="bif-explorar__cat{% if col.handle == 'all' %} is-activa{% endif %}" href="{{ routes.all_products_collection_url }}#bif-necesidades">
-          <span class="bif-explorar__cat-icono">{% render 'bif-icono', nombre: 'todo' %}</span>
-          <span>Todos</span>
-          <small>{{ collections.all.all_products_count }}</small>
-        </a>
+{%- liquid
+  assign col = collection
+  assign activa = current_tags.first | default: '' | handleize
+  assign titulo = section.settings.titulo_todos
+  assign texto = section.settings.texto
+  if col != blank and col.handle != 'all'
+    assign titulo = col.title
+    if col.description != blank
+      assign texto = col.description | strip_html | strip
+    endif
+  endif
+  for block in section.blocks
+    if block.type == 'necesidad' and activa != blank and block.settings.etiqueta == activa
+      assign titulo = block.settings.titulo
+      assign texto = block.settings.texto
+    endif
+  endfor
+-%}
+<div class="b-catalogo bif-section">
+  <div class="bif-container">
+    <nav class="b-migas" aria-label="Ruta"><a href="{{ routes.root_url }}">Inicio</a> <span>/</span> {% if col.handle == 'all' and activa == blank %}<span aria-current="page">Productos</span>{% else %}<a href="{{ routes.all_products_collection_url }}">Productos</a> <span>/</span> <span aria-current="page">{{ titulo }}</span>{% endif %}</nav>
+    <h1>{{ titulo }}</h1>
+    <p>{{ texto }}</p>
+    <nav class="b-tipos" aria-label="Tipo de producto">
+      <a href="{{ routes.all_products_collection_url }}"{% if col.handle == 'all' and activa == blank %} aria-current="page"{% endif %}>Todos</a>
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'categoria' and block.settings.coleccion != blank and block.settings.coleccion.all_products_count > 0 -%}
+          {%- assign c = block.settings.coleccion -%}
+          <a href="{{ c.url }}"{% if col.handle == c.handle %} aria-current="page"{% endif %} {{ block.shopify_attributes }}>{{ block.settings.titulo | default: c.title }}</a>
+        {%- endif -%}
+      {%- endfor -%}
+    </nav>
+    <details class="b-necesidades"{% if false %} open{% endif %}>
+      <summary>¿Qué quieres cuidar?</summary>
+      <ul>
         {%- for block in section.blocks -%}
-          {%- if block.type == 'categoria' and block.settings.coleccion != blank -%}
-            {%- assign c = block.settings.coleccion -%}
-            {%- if c.all_products_count > 0 -%}
-              <a class="bif-explorar__cat{% if col.handle == c.handle %} is-activa{% endif %}" href="{{ c.url }}#bif-necesidades" {{ block.shopify_attributes }}>
-                <span class="bif-explorar__cat-icono">{% render 'bif-icono', nombre: block.settings.icono %}</span>
-                <span>{{ block.settings.titulo | default: c.title }}</span>
-                <small>{{ c.all_products_count }}</small>
-              </a>
-            {%- endif -%}
+          {%- if block.type == 'necesidad' and block.settings.etiqueta != blank -%}
+            {%- capture destino -%}{%- render 'bif-enlace-necesidad', etiqueta: block.settings.etiqueta -%}{%- endcapture -%}
+            <li {{ block.shopify_attributes }}><a href="{{ destino }}"{% if destino == col.url or activa == block.settings.etiqueta %} aria-current="page"{% endif %}>{{ block.settings.titulo }}</a></li>
           {%- endif -%}
         {%- endfor -%}
-      </nav>
-    </div>
-  </div>
-
-  <div class="bif-container">
-    {%- comment -%} "¿Qué necesitas?": lista compacta que se abre con un botón (sin tarjetas grandes). {%- endcomment -%}
-    <div class="bif-filtro" id="bif-necesidades">
-      <span class="bif-filtro__label">{{ section.settings.necesidades_titulo }}</span>
-      <details class="bif-filtro__menu">
-        <summary>
-          {%- if activa != blank -%}{{ titulo_activa | default: activa }}{%- else -%}Todas las necesidades{%- endif -%}
-          <svg class="bif-filtro__flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-        </summary>
-        <ul class="bif-filtro__lista">
-          <li>
-            <a href="{{ col.url }}#bif-necesidades"{% if activa == blank %} class="is-activa" aria-current="true"{% endif %}>
-              <span class="bif-filtro__ico">{% render 'bif-icono', nombre: 'todo' %}</span>
-              <span>Todas las necesidades</span>
-            </a>
-          </li>
-          {%- for block in section.blocks -%}
-            {%- if block.type == 'necesidad' and block.settings.etiqueta != blank and col.all_tags contains block.settings.etiqueta -%}
-              {%- assign etiqueta = block.settings.etiqueta -%}
-              <li {{ block.shopify_attributes }}>
-                <a href="{{ col.url }}/{{ etiqueta | handle }}#bif-necesidades"{% if etiqueta == activa %} class="is-activa" aria-current="true"{% endif %}>
-                  <span class="bif-filtro__ico" style="--c: {{ block.settings.color }}">{% render 'bif-icono', nombre: block.settings.icono %}</span>
-                  <span>{{ block.settings.titulo }}<small>{{ block.settings.texto }}</small></span>
-                </a>
-              </li>
-            {%- endif -%}
-          {%- endfor -%}
-        </ul>
-      </details>
-
-      {%- if activa != blank -%}
-        <p class="bif-filtro__estado">{{ col.products_count }} {% if col.products_count == 1 %}producto{% else %}productos{% endif %} · <a href="{{ col.url }}#bif-necesidades">Quitar filtro ×</a></p>
-      {%- endif -%}
-
-      {%- if wa != blank and section.settings.ayuda != blank -%}
-        <a class="bif-filtro__ayuda" href="https://wa.me/{{ wa }}?text={{ 'Hola BIF, quiero ayuda para elegir un producto.' | url_encode }}" target="_blank" rel="noopener">{% render 'bif-icono', nombre: 'whatsapp' %} {{ section.settings.ayuda }}</a>
-      {%- endif -%}
-    </div>
+      </ul>
+    </details>
   </div>
 </div>
+<script>(function(){var d=document.currentScript.previousElementSibling.querySelector('details');if(d&&window.innerWidth>989)d.open=true;})();</script>
 
 {% schema %}
 {

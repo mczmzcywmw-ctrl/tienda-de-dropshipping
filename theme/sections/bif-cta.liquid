@@ -1,26 +1,18 @@
 {{ 'bif-styles.css' | asset_url | stylesheet_tag }}
 
-{%- comment -%} Cierre de la portada: invitación a ver el catálogo o pedir asesoría por WhatsApp. {%- endcomment -%}
+{%- comment -%} Cierre: ver el catálogo o pedir asesoría por WhatsApp. {%- endcomment -%}
 {%- assign wa = section.settings.whatsapp | remove: '+' | remove: ' ' -%}
-
-<section class="bif-cta bif-section">
-  <div class="bif-container">
-    <div class="bif-cta__caja bif-reveal">
-      <div class="bif-cta__texto">
-        {%- if section.settings.antetitulo != blank -%}<span class="bif-antetitulo">{{ section.settings.antetitulo }}</span>{%- endif -%}
-        <h2>{{ section.settings.titulo }}</h2>
-        {%- if section.settings.texto != blank -%}<p>{{ section.settings.texto }}</p>{%- endif -%}
-      </div>
-      <div class="bif-cta__botones">
-        <a class="bif-btn bif-btn--blanco" href="{{ section.settings.boton_enlace | default: routes.all_products_collection_url }}">
-          {{ section.settings.boton_texto }}
-        </a>
-        {%- if wa != blank -%}
-          <a class="bif-btn bif-btn--linea-blanca" href="https://wa.me/{{ wa }}?text={{ section.settings.wa_mensaje | url_encode }}" target="_blank" rel="noopener">
-            {% render 'bif-icono', nombre: 'whatsapp' %} {{ section.settings.wa_texto }}
-          </a>
-        {%- endif -%}
-      </div>
+<section class="b-cierre bif-section">
+  <div class="bif-container b-cierre__fila">
+    <div>
+      <h2>{{ section.settings.titulo }}</h2>
+      {%- if section.settings.texto != blank -%}<p>{{ section.settings.texto }}</p>{%- endif -%}
+    </div>
+    <div class="b-cierre__botones">
+      {%- if wa != blank -%}
+        <a class="b-btn b-btn--oro b-btn--grande" href="https://wa.me/{{ wa }}?text={{ section.settings.wa_mensaje | url_encode }}" target="_blank" rel="noopener">{% render 'bif-icono', nombre: 'whatsapp' %} {{ section.settings.wa_texto }}</a>
+      {%- endif -%}
+      <a class="b-btn b-btn--claro b-btn--grande" href="{{ section.settings.boton_enlace | default: routes.all_products_collection_url }}">{{ section.settings.boton_texto }}</a>
     </div>
   </div>
 </section>

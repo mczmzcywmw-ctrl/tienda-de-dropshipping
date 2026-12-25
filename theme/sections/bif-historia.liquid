@@ -1,51 +1,22 @@
 {{ 'bif-styles.css' | asset_url | stylesheet_tag }}
 
-{%- comment -%}
-  Nuestra historia (portada): foto real de BIF, un resumen de la trayectoria
-  tomado de la página Acerca de nosotros y un enlace para leer la historia completa.
-{%- endcomment -%}
-
-<section class="bif-historia bif-section">
-  <div class="bif-container bif-historia__grid">
-    <div class="bif-historia__foto bif-reveal">
-      {%- if section.settings.imagen != blank -%}
-        <img
-          src="{{ section.settings.imagen | image_url: width: 1100 }}"
-          srcset="{{ section.settings.imagen | image_url: width: 600 }} 600w, {{ section.settings.imagen | image_url: width: 1100 }} 1100w"
-          sizes="(max-width: 900px) 100vw, 50vw"
-          alt="{{ section.settings.imagen.alt | default: section.settings.imagen_alt | escape }}"
-          width="{{ section.settings.imagen.width }}"
-          height="{{ section.settings.imagen.height }}"
-          loading="lazy"
-        >
-      {%- endif -%}
-      {%- if section.settings.sello != blank -%}
-        <span class="bif-historia__sello">{{ section.settings.sello }}</span>
-      {%- endif -%}
-    </div>
-
-    <div class="bif-historia__texto bif-reveal" style="--bif-delay:.1s">
-      {%- if section.settings.antetitulo != blank -%}<span class="bif-antetitulo">{{ section.settings.antetitulo }}</span>{%- endif -%}
+{%- comment -%} Nuestra historia: resumen y fechas. {%- endcomment -%}
+<section class="b-historia bif-section">
+  <div class="bif-container b-historia__grid">
+    <div>
       <h2>{{ section.settings.titulo }}</h2>
-      <div class="bif-historia__cuerpo">{{ section.settings.texto }}</div>
-
-      {%- if section.blocks.size > 0 -%}
-        <ol class="bif-historia__linea">
-          {%- for block in section.blocks -%}
-            <li {{ block.shopify_attributes }}>
-              <b>{{ block.settings.anio }}</b>
-              <span>{{ block.settings.texto }}</span>
-            </li>
-          {%- endfor -%}
-        </ol>
-      {%- endif -%}
-
+      <div class="b-historia__texto">{{ section.settings.texto }}</div>
       {%- if section.settings.boton_texto != blank -%}
-        <a class="bif-btn bif-btn--verde" href="{{ section.settings.boton_enlace | default: '/pages/acerca-de-nosotros' }}">
-          {{ section.settings.boton_texto }}
-        </a>
+        <a class="b-btn b-btn--linea b-btn--grande" href="{{ section.settings.boton_enlace | default: '/pages/acerca-de-nosotros' }}">{{ section.settings.boton_texto }}</a>
       {%- endif -%}
     </div>
+    {%- if section.blocks.size > 0 -%}
+      <dl class="b-fechas">
+        {%- for block in section.blocks -%}
+          <div {{ block.shopify_attributes }}><dt>{{ block.settings.anio }}</dt><dd>{{ block.settings.texto }}</dd></div>
+        {%- endfor -%}
+      </dl>
+    {%- endif -%}
   </div>
 </section>
 

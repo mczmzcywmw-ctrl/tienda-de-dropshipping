@@ -1,0 +1,11 @@
+{
+  "sections": {
+    "main": {
+      "type": "bif-articulo",
+      "settings": {}
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

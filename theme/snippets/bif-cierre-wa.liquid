@@ -1,0 +1,10 @@
+{%- comment -%} Franja final con WhatsApp y catálogo. {%- endcomment -%}
+<section class="b-cierre bif-section">
+  <div class="bif-container b-cierre__fila">
+    <div><h2>¿No sabes cuál elegir?</h2><p>Cuéntanos qué quieres cuidar y te orientamos por WhatsApp antes de comprar.</p></div>
+    <div class="b-cierre__botones">
+      <a class="b-btn b-btn--oro b-btn--grande" href="https://wa.me/573173570881?text={{ 'Hola BIF, quiero asesoría para elegir un producto.' | url_encode }}" target="_blank" rel="noopener">{% render 'bif-icono', nombre: 'whatsapp' %} Pedir asesoría</a>
+      <a class="b-btn b-btn--claro b-btn--grande" href="{{ routes.all_products_collection_url }}">Ver todos los productos</a>
+    </div>
+  </div>
+</section>

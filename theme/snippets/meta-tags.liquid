@@ -21,7 +21,7 @@
 >
 <meta
   name="theme-color"
-  content="#477E33"
+  content="#1C3A17"
 >
 
 {%- liquid
@@ -29,7 +29,7 @@
   assign seo_description = page_description | default: shop.description
   if request.page_type == 'index'
     if page_title == blank or page_title == shop.name
-      assign seo_title = shop.name | append: ' | Homeopáticos y naturales en Colombia'
+      assign seo_title = 'Homeopáticos, vitaminas y suplementos en Colombia | BIF'
     endif
     if seo_description == blank
       assign seo_description = 'Productos homeopáticos, naturales, vitaminas y nutrición deportiva de laboratorios reconocidos. Desde Cali con envío a toda Colombia y asesoría por WhatsApp.'
@@ -54,6 +54,11 @@
   if og_image == blank
     assign og_image = images['bif-logo.png']
     assign tarjeta = 'summary'
+  endif
+
+  assign canonica = canonical_url
+  if request.page_type == 'blog' and blog.handle == 'noticias' and pages['blog-de-bienestar'].url != blank
+    assign canonica = request.origin | append: pages['blog-de-bienestar'].url
   endif
 
   assign no_indexar = false
@@ -162,7 +167,7 @@
 
 <link
   rel="canonical"
-  href="{{ canonical_url }}"
+  href="{{ canonica }}"
 >
 
 {% if seo_description != blank %}

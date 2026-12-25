@@ -1,0 +1,29 @@
+{%- doc -%}
+  Tarjeta de producto de BIF: foto, nombre, para qué se usa, precio y botón.
+  @param {object} producto - producto
+  @param {string} [filtros] - filtros para el buscador del inicio
+  @param {boolean} [oculta] - si empieza escondida
+{%- enddoc -%}
+{%- capture uso -%}{%- render 'bif-uso', producto: producto -%}{%- endcapture -%}
+{%- liquid
+  assign marca = producto.vendor
+  if marca == 'Mi tienda' or marca == shop.name
+    assign marca = ''
+  endif
+-%}
+<article class="b-tarjeta"{% if filtros != blank %} data-f="{{ filtros }}" data-q="{{ producto.title | append: ' ' | append: marca | append: ' ' | append: uso | downcase | escape }}"{% endif %}{% if oculta %} hidden{% endif %}>
+  <a href="{{ producto.url }}" class="b-tarjeta__foto" tabindex="-1" aria-hidden="true">
+    {%- if producto.featured_image -%}
+      <img src="{{ producto.featured_image | image_url: width: 480 }}" srcset="{{ producto.featured_image | image_url: width: 300 }} 300w, {{ producto.featured_image | image_url: width: 480 }} 480w" sizes="(max-width: 749px) 45vw, 240px" alt="{{ producto.featured_image.alt | default: producto.title | escape }}" loading="lazy" width="{{ producto.featured_image.width }}" height="{{ producto.featured_image.height }}">
+    {%- endif -%}
+  </a>
+  <div class="b-tarjeta__info">
+    <h3><a href="{{ producto.url }}">{{ producto.title }}</a></h3>
+    {%- if uso != blank -%}<p>{{ uso }}</p>{%- endif -%}
+    <div class="b-tarjeta__fin">
+      {%- unless producto.available -%}<span class="b-tarjeta__agotado">Agotado</span>{%- endunless -%}
+      <span class="b-tarjeta__precio">{% if producto.price_varies %}Desde {% endif %}{{ producto.price | money_without_trailing_zeros }}</span>
+      {%- render 'bif-tarjeta-pie', producto: producto -%}
+    </div>
+  </div>
+</article>

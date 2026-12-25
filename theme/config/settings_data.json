@@ -9,19 +9,19 @@
     "type_subheading_font": "inter_n5",
     "type_heading_font": "inter_n7",
     "type_accent_font": "inter_n7",
-    "palette_primary_button_background": "#477E33",
+    "palette_primary_button_background": "#2F6B2A",
     "palette_primary_button_text": "#FFFFFF",
-    "palette_primary_button_border": "#477E33",
+    "palette_primary_button_border": "#2F6B2A",
     "button_border_radius_primary": 8,
-    "palette_secondary_button_text": "#477E33",
-    "palette_secondary_button_border": "#477E33",
+    "palette_secondary_button_text": "#2F6B2A",
+    "palette_secondary_button_border": "#2F6B2A",
     "button_border_radius_secondary": 8,
-    "badge_sale_background_color": "#477E33",
+    "badge_sale_background_color": "#2F6B2A",
     "badge_sale_text_color": "#FFFFFF",
     "badge_sold_out_background_color": "#eef1ea",
-    "palette_selected_variant_background": "#477E33",
+    "palette_selected_variant_background": "#2F6B2A",
     "palette_selected_variant_text": "#FFFFFF",
-    "palette_selected_variant_border": "#477E33",
+    "palette_selected_variant_border": "#2F6B2A",
     "card_corner_radius": 10,
     "inputs_border_radius": 8,
     "cart_type": "drawer",
@@ -31,9 +31,9 @@
     "content_for_index": [],
     "color_palette": {
       "background": "#ffffff",
-      "foreground": "#1C2618",
+      "foreground": "#22301C",
       "color1": "#333333",
-      "color2": "#DDE7D6"
+      "color2": "#DCE6D4"
     }
   }
 }

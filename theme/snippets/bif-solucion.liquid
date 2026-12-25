@@ -1,0 +1,26 @@
+{%- doc -%}
+  Una necesidad en la página Soluciones: consejo, artículo y tres productos.
+  @param {string} etiqueta - etiqueta de los productos
+  @param {string} titulo - título
+  @param {string} texto - consejo
+  @param {string} articulo - identificador del artículo
+  @param {string} articulo_titulo - texto del enlace al artículo
+{%- enddoc -%}
+{%- capture destino -%}{%- render 'bif-enlace-necesidad', etiqueta: etiqueta -%}{%- endcapture -%}
+<section class="b-solucion" id="{{ etiqueta }}">
+  <div class="b-solucion__texto">
+    <h2>{{ titulo }}</h2>
+    <p>{{ texto }}</p>
+    <p class="b-solucion__enlaces"><a class="b-enlace" href="{{ destino }}">Ver todos los productos</a><a class="b-enlace" href="/blogs/noticias/{{ articulo }}">Leer: {{ articulo_titulo }}</a></p>
+  </div>
+  <div class="b-rejilla b-rejilla--3">
+    {%- assign n = 0 -%}
+    {%- for p in collections.all.products limit: 60 -%}
+      {%- if p.tags contains etiqueta and p.available -%}
+        {%- assign n = n | plus: 1 -%}
+        {%- render 'bif-tarjeta', producto: p -%}
+      {%- endif -%}
+      {%- if n == 3 -%}{%- break -%}{%- endif -%}
+    {%- endfor -%}
+  </div>
+</section>

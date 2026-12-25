@@ -1,0 +1,151 @@
+{{ 'bif-styles.css' | asset_url | stylesheet_tag }}
+
+{%- comment -%}
+  Información completa del producto, organizada. No cambia el texto de la descripción:
+  solo separa cada parte (¿Qué es?, ¿Para qué se usa?…) para leerla fácil.
+{%- endcomment -%}
+{%- liquid
+  assign desc = product.description | replace: '<p dir="ltr"><strong>', '<p><strong>'
+  assign partes = desc | split: '<p><strong>'
+  assign fuera = 'Importante,Composición,Recomendaciones'
+-%}
+{%- if desc != blank -%}
+<section class="b-info bif-section">
+  <div class="bif-container">
+    <h2 class="b-info__titulo">Sobre {{ product.title }}</h2>
+    {%- if partes.size > 2 -%}
+      {%- capture izq -%}{%- endcapture -%}
+      {%- capture der -%}{%- endcapture -%}
+      {%- for parte in partes -%}
+        {%- if parte contains '</strong>' -%}
+          {%- liquid
+            assign t = parte | split: '</strong>' | first | strip_html | strip
+            assign titulo_html = t | append: '</strong>'
+            assign cuerpo = parte | split: '</strong>'
+            assign quitar = cuerpo | first | append: '</strong>'
+            assign resto = parte | remove_first: quitar | strip
+            assign es_der = false
+            if t contains 'Importante' or t contains 'Composición' or t contains 'Recomendaciones'
+              assign es_der = true
+            endif
+            assign clase = 'b-info__parte'
+            if t contains 'Importante'
+              assign clase = 'b-info__parte b-info__parte--aviso'
+            endif
+          -%}
+          {%- capture pieza -%}<div class="{{ clase }}"><h3>{{ t | remove: ':' }}</h3><p>{{ resto }}</div>{%- endcapture -%}
+          {%- if es_der -%}{%- assign der = der | append: pieza -%}{%- else -%}{%- assign izq = izq | append: pieza -%}{%- endif -%}
+        {%- endif -%}
+      {%- endfor -%}
+      <div class="b-info__grid">
+        <div>{{ izq }}</div>
+        <div>{{ der }}</div>
+      </div>
+    {%- else -%}
+      <div class="b-info__suelto">{{ desc }}</div>
+    {%- endif -%}
+  </div>
+</section>
+{%- endif -%}
+
+<section class="b-dudas bif-section">
+  <div class="bif-container b-dudas__grid">
+    <h2>{{ section.settings.titulo }}</h2>
+    <div>
+      {%- for block in section.blocks -%}
+        <details class="b-duda" {{ block.shopify_attributes }}>
+          <summary>{{ block.settings.pregunta }}</summary>
+          <div>{{ block.settings.respuesta }}</div>
+        </details>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{%- liquid
+  assign guias = ''
+  for t in product.tags
+    assign th = t | handleize
+    case th
+      when 'sueno'
+        assign guias = guias | append: 'dormir-mejor-de-forma-natural,'
+      when 'estres'
+        assign guias = guias | append: 'manejar-el-estres-de-forma-natural,'
+      when 'defensas'
+        assign guias = guias | append: 'como-fortalecer-tus-defensas,'
+      when 'dolor'
+        assign guias = guias | append: 'golpes-y-morados-que-hacer,'
+      when 'digestion'
+        assign guias = guias | append: 'acidez-y-digestion-pesada,'
+      when 'huesos'
+        assign guias = guias | append: 'como-cuidar-tus-articulaciones,'
+      when 'mareo'
+        assign guias = guias | append: 'mareo-y-vertigo-que-hacer,'
+      when 'mujer'
+        assign guias = guias | append: 'menopausia-habitos-que-ayudan,'
+      when 'colesterol'
+        assign guias = guias | append: 'como-cuidar-el-colesterol,'
+      when 'piel'
+        assign guias = guias | append: 'como-elegir-y-usar-protector-solar,'
+    endcase
+  endfor
+  case product.handle
+    when 'ashwagandha'
+      assign guias = 'ashwagandha-que-es-y-para-que-se-usa,' | append: guias
+    when 'creatina-monohidratada'
+      assign guias = 'creatina-que-es-y-como-tomarla,' | append: guias
+    when 'magnesium-citricum'
+      assign guias = 'magnesio-para-que-sirve,' | append: guias
+    when 'coenzymum-q10'
+      assign guias = 'coenzima-q10-que-es,' | append: guias
+    when 'tryptophanum'
+      assign guias = 'triptofano-que-es,' | append: guias
+    when 'cholecalciferolum-vitamina-d3'
+      assign guias = 'vitamina-d-para-que-sirve,' | append: guias
+    when 'acido-ascorbico-vitamina-c-en-cristales'
+      assign guias = 'vitamina-c-para-que-sirve,' | append: guias
+    when 'arnica-montana'
+      assign guias = 'arnica-para-que-sirve,' | append: guias
+    when 'pax-mentis'
+      assign guias = 'esencias-florales-que-son,'
+    when 'gratulatio'
+      assign guias = 'esencias-florales-que-son,'
+  endcase
+  assign col = product.collections | map: 'handle'
+  if col contains 'homeopaticos'
+    assign guias = guias | append: 'homeopatia-en-colombia-que-es,'
+  endif
+  assign guias = guias | append: 'como-leer-la-etiqueta-producto-natural,elegir-productos-naturales-responsable'
+  assign guias = guias | split: ',' | uniq
+  assign puestas = 0
+-%}
+<section class="b-blog b-blog--producto bif-section">
+  <div class="bif-container">
+    <div class="b-titulo b-titulo--fila"><h2>Lee antes de elegir</h2><a class="b-enlace" href="/pages/blog-de-bienestar">Ver el blog</a></div>
+    <div class="b-blog__grid">
+      {%- for g in guias -%}
+        {%- if puestas >= 3 -%}{%- break -%}{%- endif -%}
+        {%- assign ruta = 'noticias/' | append: g -%}
+        {%- assign a = articles[ruta] -%}
+        {%- if a != blank and a.title != blank -%}
+          {%- assign puestas = puestas | plus: 1 -%}
+          {%- render 'bif-articulo-tarjeta', article: a, nivel: 3 -%}
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "BIF – Información del producto",
+  "tag": "div",
+  "enabled_on": { "templates": ["product"] },
+  "settings": [ { "type": "text", "id": "titulo", "label": "Título de las preguntas", "default": "Envío, pago y cambios" } ],
+  "blocks": [ { "type": "pregunta", "name": "Pregunta", "settings": [
+    { "type": "text", "id": "pregunta", "label": "Pregunta", "default": "Pregunta" },
+    { "type": "richtext", "id": "respuesta", "label": "Respuesta", "default": "<p>Respuesta</p>" }
+  ] } ],
+  "presets": [ { "name": "BIF – Información del producto" } ]
+}
+{% endschema %}

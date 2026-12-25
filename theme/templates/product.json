@@ -148,11 +148,16 @@
                 "bif_marca": {
                   "type": "bif-marca",
                   "settings": {}
+                },
+                "bif_uso": {
+                  "type": "bif-uso",
+                  "settings": {}
                 }
               },
               "block_order": [
                 "bif_marca",
                 "text_xrnftG",
+                "bif_uso",
                 "price_tVjtKg"
               ]
             },
@@ -258,10 +263,6 @@
                 "envio_detalle": "Cali desde $7.000 según el barrio. Resto del Valle $12.000 y resto del país desde $18.000. Gratis en Cali y el Valle desde $150.000.",
                 "pago": "Si llega dañado o vencido, te lo cambiamos"
               }
-            },
-            "bif_descripcion": {
-              "type": "bif-descripcion",
-              "settings": {}
             }
           },
           "block_order": [
@@ -269,8 +270,7 @@
             "divider_VJhene",
             "variant_picker_R3rGDr",
             "buy_buttons_eYQEYi",
-            "bif_compra",
-            "bif_descripcion"
+            "bif_compra"
           ]
         }
       },
@@ -397,12 +397,22 @@
                 "padding-inline-end": 0
               },
               "blocks": {}
+            },
+            "b_uso": {
+              "type": "bif-uso",
+              "settings": {}
+            },
+            "b_pie": {
+              "type": "bif-tarjeta-pie",
+              "settings": {}
             }
           },
           "block_order": [
             "product_card_gallery_DNizbJ",
             "product_title_M7MJkb",
-            "price_gLWgA6"
+            "b_uso",
+            "price_gLWgA6",
+            "b_pie"
           ]
         }
       },
@@ -428,10 +438,59 @@
         "padding-block-start": 48,
         "padding-block-end": 48
       }
+    },
+    "info": {
+      "type": "bif-producto-info",
+      "blocks": {
+        "p1": {
+          "type": "pregunta",
+          "settings": {
+            "pregunta": "¿Cuánto cuesta el envío?",
+            "respuesta": "<p>En Cali desde $7.000, según el barrio. En el resto del Valle del Cauca, $12.000. Al resto del país, desde $18.000. En Cali y el Valle es gratis en compras desde $150.000. Antes de pagar ves el valor exacto.</p>"
+          }
+        },
+        "p2": {
+          "type": "pregunta",
+          "settings": {
+            "pregunta": "¿Puedo recogerlo?",
+            "respuesta": "<p>Sí, sin costo, en nuestra sede de Ciudad Capri, en Cali (Calle 13 #78-54). Escoge esa opción al finalizar tu compra.</p>"
+          }
+        },
+        "p3": {
+          "type": "pregunta",
+          "settings": {
+            "pregunta": "¿Cómo pago?",
+            "respuesta": "<p>En línea, en la plataforma de Mercado Pago. Nosotros nunca vemos ni guardamos los datos de tu tarjeta. <a href=\"/pages/compra-segura\">Conoce cómo protegemos tu compra</a>.</p>"
+          }
+        },
+        "p4": {
+          "type": "pregunta",
+          "settings": {
+            "pregunta": "¿Qué pasa si llega dañado o vencido?",
+            "respuesta": "<p>Escríbenos por WhatsApp con una foto. Si llega dañado, abierto, vencido o equivocado, te enviamos el producto correcto o te devolvemos el dinero. <a href=\"/pages/cambios-y-devoluciones\">Lee la política de cambios</a>.</p>"
+          }
+        },
+        "p5": {
+          "type": "pregunta",
+          "settings": {
+            "pregunta": "¿Puedo tomarlo si uso otros medicamentos?",
+            "respuesta": "<p>Consulta primero con tu médico y cuéntanos por <a href=\"https://wa.me/573173570881\">WhatsApp</a> qué medicamentos tomas. Así te orientamos antes de comprar.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "p1",
+        "p2",
+        "p3",
+        "p4",
+        "p5"
+      ],
+      "settings": {}
     }
   },
   "order": [
     "main",
+    "info",
     "product_recommendations_qggXJq"
   ]
 }

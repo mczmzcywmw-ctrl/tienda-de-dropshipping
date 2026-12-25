@@ -1,0 +1,7 @@
+{%- comment -%} Pie de la tarjeta: botón para agregar al carrito. {%- endcomment -%}
+{%- assign producto = closest.product -%}
+{%- if producto != blank -%}<div class="b-pie" {{ block.shopify_attributes }}>{%- render 'bif-tarjeta-pie', producto: producto -%}</div>{%- endif -%}
+
+{% schema %}
+{ "name": "BIF – Botón de tarjeta", "tag": null, "settings": [], "presets": [{ "name": "BIF – Botón de tarjeta" }] }
+{% endschema %}

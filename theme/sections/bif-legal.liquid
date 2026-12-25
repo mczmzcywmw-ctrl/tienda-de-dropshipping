@@ -1,40 +1,27 @@
 {{ 'bif-styles.css' | asset_url | stylesheet_tag }}
-<script src="{{ 'bif-scripts.js' | asset_url }}" defer></script>
 
-{% style %}
-  #shopify-section-{{ section.id }} { --bif-hero-a: #477E33; --bif-hero-b: #1F3B17; }
-{% endstyle %}
-
+{%- comment -%} Políticas y páginas de ayuda: texto a un lado y contacto al otro. {%- endcomment -%}
 {%- assign wa = section.settings.whatsapp | remove: '+' | remove: ' ' -%}
-
-<div class="bif-legal bif-section">
-  <section class="bif-banner bif-banner--corto">
-    <div class="bif-hero__blob bif-hero__blob--1"></div>
-    <div class="bif-container bif-banner__contenido">
-      <span class="bif-hero__pildora bif-reveal"><span class="bif-hero__punto"></span>{{ section.settings.antetitulo }}</span>
-      <h1 class="bif-palabras">{{ page.title }}</h1>
-    </div>
-  </section>
-
-  <section class="bif-legal__cuerpo">
-    <div class="bif-container bif-legal__grid">
-      <article class="bif-rte bif-legal__contenido">
-        {{ page.content }}
+<div class="b-pagina bif-section">
+  <div class="bif-container b-legal__grid">
+      <article>
+        <h1>{{ page.title }}</h1>
+        <div class="b-texto">{%- render 'bif-limpio', html: page.content -%}</div>
       </article>
-      <aside class="bif-legal__aside">
-        <div class="bif-legal__tarjeta">
-          <span class="bif-legal__icono">{% render 'bif-icono', nombre: 'atencion' %}</span>
+      <aside class="b-legal__lado">
+        <div class="b-legal__ayuda">
+          
           <h3>{{ section.settings.ayuda_titulo }}</h3>
           <p>{{ section.settings.ayuda_texto }}</p>
           {%- if wa != blank -%}
-            <a class="bif-btn bif-btn--verde" href="https://wa.me/{{ wa }}" target="_blank" rel="noopener">{% render 'bif-icono', nombre: 'whatsapp' %} WhatsApp</a>
+            <a class="b-btn b-btn--oro" href="https://wa.me/{{ wa }}" target="_blank" rel="noopener">{% render 'bif-icono', nombre: 'whatsapp' %} WhatsApp</a>
           {%- endif -%}
           {%- if section.settings.correo != blank -%}
-            <a class="bif-btn bif-btn--linea" href="mailto:{{ section.settings.correo }}">{% render 'bif-icono', nombre: 'correo' %} Correo</a>
+            <a class="b-btn b-btn--linea" href="mailto:{{ section.settings.correo }}">{% render 'bif-icono', nombre: 'correo' %} Correo</a>
           {%- endif -%}
         </div>
         {%- if section.settings.menu.links.size > 0 -%}
-          <nav class="bif-legal__otras" aria-label="Otras políticas">
+          <nav class="b-legal__otras" aria-label="Otras políticas">
             <span>{{ section.settings.menu_titulo }}</span>
             {%- for link in section.settings.menu.links -%}
               <a href="{{ link.url }}" {% if link.current %}aria-current="page"{% endif %}>{{ link.title }}</a>
@@ -42,8 +29,7 @@
           </nav>
         {%- endif -%}
       </aside>
-    </div>
-  </section>
+  </div>
 </div>
 
 {% schema %}

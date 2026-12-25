@@ -1,28 +1,23 @@
 {{ 'bif-styles.css' | asset_url | stylesheet_tag }}
 
 {%- comment -%}
-  Nuestros aliados: laboratorios con los que trabaja BIF. Si la marca tiene logo cargado se muestra
-  el logo; si no, el nombre con tipografía de la marca. Cada uno lleva a sus productos en la tienda.
+  Nuestros aliados: logos de los laboratorios. No llevan enlace, porque no todos
+  los productos tienen puesto su laboratorio y la lista saldría incompleta.
 {%- endcomment -%}
-<section class="bif-aliados bif-section">
+<section class="b-aliados bif-section">
   <div class="bif-container">
-    <div class="bif-titulo">
-      {%- if section.settings.antetitulo != blank -%}<span class="bif-antetitulo">{{ section.settings.antetitulo }}</span>{%- endif -%}
+    <div class="b-titulo b-titulo--centro">
       <h2>{{ section.settings.titulo }}</h2>
       {%- if section.settings.texto != blank -%}<p>{{ section.settings.texto }}</p>{%- endif -%}
     </div>
-    <ul class="bif-aliados__lista">
+    <ul class="b-aliados__lista">
       {%- for block in section.blocks -%}
-        {%- assign marca = block.settings.nombre -%}
         <li {{ block.shopify_attributes }}>
-          <a class="bif-aliado" href="{{ block.settings.enlace | default: '/collections/vendors?q=' }}{% if block.settings.enlace == blank %}{{ marca | url_encode }}{% endif %}">
-            {%- if block.settings.logo != blank -%}
-              <img src="{{ block.settings.logo | image_url: width: 360 }}" alt="{{ marca | escape }}" width="{{ block.settings.logo.width }}" height="{{ block.settings.logo.height }}" loading="lazy">
-            {%- else -%}
-              <span class="bif-aliado__nombre">{{ marca }}</span>
-              {%- if block.settings.detalle != blank -%}<small>{{ block.settings.detalle }}</small>{%- endif -%}
-            {%- endif -%}
-          </a>
+          {%- if block.settings.logo != blank -%}
+            <img src="{{ block.settings.logo | image_url: width: 480 }}" alt="{{ block.settings.nombre | escape }}" width="{{ block.settings.logo.width }}" height="{{ block.settings.logo.height }}">
+          {%- else -%}
+            <span>{{ block.settings.nombre }}</span>
+          {%- endif -%}
         </li>
       {%- endfor -%}
     </ul>

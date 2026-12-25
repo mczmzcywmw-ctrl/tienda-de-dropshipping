@@ -1,0 +1,31 @@
+{{ 'bif-styles.css' | asset_url | stylesheet_tag }}
+
+{%- comment -%}
+  Artículo del blog: ruta, título, fecha, texto y artículos relacionados del mismo tema.
+{%- endcomment -%}
+{%- assign minutos = article.content | strip_html | split: ' ' | size | divided_by: 200 | at_least: 2 -%}
+<article class="b-lectura bif-section">
+  <div class="bif-container b-pagina__ancho">
+    <nav class="b-migas" aria-label="Ruta"><a href="{{ routes.root_url }}">Inicio</a> <span>/</span> <a href="/pages/blog-de-bienestar">Blog</a> <span>/</span> <span>{{ article.tags.first }}</span></nav>
+    <h1>{{ article.title }}</h1>
+    <p class="b-lectura__datos">Por {{ article.author }} · <time datetime="{{ article.published_at | date: '%Y-%m-%d' }}">{{ article.published_at | date: '%d/%m/%Y' }}</time> · {{ minutos }} min de lectura</p>
+    <div class="b-texto">{%- render 'bif-limpio', html: article.content -%}</div>
+  </div>
+</article>
+{%- assign tema = article.tags.first -%}
+<section class="b-blog bif-section">
+  <div class="bif-container">
+    <div class="b-titulo b-titulo--fila"><h2>Sigue leyendo</h2><a class="b-enlace" href="/pages/blog-de-bienestar">Ver el blog</a></div>
+    <div class="b-blog__grid">
+      {%- assign n = 0 -%}
+      {%- for a in blog.articles limit: 50 -%}
+        {%- if a.id != article.id and a.tags contains tema and n < 3 -%}{%- assign n = n | plus: 1 -%}{%- render 'bif-articulo-tarjeta', article: a, nivel: 3 -%}{%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+<script type="application/ld+json">{{ article | structured_data }}</script>
+
+{% schema %}
+{ "name": "BIF – Artículo", "tag": "div", "settings": [] }
+{% endschema %}

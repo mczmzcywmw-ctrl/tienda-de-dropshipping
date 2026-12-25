@@ -1,0 +1,16 @@
+{%- doc -%}
+  Escribe para qué se usa un producto: toma el primer punto de "¿Para qué se usa?" de su descripción.
+  Así el cliente entiende el producto aunque no conozca el nombre. Si la descripción no lo dice, no escribe nada.
+  @param {object} producto - producto
+{%- enddoc -%}
+{%- liquid
+  assign uso = ''
+  if producto.description contains 'Para qué se usa'
+    assign trozo = producto.description | split: 'Para qué se usa' | last
+    if trozo contains '<li'
+      assign uso = trozo | split: '<li' | slice: 1 | first | split: '</li>' | first
+      assign uso = uso | prepend: '<li' | strip_html | strip_newlines | strip
+    endif
+  endif
+-%}
+{{- uso -}}

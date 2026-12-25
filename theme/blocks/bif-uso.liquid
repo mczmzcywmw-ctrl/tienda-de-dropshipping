@@ -1,0 +1,7 @@
+{%- comment -%} Para qué se usa el producto, en una línea (sale de su descripción). {%- endcomment -%}
+{%- capture uso -%}{%- render 'bif-uso', producto: closest.product -%}{%- endcapture -%}
+{%- if uso != blank -%}<p class="b-uso" {{ block.shopify_attributes }}>{{ uso }}</p>{%- endif -%}
+
+{% schema %}
+{ "name": "BIF – Para qué se usa", "tag": null, "settings": [], "presets": [{ "name": "BIF – Para qué se usa" }] }
+{% endschema %}

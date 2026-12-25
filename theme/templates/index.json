@@ -15,66 +15,6 @@
         "credito": "Imagen de Freepik"
       }
     },
-    "categorias": {
-      "type": "bif-categorias",
-      "blocks": {
-        "categoria_1": {
-          "type": "categoria",
-          "settings": {
-            "titulo": "Homeopáticos",
-            "texto": "Para el sueño, el estrés, las defensas, la digestión y los golpes.",
-            "icono": "gota",
-            "color": "#477E33",
-            "boton": "Ver homeopáticos",
-            "coleccion": "homeopaticos"
-          }
-        },
-        "categoria_2": {
-          "type": "categoria",
-          "settings": {
-            "titulo": "Nutrición deportiva",
-            "texto": "Creatina monohidratada de Healthy Sports.",
-            "icono": "pesa",
-            "color": "#3A6B8A",
-            "boton": "Ver suplementos",
-            "coleccion": "nutricion-deportiva"
-          }
-        },
-        "categoria_3": {
-          "type": "categoria",
-          "settings": {
-            "titulo": "Naturales y vitaminas",
-            "texto": "Vitamina C, vitamina D3, magnesio, ashwagandha, glutatión y más.",
-            "icono": "hoja",
-            "color": "#B08A2E",
-            "boton": "Ver naturales",
-            "coleccion": "naturales-y-vitaminas"
-          }
-        }
-      },
-      "block_order": [
-        "categoria_1",
-        "categoria_2",
-        "categoria_3"
-      ],
-      "settings": {
-        "padding_top": 56,
-        "padding_bottom": 56
-      },
-      "disabled": true
-    },
-    "productos": {
-      "type": "bif-productos",
-      "settings": {
-        "texto": "Productos originales, elegidos por su calidad y con envío a todo el país.",
-        "antetitulo": "Nuestra tienda",
-        "titulo": "Productos para tu bienestar",
-        "cantidad": 8,
-        "padding_top": 56,
-        "padding_bottom": 64
-      },
-      "disabled": true
-    },
     "confianza": {
       "type": "bif-confianza",
       "blocks": {
@@ -115,18 +55,13 @@
       ],
       "settings": {
         "texto": "Los pedidos salen de nuestra sede en Ciudad Capri. Si no sabes qué producto te conviene, escríbenos por WhatsApp y te orientamos antes de comprar.",
-        "padding_top": 64,
-        "padding_bottom": 64,
         "cita": "Detrás de esta tienda está la Unidad Médica BIF, en Cali.",
         "titulo_lista": "Por qué comprar en BIF"
       }
     },
     "blog": {
       "type": "bif-blog",
-      "settings": {
-        "padding_top": 64,
-        "padding_bottom": 64
-      }
+      "settings": {}
     },
     "historia": {
       "type": "bif-historia",
@@ -169,8 +104,8 @@
     "aliados": {
       "type": "bif-aliados",
       "settings": {
-        "titulo": "Laboratorios con los que trabajamos",
-        "texto": "Productos originales, en su presentación sellada."
+        "titulo": "Nuestros aliados",
+        "texto": "Trabajamos con laboratorios reconocidos. Recibes cada producto original y sellado."
       },
       "blocks": {
         "a1": {
@@ -330,7 +265,21 @@
       "settings": {
         "titulo": "Nuestros productos",
         "placeholder": "Busca un producto: vitamina D, creatina, Traumeel…",
-        "cantidad": 12
+        "cantidad": 12,
+        "destacados": [
+          "neurexan-tabletas",
+          "traumeel-s-tabletas",
+          "magnesium-citricum",
+          "cholecalciferolum-vitamina-d3",
+          "creatina-monohidratada",
+          "multiessens-vitaminas",
+          "ashwagandha",
+          "engystol",
+          "boswellia-serrata",
+          "acido-ascorbico-vitamina-c-en-cristales",
+          "arnica-montana",
+          "pased-tabletas"
+        ]
       }
     }
   },
@@ -341,8 +290,6 @@
     "confianza",
     "historia",
     "blog",
-    "cta",
-    "categorias",
-    "productos"
+    "cta"
   ]
 }

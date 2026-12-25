@@ -1,0 +1,13 @@
+{%- doc -%}
+  Botón de la tarjeta de producto. Usa el mismo formulario de siempre para agregar al carrito.
+  @param {object} producto - producto
+{%- enddoc -%}
+{%- if producto.available and producto.has_only_default_variant -%}
+  <form class="b-tarjeta__form" method="post" action="{{ routes.cart_add_url }}">
+    <input type="hidden" name="id" value="{{ producto.selected_or_first_available_variant.id }}">
+    <input type="hidden" name="quantity" value="1">
+    <button type="submit" class="b-btn b-btn--oro" aria-label="Agregar {{ producto.title | escape }} al carrito">Agregar al carrito</button>
+  </form>
+{%- else -%}
+  <a class="b-btn b-btn--linea" href="{{ producto.url }}">Ver producto</a>
+{%- endif -%}

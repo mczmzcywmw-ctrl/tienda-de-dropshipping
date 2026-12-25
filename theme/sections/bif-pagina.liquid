@@ -1,0 +1,22 @@
+{{ 'bif-styles.css' | asset_url | stylesheet_tag }}
+
+{%- comment -%}
+  Páginas de la tienda. Soluciones, Acerca de nosotros y el blog tienen su propio diseño;
+  las demás muestran el texto escrito en Shopify → Páginas.
+{%- endcomment -%}
+{%- case page.handle -%}
+  {%- when 'soluciones' -%}{%- render 'bif-soluciones' -%}
+  {%- when 'acerca-de-nosotros' -%}{%- render 'bif-acerca' -%}
+  {%- when 'blog-de-bienestar' -%}{%- render 'bif-blog-lista' -%}
+  {%- else -%}
+    <article class="b-pagina bif-section">
+      <div class="bif-container b-pagina__ancho">
+        <h1>{{ page.title }}</h1>
+        <div class="b-texto">{%- render 'bif-limpio', html: page.content -%}</div>
+      </div>
+    </article>
+{%- endcase -%}
+
+{% schema %}
+{ "name": "BIF – Página", "tag": "div", "settings": [] }
+{% endschema %}
