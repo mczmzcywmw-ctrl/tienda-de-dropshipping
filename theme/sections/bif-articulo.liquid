@@ -7,7 +7,7 @@
 <article class="b-lectura bif-section">
   <div class="bif-container b-pagina__ancho">
     <nav class="b-migas" aria-label="Ruta"><a href="{{ routes.root_url }}">Inicio</a> <span>/</span> <a href="/pages/blog-de-bienestar">Blog</a> <span>/</span> <span>{{ article.tags.first }}</span></nav>
-    <h1>{{ article.title }}</h1>
+    <h1 class="b-h1">{{ article.title }}</h1>
     <p class="b-lectura__datos">Por {{ article.author }} · <time datetime="{{ article.published_at | date: '%Y-%m-%d' }}">{{ article.published_at | date: '%d/%m/%Y' }}</time> · {{ minutos }} min de lectura</p>
     <div class="b-texto">{%- render 'bif-limpio', html: article.content -%}</div>
   </div>

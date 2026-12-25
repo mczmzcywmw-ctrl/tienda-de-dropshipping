@@ -1559,3 +1559,6 @@ product-recommendations :is(h2, h3, h4) { font-family: var(--bif-fuente) !import
   .product-grid .product-grid__card { padding: 8px 10px 11px; }
   .bif-buscador__chips { display: none; }
 }
+main:has(.bifa) h1.b-h1.b-h1:not(.bifa h1), .bif-section h1.b-h1.b-h1 { font-family: var(--bif-fuente) !important; font-weight: 700 !important; font-size: clamp(29px, 3.4vw, 42px) !important; letter-spacing: -.025em !important; color: var(--bif-verde-profundo) !important; text-align: left !important; }
+.product-details .b-uso.b-uso { font-size: 16.5px !important; }
+.b-legal__grid.b-legal__grid .b-btn { width: 100%; }

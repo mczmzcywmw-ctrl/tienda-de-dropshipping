@@ -179,7 +179,7 @@
           "type": "necesidad",
           "settings": {
             "etiqueta": "sueno",
-            "titulo": "Sueño y descanso",
+            "titulo": "Dormir mejor",
             "texto": "Para conciliar el sueño y dormir más tranquilo.",
             "icono": "luna",
             "color": "#4B5BA8"
@@ -199,7 +199,7 @@
           "type": "necesidad",
           "settings": {
             "etiqueta": "energia",
-            "titulo": "Energía y vitalidad",
+            "titulo": "Más energía",
             "texto": "Cansancio físico y mental, y recuperar la vitalidad.",
             "icono": "rayo",
             "color": "#D29B1E"
@@ -219,7 +219,7 @@
           "type": "necesidad",
           "settings": {
             "etiqueta": "digestion",
-            "titulo": "Digestión y estómago",
+            "titulo": "Digestión",
             "texto": "Acidez, pesadez y bienestar intestinal.",
             "icono": "estomago",
             "color": "#B07A3A"
