@@ -81,9 +81,6 @@
           {%- endif -%}
         </ul>
         <div class="bif-redes">
-          {%- if section.settings.instagram != blank -%}
-            <a href="{{ section.settings.instagram }}" target="_blank" rel="noopener" aria-label="Instagram de BIF">{% render 'bif-icono', nombre: 'instagram' %}</a>
-          {%- endif -%}
           {%- if section.settings.tiktok != blank -%}
             <a href="{{ section.settings.tiktok }}" target="_blank" rel="noopener" aria-label="TikTok de BIF">{% render 'bif-icono', nombre: 'tiktok' %}</a>
           {%- endif -%}

@@ -80,4 +80,5 @@
 - 8 artículos nuevos, YA EN VIVO (41 en total).
 - Se quitó de Contacto la pregunta falsa del 15% de descuento.
 - Nombres de `{% schema %}`: máximo 25 caracteres, o Shopify rechaza el archivo sin avisar.
-- Pendiente del usuario: publicar v34; zonas de Entrega local en Cali ($7.000/$8.000/$9.000); formato de moneda sin decimales; enlace de Instagram.
+- Pendiente del usuario: publicar v34; zonas de Entrega local en Cali ($7.000/$8.000/$9.000); formato de moneda sin decimales.
+- Instagram puesto en pie de página, Contacto y datos para Google: https://www.instagram.com/tiendadebienestarbif
