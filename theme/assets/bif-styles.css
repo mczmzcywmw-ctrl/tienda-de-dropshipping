@@ -1580,7 +1580,7 @@ html #header-group { top: -36px; }
   .bif-cap .bif-cap__barra.bif-cap__barra { grid-template-columns: auto 1fr auto; grid-template-rows: 60px 54px; gap: 0 12px; }
   .bif-cap .b-cabbusca.b-cabbusca { grid-column: 1 / -1; grid-row: 2; height: 44px; align-self: start; }
   .b-marca.b-marca { font-size: 16px; }
-  .b-banner__foto.b-banner__foto { position: relative; width: 100%; height: 190px; }
+  .b-banner__foto.b-banner__foto { position: relative; width: 100%; height: max(190px, 38vw); }
   .b-banner__foto.b-banner__foto::after { background: linear-gradient(0deg, var(--bif-verde-profundo), rgba(28,58,23,0) 50%); }
   .b-banner__texto.b-banner__texto { padding-top: 4px; padding-bottom: 88px; }
   .b-banner__texto.b-banner__texto > * { max-width: none; }

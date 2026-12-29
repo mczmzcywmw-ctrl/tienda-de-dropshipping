@@ -82,3 +82,9 @@
 - Nombres de `{% schema %}`: máximo 25 caracteres, o Shopify rechaza el archivo sin avisar.
 - Pendiente del usuario: publicar v34; zonas de Entrega local en Cali ($7.000/$8.000/$9.000); formato de moneda sin decimales.
 - Instagram puesto en pie de página, Contacto y datos para Google: https://www.instagram.com/tiendadebienestarbif
+
+## 29-dic-2026 – v35 "productos al entrar" (158644043974, SIN PUBLICAR)
+- La v34 es la publicada. La v35 sale de ella.
+- Encabezado: logo + "Tienda de Bienestar BIF" (`b-marca`), buscador visible (`b-cabbusca`, abre el buscador de siempre) y menú en segunda línea.
+- Portada: banner con frase y foto de la familia, y 5 productos encima (ajuste "Productos sobre la foto"). Aliados va justo después.
+- Soluciones, blog y demás páginas: contenido sin cambios.
