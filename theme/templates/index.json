@@ -3,8 +3,8 @@
     "portada": {
       "type": "bif-portada",
       "settings": {
-        "titulo": "Homeopáticos, vitaminas y suplementos naturales",
-        "texto": "Medicamentos homeopáticos, vitaminas, suplementos naturales y creatina de laboratorios como Heel, LHA, Nutrabiotics y Healthy Sports. Te ayudamos a elegir por WhatsApp antes de comprar.",
+        "titulo": "Bienestar natural para toda tu familia",
+        "texto": "Homeopáticos, vitaminas y suplementos de laboratorios reconocidos, con envío a toda Colombia.",
         "boton1_texto": "Ver productos",
         "boton2_texto": "Pedir asesoría",
         "whatsapp": "573173570881",
@@ -12,7 +12,14 @@
         "garantia2": "Pago seguro con Mercado Pago",
         "garantia3": "Asesoría por WhatsApp",
         "imagen": "shopify://shop_images/bif-portada-familia.jpg",
-        "credito": "Imagen de Freepik"
+        "credito": "Imagen de Freepik",
+        "productos": [
+          "neurexan-tabletas",
+          "magnesium-citricum",
+          "cholecalciferolum-vitamina-d3",
+          "creatina-monohidratada",
+          "traumeel-s-tabletas"
+        ]
       }
     },
     "confianza": {
@@ -267,25 +274,25 @@
         "placeholder": "Busca un producto: vitamina D, creatina, Traumeel…",
         "cantidad": 12,
         "destacados": [
-          "neurexan-tabletas",
-          "traumeel-s-tabletas",
-          "magnesium-citricum",
-          "cholecalciferolum-vitamina-d3",
-          "creatina-monohidratada",
           "multiessens-vitaminas",
           "ashwagandha",
           "engystol",
           "boswellia-serrata",
           "acido-ascorbico-vitamina-c-en-cristales",
           "arnica-montana",
-          "pased-tabletas"
+          "pased-tabletas",
+          "coenzymum-q10",
+          "centreel-tabletas",
+          "glutaminum",
+          "calmessens",
+          "serenos-tabletas"
         ]
       }
     }
   },
   "order": [
-    "aliados",
     "portada",
+    "aliados",
     "tienda",
     "confianza",
     "historia",

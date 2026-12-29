@@ -1,37 +1,42 @@
 {{ 'bif-styles.css' | asset_url | stylesheet_tag }}
 
-{%- comment -%} Portada: qué vendemos y foto de la familia. Debajo, cuatro datos para comprar con confianza. {%- endcomment -%}
+{%- comment -%} Portada: frase con la foto de la familia y productos de una vez. Debajo, cuatro datos para comprar con confianza. {%- endcomment -%}
 {%- liquid
   assign wa = section.settings.whatsapp | remove: '+' | remove: ' '
   assign wa_texto = 'Hola BIF, quiero asesoría para elegir un producto.' | url_encode
 -%}
 <section class="b-portada bif-section">
-  <div class="b-portada__texto">
-    <div>
+  <div class="b-banner">
+    <div class="b-banner__foto">
+      {%- if section.settings.imagen != blank -%}
+        <img
+          src="{{ section.settings.imagen | image_url: width: 1200 }}"
+          srcset="{{ section.settings.imagen | image_url: width: 600 }} 600w, {{ section.settings.imagen | image_url: width: 900 }} 900w, {{ section.settings.imagen | image_url: width: 1200 }} 1200w, {{ section.settings.imagen | image_url: width: 1600 }} 1600w"
+          sizes="(max-width: 990px) 100vw, 60vw"
+          alt="{{ section.settings.imagen.alt | default: 'Familia caminando al aire libre' | escape }}"
+          width="{{ section.settings.imagen.width }}" height="{{ section.settings.imagen.height }}"
+          fetchpriority="high">
+      {%- else -%}
+        {{ 'image' | placeholder_svg_tag }}
+      {%- endif -%}
+      {%- if section.settings.credito != blank -%}<a class="b-portada__credito" href="https://www.freepik.es" target="_blank" rel="noopener nofollow">{{ section.settings.credito }}</a>{%- endif -%}
+    </div>
+    <div class="bif-container b-banner__texto">
       <h1>{{ section.settings.titulo }}</h1>
       {%- if section.settings.texto != blank -%}<p>{{ section.settings.texto }}</p>{%- endif -%}
       <div class="b-portada__botones">
-        <a class="b-btn b-btn--oro b-btn--grande" href="{{ section.settings.boton1_enlace | default: '#productos' }}">{{ section.settings.boton1_texto }}</a>
+        <a class="b-btn b-btn--oro" href="{{ section.settings.boton1_enlace | default: '#productos' }}">{{ section.settings.boton1_texto }}</a>
         {%- if wa != blank -%}
-          <a class="b-btn b-btn--claro b-btn--grande" href="https://wa.me/{{ wa }}?text={{ wa_texto }}" target="_blank" rel="noopener">{% render 'bif-icono', nombre: 'whatsapp' %} {{ section.settings.boton2_texto }}</a>
+          <a class="b-btn b-btn--claro" href="https://wa.me/{{ wa }}?text={{ wa_texto }}" target="_blank" rel="noopener">{% render 'bif-icono', nombre: 'whatsapp' %} {{ section.settings.boton2_texto }}</a>
         {%- endif -%}
       </div>
     </div>
   </div>
-  <div class="b-portada__foto">
-    {%- if section.settings.imagen != blank -%}
-      <img
-        src="{{ section.settings.imagen | image_url: width: 1200 }}"
-        srcset="{{ section.settings.imagen | image_url: width: 600 }} 600w, {{ section.settings.imagen | image_url: width: 900 }} 900w, {{ section.settings.imagen | image_url: width: 1200 }} 1200w, {{ section.settings.imagen | image_url: width: 1600 }} 1600w"
-        sizes="(max-width: 990px) 100vw, 50vw"
-        alt="{{ section.settings.imagen.alt | default: 'Familia caminando al aire libre' | escape }}"
-        width="{{ section.settings.imagen.width }}" height="{{ section.settings.imagen.height }}"
-        fetchpriority="high">
-    {%- else -%}
-      {{ 'image' | placeholder_svg_tag }}
-    {%- endif -%}
-    {%- if section.settings.credito != blank -%}<a class="b-portada__credito" href="https://www.freepik.es" target="_blank" rel="noopener nofollow">{{ section.settings.credito }}</a>{%- endif -%}
-  </div>
+  {%- if section.settings.productos.count > 0 -%}
+    <div class="bif-container b-vitrina" role="region" aria-label="Productos destacados" tabindex="0">
+      {%- for producto in section.settings.productos -%}{%- render 'bif-tarjeta', producto: producto -%}{%- endfor -%}
+    </div>
+  {%- endif -%}
   <ul class="b-datos">
     {%- if section.settings.garantia1 != blank -%}<li>{% render 'bif-icono', nombre: 'camion' %}<span>{{ section.settings.garantia1 }}</span></li>{%- endif -%}
     {%- if section.settings.garantia2 != blank -%}<li>{% render 'bif-icono', nombre: 'candado' %}<span>{{ section.settings.garantia2 }}</span></li>{%- endif -%}
@@ -55,7 +60,7 @@
     { "type": "text", "id": "garantia2", "label": "Garantía 2", "default": "Pago seguro con Mercado Pago" },
     { "type": "text", "id": "garantia3", "label": "Garantía 3", "default": "Asesoría por WhatsApp" },
     { "type": "image_picker", "id": "imagen", "label": "Foto" },
-    { "type": "text", "id": "pie_foto", "label": "Texto sobre la foto (opcional)" },
+    { "type": "product_list", "id": "productos", "label": "Productos sobre la foto", "limit": 5 },
     { "type": "text", "id": "credito", "label": "Crédito de la foto (letra pequeña)" }
   ],
   "presets": [{ "name": "BIF – Portada" }]

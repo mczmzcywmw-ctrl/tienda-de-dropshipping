@@ -19,10 +19,10 @@
         {%- if section.settings.logo != blank -%}
           <span class="bif-cap__sello"><img src="{{ section.settings.logo | image_url: width: 300 }}" alt="{{ section.settings.logo.alt | default: shop.name | escape }}" width="{{ section.settings.logo_ancho }}" height="{{ section.settings.logo_ancho }}"></span>
         {%- endif -%}
-        {%- if section.settings.logo == blank -%}
-          <span class="bif-cap__textos"><span class="bif-cap__nombre">{{ section.settings.nombre }}</span></span>
-        {%- endif -%}
+        <span class="b-marca">Tienda de <span>Bienestar BIF</span></span>
       </a>
+
+      <button type="button" class="b-cabbusca" data-bif-abrir-busqueda>{% render 'bif-icono', nombre: 'buscar' %}<span>Busca un producto o lo que quieres cuidar</span></button>
 
       <nav class="bif-cap__menu" aria-label="Menú principal">
         <ul class="bif-cap__nav" data-bif-nav>
@@ -34,7 +34,6 @@
       </nav>
 
       <div class="bif-cap__acciones">
-        <button type="button" class="bif-icono-btn" data-bif-abrir-busqueda aria-label="Buscar productos">{% render 'bif-icono', nombre: 'buscar' %}</button>
         {%- if shop.customer_accounts_enabled -%}
           <a href="{{ routes.account_url }}" class="bif-icono-btn bif-cap__cuenta" aria-label="Mi cuenta">{% render 'bif-icono', nombre: 'usuario' %}</a>
         {%- endif -%}
