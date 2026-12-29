@@ -1590,3 +1590,4 @@ html #header-group { top: -36px; }
   .b-vitrina.b-vitrina { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(43%, 210px); gap: 10px; margin-top: -68px; padding-bottom: 20px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-left: var(--bif-margen); scrollbar-width: none; }
   .b-vitrina.b-vitrina .b-tarjeta { scroll-snap-align: start; }
 }
+@media (max-width: 749px) { .b-vitrina.b-vitrina .b-btn { padding: 0 4px; font-size: 13px; white-space: nowrap; } }
