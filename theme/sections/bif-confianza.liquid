@@ -16,6 +16,7 @@
       <ul class="b-razones">
         {%- for block in section.blocks -%}
           <li {{ block.shopify_attributes }}>
+            {%- if block.settings.icono != blank -%}{% render 'bif-icono', nombre: block.settings.icono %}{%- endif -%}
             <h3>{{ block.settings.titulo }}</h3>
             {%- if block.settings.texto != blank -%}<p>{{ block.settings.texto }}</p>{%- endif -%}
           </li>
@@ -44,7 +45,15 @@
   "blocks": [
     { "type": "razon", "name": "Razón", "limit": 6, "settings": [
       { "type": "text", "id": "titulo", "label": "Título", "default": "Productos seleccionados" },
-      { "type": "textarea", "id": "texto", "label": "Texto", "default": "Elegimos cada producto pensando en tu salud." }
+      { "type": "textarea", "id": "texto", "label": "Texto", "default": "Elegimos cada producto pensando en tu salud." },
+      { "type": "select", "id": "icono", "label": "Ícono", "default": "check", "options": [
+        { "value": "check", "label": "Visto bueno" },
+        { "value": "frasco", "label": "Frasco" },
+        { "value": "camion", "label": "Camión" },
+        { "value": "candado", "label": "Candado" },
+        { "value": "escudo", "label": "Escudo" },
+        { "value": "whatsapp", "label": "WhatsApp" }
+      ] }
     ] }
   ],
   "presets": [ { "name": "BIF – Por qué elegirnos", "blocks": [ { "type": "razon" } ] } ]

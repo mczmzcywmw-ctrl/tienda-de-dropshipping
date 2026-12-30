@@ -14,7 +14,7 @@
 <article class="b-tarjeta"{% if filtros != blank %} data-f="{{ filtros }}" data-q="{{ producto.title | append: ' ' | append: marca | append: ' ' | append: uso | downcase | escape }}"{% endif %}{% if oculta %} hidden{% endif %}>
   <a href="{{ producto.url }}" class="b-tarjeta__foto" tabindex="-1" aria-hidden="true">
     {%- if producto.featured_image -%}
-      <img src="{{ producto.featured_image | image_url: width: 480 }}" srcset="{{ producto.featured_image | image_url: width: 300 }} 300w, {{ producto.featured_image | image_url: width: 480 }} 480w" sizes="(max-width: 749px) 45vw, 240px" alt="{{ producto.featured_image.alt | default: producto.title | escape }}" loading="lazy" width="{{ producto.featured_image.width }}" height="{{ producto.featured_image.height }}">
+      <img src="{{ producto.featured_image | image_url: width: 480 }}" srcset="{{ producto.featured_image | image_url: width: 300 }} 300w, {{ producto.featured_image | image_url: width: 480 }} 480w" sizes="(max-width: 749px) 62vw, 240px" alt="{{ producto.featured_image.alt | default: producto.title | escape }}" loading="lazy" width="{{ producto.featured_image.width }}" height="{{ producto.featured_image.height }}">
     {%- endif -%}
   </a>
   <div class="b-tarjeta__info">

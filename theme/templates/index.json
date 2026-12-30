@@ -29,28 +29,32 @@
           "type": "razon",
           "settings": {
             "titulo": "Laboratorios reconocidos",
-            "texto": "Heel, LHA, Jaquin, Nutrabiotics, HLG y Healthy Sports, en su presentación original y sellada."
+            "texto": "Heel, LHA, Jaquin, Nutrabiotics, HLG y Healthy Sports, en su presentación original y sellada.",
+            "icono": "frasco"
           }
         },
         "razon_2": {
           "type": "razon",
           "settings": {
             "titulo": "Envío a toda Colombia o recogida gratis",
-            "texto": "Te lo enviamos a casa o lo recoges sin costo en Ciudad Capri, Cali."
+            "texto": "Te lo enviamos a casa o lo recoges sin costo en Ciudad Capri, Cali.",
+            "icono": "camion"
           }
         },
         "razon_3": {
           "type": "razon",
           "settings": {
             "titulo": "Pago seguro con Mercado Pago",
-            "texto": "Pagas en la plataforma de Mercado Pago. Nosotros nunca vemos los datos de tu tarjeta."
+            "texto": "Pagas en la plataforma de Mercado Pago. Nosotros nunca vemos los datos de tu tarjeta.",
+            "icono": "candado"
           }
         },
         "razon_4": {
           "type": "razon",
           "settings": {
             "titulo": "Si llega mal, lo resolvemos",
-            "texto": "Si tu pedido llega dañado, abierto, vencido o equivocado, te enviamos el producto correcto o te devolvemos el dinero."
+            "texto": "Si tu pedido llega dañado, abierto, vencido o equivocado, te enviamos el producto correcto o te devolvemos el dinero.",
+            "icono": "escudo"
           }
         }
       },
