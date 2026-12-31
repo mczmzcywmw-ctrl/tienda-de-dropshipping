@@ -1604,6 +1604,7 @@ html #header-group { top: -36px; }
   .b-tarjeta__info.b-tarjeta__info { padding-top: 8px; }
   .product-grid .product-grid__card { padding: 0 0 11px !important; overflow: hidden; }
   .product-grid .product-grid__card > :not(.card-gallery) { margin-inline: 10px; width: auto; }
+  .product-grid .product-grid__card p[role='heading'] { padding-inline: 10px !important; }
   .b-vitrina.b-vitrina { grid-auto-columns: 64%; }
   .b-vitrina.b-vitrina .b-btn { font-size: 15px; }
   .b-vitrina.b-vitrina h3 { font-size: 17px; }
