@@ -1,0 +1,64 @@
+{{ 'bif-styles.css' | asset_url | stylesheet_tag }}
+
+{%- comment -%} Posts de productos que pasan solos. En celular se ve uno; en computador, tres. {%- endcomment -%}
+{%- liquid
+  assign wa = section.settings.whatsapp | remove: '+' | remove: ' '
+-%}
+{%- if section.blocks.size > 0 -%}
+<section class="b-posts bif-section" aria-roledescription="carrusel" aria-label="Productos destacados" data-bif-posts data-segundos="{{ section.settings.segundos }}">
+  <ul class="b-posts__pista" tabindex="0">
+    {%- for block in section.blocks -%}
+      {%- liquid
+        assign producto = block.settings.producto
+        assign enlace = producto.url
+        if enlace == blank
+          assign mensaje = block.settings.mensaje | url_encode
+          assign enlace = 'https://wa.me/' | append: wa | append: '?text=' | append: mensaje
+        endif
+      -%}
+      <li {{ block.shopify_attributes }}>
+        <a href="{{ enlace }}"{% if producto.url == blank %} target="_blank" rel="noopener"{% endif %}>
+          {%- if block.settings.imagen != blank -%}
+            <img
+              src="{{ block.settings.imagen | image_url: width: 800 }}"
+              srcset="{{ block.settings.imagen | image_url: width: 480 }} 480w, {{ block.settings.imagen | image_url: width: 800 }} 800w, {{ block.settings.imagen | image_url: width: 1080 }} 1080w"
+              sizes="(max-width: 749px) 100vw, (max-width: 1240px) 34vw, 400px"
+              alt="{{ block.settings.alt | escape }}" width="1080" height="1350"
+              {% if forloop.first %}fetchpriority="high"{% elsif forloop.index > 3 %}loading="lazy"{% endif %}>
+          {%- else -%}
+            {{ 'image' | placeholder_svg_tag }}
+          {%- endif -%}
+        </a>
+      </li>
+    {%- endfor -%}
+  </ul>
+  <div class="b-posts__control" hidden>
+    <div class="b-posts__puntos"></div>
+    <button type="button" class="b-posts__pausa">Pausar</button>
+  </div>
+</section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "BIF – Posts",
+  "tag": "div",
+  "settings": [
+    { "type": "range", "id": "segundos", "label": "Segundos por post", "min": 4, "max": 12, "step": 1, "unit": "s", "default": 6 },
+    { "type": "text", "id": "whatsapp", "label": "Número de WhatsApp (con indicativo)", "default": "573173570881" }
+  ],
+  "blocks": [
+    {
+      "type": "post",
+      "name": "Post",
+      "settings": [
+        { "type": "image_picker", "id": "imagen", "label": "Imagen (1080 x 1350)" },
+        { "type": "text", "id": "alt", "label": "Descripción de la imagen" },
+        { "type": "product", "id": "producto", "label": "Producto que abre", "info": "Si se deja vacío, abre WhatsApp." },
+        { "type": "text", "id": "mensaje", "label": "Mensaje de WhatsApp", "default": "Hola BIF, quiero más información de un producto." }
+      ]
+    }
+  ],
+  "presets": [{ "name": "BIF – Posts" }]
+}
+{% endschema %}

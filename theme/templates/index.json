@@ -1,5 +1,80 @@
 {
   "sections": {
+    "posts": {
+      "type": "bif-posts",
+      "blocks": {
+        "neurexan": {
+          "type": "post",
+          "settings": {
+            "imagen": "shopify://shop_images/post-neurexan.jpg",
+            "alt": "Neurexan, tabletas de Heel: de día calma, de noche descanso.",
+            "producto": "neurexan-tabletas"
+          }
+        },
+        "traumeel": {
+          "type": "post",
+          "settings": {
+            "imagen": "shopify://shop_images/post-traumeel.jpg",
+            "alt": "Traumeel S de Heel: golpes, torceduras y sobrecarga deportiva.",
+            "producto": "traumeel-s-tabletas"
+          }
+        },
+        "atopeel_sun": {
+          "type": "post",
+          "settings": {
+            "imagen": "shopify://shop_images/post-atopeel-sun.jpg",
+            "alt": "Protector solar Atopeel's S Ultraprotect Sun SPF 50+, toque seco y color natural.",
+            "producto": "atopeels-s-ultraprotect-sun-spf-50"
+          }
+        },
+        "glutaminum": {
+          "type": "post",
+          "settings": {
+            "imagen": "shopify://shop_images/post-glutaminum.jpg",
+            "alt": "Glutaminum, 60 cápsulas: probióticos y L-glutamina para el bienestar digestivo.",
+            "producto": "glutaminum"
+          }
+        },
+        "glutathionum": {
+          "type": "post",
+          "settings": {
+            "imagen": "shopify://shop_images/post-glutathionum.jpg",
+            "alt": "Glutathionum, 60 cápsulas: apoyo para el hígado después de las fiestas.",
+            "producto": "glutathionum"
+          }
+        },
+        "time_max": {
+          "type": "post",
+          "settings": {
+            "imagen": "shopify://shop_images/post-time-max.jpg",
+            "alt": "Time Max, crema para masajes de Jaquin de Francia, 30 g.",
+            "mensaje": "Hola BIF, quiero información de Time Max."
+          }
+        },
+        "colagoquin": {
+          "type": "post",
+          "settings": {
+            "imagen": "shopify://shop_images/post-colagoquin.jpg",
+            "alt": "Colagoquin, spray de 30 mL del laboratorio Jaquin.",
+            "producto": "colagoquin"
+          },
+          "disabled": true
+        }
+      },
+      "block_order": [
+        "neurexan",
+        "traumeel",
+        "atopeel_sun",
+        "glutaminum",
+        "glutathionum",
+        "time_max",
+        "colagoquin"
+      ],
+      "settings": {
+        "segundos": 6,
+        "whatsapp": "573173570881"
+      }
+    },
     "portada": {
       "type": "bif-portada",
       "settings": {
@@ -13,13 +88,7 @@
         "garantia3": "Asesoría por WhatsApp",
         "imagen": "shopify://shop_images/bif-portada-familia.jpg",
         "credito": "Imagen de Freepik",
-        "productos": [
-          "neurexan-tabletas",
-          "magnesium-citricum",
-          "cholecalciferolum-vitamina-d3",
-          "creatina-monohidratada",
-          "traumeel-s-tabletas"
-        ]
+        "productos": []
       }
     },
     "confianza": {
@@ -295,6 +364,7 @@
     }
   },
   "order": [
+    "posts",
     "portada",
     "aliados",
     "tienda",

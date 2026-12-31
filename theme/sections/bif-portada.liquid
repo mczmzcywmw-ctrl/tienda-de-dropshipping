@@ -15,7 +15,7 @@
           sizes="(max-width: 990px) 100vw, 60vw"
           alt="{{ section.settings.imagen.alt | default: 'Familia caminando al aire libre' | escape }}"
           width="{{ section.settings.imagen.width }}" height="{{ section.settings.imagen.height }}"
-          fetchpriority="high">
+          loading="lazy">
       {%- else -%}
         {{ 'image' | placeholder_svg_tag }}
       {%- endif -%}

@@ -1609,6 +1609,26 @@ html #header-group { top: -36px; }
   .b-vitrina.b-vitrina .b-btn { font-size: 15px; }
   .b-vitrina.b-vitrina h3 { font-size: 17px; }
   .b-vitrina.b-vitrina .b-tarjeta p { font-size: 14px !important; }
-  .b-banner.b-banner .b-portada__botones { display: none; }
-  .b-banner__texto.b-banner__texto { padding-bottom: 90px; }
+}
+
+/* v37: posts al entrar */
+.b-posts.b-posts { background: var(--bif-verde-suave); padding: 20px 0 14px; }
+.b-posts__pista.b-posts__pista { position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 32px) / 3); gap: 16px; width: min(1200px, 100% - 2 * var(--bif-margen)); margin: 0 auto; padding: 0; list-style: none; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.b-posts__pista.b-posts__pista::-webkit-scrollbar { display: none; }
+.b-posts__pista.b-posts__pista > li { margin: 0; scroll-snap-align: start; }
+.b-posts__pista.b-posts__pista a { display: block; border-radius: 10px; overflow: hidden; }
+.b-posts__pista.b-posts__pista a:focus-visible { outline: 3px solid var(--bif-verde); outline-offset: -3px; }
+.b-posts__pista.b-posts__pista :is(img, svg) { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
+.b-posts__control.b-posts__control:not([hidden]) { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 6px; }
+.b-posts__puntos.b-posts__puntos { display: flex; }
+.b-posts__puntos.b-posts__puntos button { width: 26px; height: 32px; padding: 0; border: 0; background: none; cursor: pointer; }
+.b-posts__puntos.b-posts__puntos button::before { content: ''; display: block; width: 10px; height: 10px; margin: auto; border-radius: 50%; background: #A9BE9F; }
+.b-posts__puntos.b-posts__puntos button[aria-current]::before { background: var(--bif-verde); }
+.b-posts__pausa.b-posts__pausa { padding: 6px 8px; border: 0; background: none; color: var(--bif-verde); font: 600 13px var(--bif-fuente); text-decoration: underline; cursor: pointer; }
+.b-banner.b-banner:not(:has(+ .b-vitrina)) .b-banner__texto { padding-bottom: 34px; }
+.b-banner:not(:has(+ .b-vitrina)) + .b-datos.b-datos { padding-top: 20px; }
+@media (max-width: 749px) {
+  .b-posts.b-posts { padding: 0 0 8px; }
+  .b-posts__pista.b-posts__pista { width: 100%; grid-auto-columns: 100%; gap: 0; }
+  .b-posts__pista.b-posts__pista a { border-radius: 0; }
 }

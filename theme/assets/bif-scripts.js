@@ -325,7 +325,63 @@
     });
   }
 
-  function iniciar() { iniciarPalabras(); iniciarReveals(); iniciarAnuncios(); iniciarInclinacion(); iniciarContadores(); iniciarDesplegables(); iniciarRotadores(); iniciarEncabezado(); iniciarOrbita(); iniciarPausaFueraDePantalla(); iniciarFiltro(); }
+  // Posts del inicio: pasan solos y se detienen al tocarlos, al salir de pantalla o con "Pausar".
+  function iniciarPosts() {
+    document.querySelectorAll('[data-bif-posts]:not([data-listo])').forEach(function (caja) {
+      caja.dataset.listo = '1';
+      var pista = caja.querySelector('.b-posts__pista'), control = caja.querySelector('.b-posts__control');
+      var puntos = caja.querySelector('.b-posts__puntos'), pausa = caja.querySelector('.b-posts__pausa');
+      var espera = (Number(caja.dataset.segundos) || 6) * 1000;
+      var quieto = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var pausado = quieto, encima = false, visible = false, reloj;
+
+      function paso() { var l = pista.children; return l.length > 1 ? l[1].offsetLeft - l[0].offsetLeft : 0; }
+      function paradas() { return paso() ? Math.round((pista.scrollWidth - pista.clientWidth) / paso()) + 1 : 1; }
+      function actual() { return paso() ? Math.round(pista.scrollLeft / paso()) : 0; }
+      function ir(i) { pista.scrollTo({ left: i * paso(), behavior: quieto ? 'auto' : 'smooth' }); }
+      function programar() {
+        clearTimeout(reloj);
+        if (pausado || encima || !visible || document.hidden) return;
+        reloj = setTimeout(function () { ir((actual() + 1) % paradas()); programar(); }, espera);
+      }
+      function marcar() {
+        var a = actual();
+        Array.prototype.forEach.call(puntos.children, function (b, i) {
+          if (i === a) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+        });
+      }
+      function dibujar() {
+        var n = paradas();
+        control.hidden = n < 2;
+        if (puntos.children.length !== n) {
+          puntos.textContent = '';
+          for (var i = 0; i < n; i++) {
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.setAttribute('aria-label', 'Ver post ' + (i + 1));
+            b.addEventListener('click', ir.bind(null, i));
+            puntos.appendChild(b);
+          }
+        }
+        marcar();
+      }
+      function textoPausa() { pausa.textContent = pausado ? 'Reproducir' : 'Pausar'; }
+
+      pausa.addEventListener('click', function () { pausado = !pausado; textoPausa(); programar(); });
+      pista.addEventListener('scroll', function () { marcar(); programar(); }, { passive: true });
+      caja.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { encima = true; programar(); } });
+      caja.addEventListener('pointerleave', function () { encima = false; programar(); });
+      pista.addEventListener('focusin', function (e) { if (e.target.matches(':focus-visible')) { encima = true; programar(); } });
+      pista.addEventListener('focusout', function () { encima = false; programar(); });
+      document.addEventListener('visibilitychange', programar);
+      window.addEventListener('resize', dibujar);
+      new IntersectionObserver(function (e) { visible = e[0].isIntersecting; programar(); }, { threshold: 0.4 }).observe(caja);
+      textoPausa();
+      dibujar();
+    });
+  }
+
+  function iniciar() { iniciarPosts(); iniciarPalabras(); iniciarReveals(); iniciarAnuncios(); iniciarInclinacion(); iniciarContadores(); iniciarDesplegables(); iniciarRotadores(); iniciarEncabezado(); iniciarOrbita(); iniciarPausaFueraDePantalla(); iniciarFiltro(); }
   // Desactivados por rendimiento: iniciarPortadaMouse (luz y movimiento con el mouse) e iniciarMagneticos (botones que siguen al mouse).
 
   if (document.readyState === 'loading') {
