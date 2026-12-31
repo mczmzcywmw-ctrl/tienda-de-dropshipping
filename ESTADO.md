@@ -89,8 +89,16 @@
 - Portada: banner con frase y foto de la familia, y 5 productos encima (ajuste "Productos sobre la foto"). Aliados va justo después.
 - Soluciones, blog y demás páginas: contenido sin cambios.
 
-## 31-dic-2026 – v36 "fotos grandes y tarjetas" (158687854790, SIN PUBLICAR)
+## 31-dic-2026 – v36 "fotos grandes y tarjetas" (158687854790, PUBLICADA)
 - La v35 es la publicada. La v36 sale de ella.
 - Celular: fotos de producto más grandes en inicio, categorías, búsqueda y recomendados. `b-recta` (en `bif-tarjeta-pie`) marca las fotos casi cuadradas, que se acercan para quitar el aire blanco.
 - Tarjetas blancas en vez de líneas: razones (con ícono elegible), fechas (inicio y Acerca de) y artículos del inicio, de producto y de "Sigue leyendo". La página del blog no cambia.
 - El botón "Ver productos" del banner no sale en celular: los productos ya están ahí mismo.
+
+## 31-dic-2026 – v37 "posts al entrar" (158708203718, SIN PUBLICAR)
+- La v36 es la publicada. La v37 sale de ella.
+- Sección nueva `bif-posts` de primera en el inicio: posts de 1080 x 1350 que pasan solos cada 6 s (ajustable), con puntos y "Pausar". En celular se ve uno; en computador, tres. Cada uno abre su producto; sin producto, abre WhatsApp.
+- Se quitaron los 5 productos sobre la foto (la lista quedó vacía en `bif-portada`). La foto de la familia sigue debajo de los posts.
+- Time Max sigue en borrador: su post abre WhatsApp.
+- El post de Colagoquin está cargado pero OCULTO: dice colágeno, y la ficha y la caja de la tienda dicen plantas para el hígado. Falta que el usuario confirme cuál es el producto real.
+- A los posts de Glutaminum y Glutathionum se les borró "Reg. Invima [N.º]", que venía sin número. Originales en `imagenes/posts/` ya corregidos.
